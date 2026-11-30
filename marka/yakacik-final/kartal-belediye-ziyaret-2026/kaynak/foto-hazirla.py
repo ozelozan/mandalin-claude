@@ -13,9 +13,9 @@ for x in range(24):
     for y in range(orj.size[1]):
         px[x,y] = int(255*x/24)
 gen.paste(orj, (X,0), mask)
-gen.save(K/"foto-birlesik.png")
-cx = 415; W = 819
-kare = gen.crop((cx-W//2, 0, cx-W//2+W, 1024)).resize((1080,1350), Image.LANCZOS)
+# Üst kısım fotoğraf (1080x1030), alt kısım lacivert bant. Tavan kırpılır, kişiler yatayda ortada.
+cx = 415; W = 830; H = round(W*1030/1080); Y0 = 175
+kare = gen.crop((cx-W//2, Y0, cx-W//2+W, Y0+H)).resize((1080,1030), Image.LANCZOS)
 kare = ImageEnhance.Brightness(kare).enhance(1.04)
 kare = ImageEnhance.Contrast(kare).enhance(1.06)
 kare = ImageEnhance.Color(kare).enhance(1.05)
