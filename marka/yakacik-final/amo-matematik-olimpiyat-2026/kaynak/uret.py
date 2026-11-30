@@ -10,8 +10,10 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 
-OGRENCILER = [("ALİ ASIM", "CEBECİ", "altin", "ALTIN MADALYA"),
-              ("POYRAZ", "TOPÇU", "gumus", "GÜMÜŞ MADALYA")]
+# Podyum sırası: gümüş - altın (ortada, yüksek) - bronz
+OGRENCILER = [("POYRAZ", "TOPÇU", "gumus", "GÜMÜŞ MADALYA"),
+              ("ALİ ASIM", "CEBECİ", "altin", "ALTIN MADALYA"),
+              ("HELİN ZEYNEP", "ÖNER", "bronz", "BRONZ MADALYA")]
 
 
 def kartlar():
@@ -42,15 +44,19 @@ body{{position:relative;font-family:'Public Sans',sans-serif;-webkit-font-smooth
   -webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}}
 .s{{margin-top:22px;font-size:30px;font-weight:600;letter-spacing:.01em;color:#E7ECFF}}
 .s b{{font-weight:800;color:#fff}}
-.kartlar{{left:60px;right:60px;top:935px;display:flex;gap:24px}}
-.kart{{flex:1;position:relative;height:210px;border-radius:22px;padding:36px 20px 0 178px;
+.kartlar{{left:48px;right:48px;top:880px;height:266px;display:flex;gap:18px;align-items:flex-end}}
+.kart{{flex:1;position:relative;height:238px;border-radius:22px;padding:86px 8px 0;text-align:center;
   background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));backdrop-filter:blur(10px);
   box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}}
 .kart.altin{{border:2px solid rgba(242,193,78,.85)}}
 .kart.gumus{{border:2px solid rgba(214,220,230,.8)}}
-.md{{position:absolute;left:26px;top:-34px;width:128px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}}
-.ad{{font-size:44px;color:#fff;line-height:1}}
-.hap{{display:inline-block;margin-top:16px;padding:8px 16px 7px;border-radius:40px;font-family:'Archivo';font-weight:800;font-size:19px;letter-spacing:.08em;color:#131C51}}
+.kart.bronz{{border:2px solid rgba(214,140,84,.85)}}
+.kart.altin{{height:266px;padding-top:98px;background:linear-gradient(160deg,rgba(242,193,78,.20),rgba(255,255,255,.05))}}
+.md{{position:absolute;left:50%;transform:translateX(-50%);top:-92px;width:100px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}}
+.ad{{font-size:31px;color:#fff;line-height:1.02;white-space:nowrap}}
+.kart.altin .md{{width:112px;top:-104px}} .kart.altin .ad{{font-size:35px}}
+.hap{{display:inline-block;margin-top:16px;padding:8px 16px 7px;border-radius:40px;font-family:'Archivo';font-weight:800;font-size:16px;letter-spacing:.07em;color:#131C51}}
+.hap.bronz{{background:linear-gradient(180deg,#F6CFAE,#D08A55 55%,#9A5A30)}}
 .hap.altin{{background:linear-gradient(180deg,#FFE7A3,#E9B94A 55%,#C8902A)}}
 .hap.gumus{{background:linear-gradient(180deg,#FFFFFF,#D3D8E0 55%,#9AA2B0)}}
 .logo{{left:50%;transform:translateX(-50%);top:1170px;display:flex;flex-direction:column;align-items:center;gap:8px}}
@@ -62,8 +68,8 @@ body{{position:relative;font-family:'Public Sans',sans-serif;-webkit-font-smooth
 <div class="abs ust">
  <div class="k"><div><span>A</span>MERİKAN <span>M</span>ATEMATİK <span>O</span>LİMPİYATLARI</div></div>
  <div class="d b1">BÜYÜK GURUR</div>
- <div class="d b2">2 MADALYA</div>
- <div class="s">Ortaokul öğrencilerimizden <b>altın</b> ve <b>gümüş</b> madalya</div>
+ <div class="d b2">3 MADALYA</div>
+ <div class="s">Ortaokul öğrencilerimizden <b>altın</b>, <b>gümüş</b> ve <b>bronz</b> madalya</div>
 </div>
 <div class="abs kartlar">{kartlar()}</div>
 <div class="abs logo"><img class="i" src="logo-isaret.png"><img class="y" src="logo-yazi.png"></div>
