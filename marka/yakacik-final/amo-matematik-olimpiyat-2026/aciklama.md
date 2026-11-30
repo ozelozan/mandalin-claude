@@ -1,6 +1,6 @@
 # Instagram açıklaması — Amerikan Matematik Olimpiyatları
 
-🏅 İKİ MADALYA, BİR GURUR! 🏅
+🏅 BÜYÜK GURUR: 2 MADALYA! 🏅
 
 Amerikan Matematik Olimpiyatları'nda ortaokul öğrencilerimiz büyük bir başarıya imza attı:
 
