@@ -11,7 +11,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 
 OGRENCILER = [("ALİ ASIM", "CEBECİ", "altin", "ALTIN MADALYA"),
-              ("POYRAZ", "YOPÇU", "gumus", "GÜMÜŞ MADALYA")]
+              ("POYRAZ", "TOPÇU", "gumus", "GÜMÜŞ MADALYA")]
 
 
 def kartlar():

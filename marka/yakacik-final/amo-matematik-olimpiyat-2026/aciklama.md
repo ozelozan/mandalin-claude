@@ -5,7 +5,7 @@
 Amerikan Matematik Olimpiyatları'nda (AMO) ortaokul öğrencilerimiz, matematikteki yeteneklerini uluslararası bir sahnede ortaya koyarak bizlere büyük bir gurur yaşattı! 🌍✨
 
 🥇 Ali Asım Cebeci — Altın Madalya
-🥈 Poyraz Yopçu — Gümüş Madalya
+🥈 Poyraz Topçu — Gümüş Madalya
 
 Dünyanın dört bir yanından öğrencilerin katıldığı bu zorlu yarışmada elde edilen madalyalar; merakın, düzenli çalışmanın ve problem çözmeye duyulan tutkunun en güzel karşılığıdır. 🧠➕✖️
 
