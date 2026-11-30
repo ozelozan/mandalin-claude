@@ -13,6 +13,12 @@ for x in range(24):
     for y in range(orj.size[1]):
         px[x,y] = int(255*x/24)
 gen.paste(orj, (X,0), mask)
+gen.save(K/"foto-birlesik.png")
+# Koltuk kaldırma: Magnific retouch (precise) çıktısı yalnız maske içinde kullanılır; geri kalan pikseller aynen kalır.
+from PIL import ImageFilter as _F
+kol = Image.open(K/"foto-koltuksuz.png").convert("RGB").resize(gen.size, Image.LANCZOS)
+mk = Image.open(K/"maske-koltuk.png").convert("L").filter(_F.GaussianBlur(2))
+gen = Image.composite(kol, gen, mk)
 # Üst kısım fotoğraf (1080x1030), alt kısım lacivert bant. Tavan kırpılır, kişiler yatayda ortada.
 cx = 415; W = 830; H = round(W*1030/1080); Y0 = 175
 kare = gen.crop((cx-W//2, Y0, cx-W//2+W, Y0+H)).resize((1080,1030), Image.LANCZOS)

@@ -14,17 +14,17 @@ body{{position:relative;font-family:'Public Sans',sans-serif;-webkit-font-smooth
 .gecis{{left:0;right:0;top:860px;height:140px;background:linear-gradient(180deg,rgba(11,20,66,0),#0B1442)}}
 .bant{{left:0;right:0;top:1000px;bottom:0;background:#0B1442}}
 .cizgi{{left:0;right:0;top:999px;height:3px;background:linear-gradient(90deg,transparent,#F2C14E 30%,#F2C14E 70%,transparent);opacity:.8}}
-.yazi{{left:0;right:0;top:1050px;text-align:center}}
+.yazi{{left:0;right:0;top:1040px;text-align:center}}
 .d{{font-family:'Archivo';font-stretch:104%;text-transform:uppercase;line-height:1;letter-spacing:.005em}}
-.b1{{font-size:44px;font-weight:900;color:#F2C14E;text-shadow:0 4px 18px rgba(0,0,0,.35)}}
-.b2{{margin-top:14px;font-size:33px;font-weight:600;color:#fff;letter-spacing:.06em}}
+.b1{{margin-top:12px;font-size:66px;font-weight:900;color:#F2C14E;letter-spacing:.04em;text-shadow:0 4px 18px rgba(0,0,0,.35)}}
+.b2{{font-size:31px;font-weight:600;color:#fff;letter-spacing:.06em}}
 .logo{{left:50%;transform:translateX(-50%);bottom:44px;display:flex;flex-direction:column;align-items:center;gap:7px}}
 .logo .i{{height:70px}} .logo .y{{height:40px;filter:brightness(0) invert(1)}}
 </style></head><body>
 <div class="abs bg"></div><div class="abs gecis"></div><div class="abs bant"></div><div class="abs cizgi"></div>
 <div class="abs yazi">
- <div class="d b1">Çevre, Çocuklar ve Gençler İçin</div>
- <div class="d b2">Kartal Belediyesi’ni Ziyaret Ettik</div>
+ <div class="d b2">Kartal Belediyesi ve Yakacık Final Okulları</div>
+ <div class="d b1">İş Birliği</div>
 </div>
 <div class="abs logo"><img class="i" src="logo-isaret.png"><img class="y" src="logo-yazi.png"></div>
 </body></html>"""
