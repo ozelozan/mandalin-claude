@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;700;800&display=swap&subset=latin-ext">
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070B26}
+#root{position:absolute;inset:0;overflow:hidden;background:#070B26}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.bg{position:absolute;inset:-2%;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0}
+.cx{position:absolute;left:0;right:0;text-align:center}
+/* yazı ailesi: Cinzel (başlık) + Montserrat (etiket, hap, alt yazı) */
+.T{font-family:'Cinzel',serif;font-weight:900;line-height:1.04;letter-spacing:.03em;
+ background:linear-gradient(100deg,#A87318 0%,#F4D98A 18%,#FFF8DC 27%,#E6B850 40%,#9C6B12 55%,#F6DC8C 72%,#FFF3C4 80%,#C99434 100%);
+ background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 18px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(233,196,94,.35))}
+.L{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;letter-spacing:.38em;color:#E9C45E;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.M{font-family:'Montserrat',sans-serif;font-weight:700;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+.chip{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:30px;letter-spacing:.06em;color:#FFEFB8;
+ border:3px solid rgba(233,196,94,.85);background:rgba(7,11,38,.55);border-radius:999px;padding:12px 28px 11px;margin:9px 7px;
+ box-shadow:0 0 22px rgba(233,196,94,.25),inset 0 0 14px rgba(233,196,94,.15)}
+.frame{position:absolute;border:10px solid transparent;border-radius:18px;
+ background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,#FFF4C2,#C9952C 35%,#FFF0B0 55%,#9C6B12 80%,#F3D37A) border-box;
+ box-shadow:0 0 50px rgba(233,196,94,.45),0 25px 60px rgba(0,0,0,.6);overflow:hidden}
+.frame .im{position:absolute;inset:0;background-size:cover;background-position:center}
+.frame .gl{position:absolute;top:-20%;bottom:-20%;width:35%;left:-40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.55),rgba(255,255,255,0));transform:skewX(-18deg);mix-blend-mode:screen}
+#lock{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:40;visibility:hidden}
+#lock .i{width:92px} #lock .y{width:330px;filter:brightness(0) invert(1)}
+#sp{position:absolute;inset:0;z-index:30;pointer-events:none}
+.pt{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FFE9A0 30%,rgba(233,196,94,0) 70%)}
+.sq{position:absolute;width:12px;height:12px;background:linear-gradient(135deg,#FFF4C2,#C9952C 60%,#7a520e);border-radius:2px}
+#flare{position:absolute;inset:0;z-index:50;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(255,240,190,.95),rgba(233,196,94,.55) 35%,rgba(120,80,10,0) 75%)}
+#streak{position:absolute;left:-30%;width:160%;top:50%;height:60px;margin-top:-30px;z-index:51;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,250,225,1),rgba(255,214,120,.6) 30%,rgba(255,200,90,0) 70%);filter:blur(6px)}
+.burst{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:2px;background:linear-gradient(135deg,#FFF4C2,#D9A93C);opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.5" data-width="1080" data-height="1920">
+
+ <!-- S1 kanca -->
+ <div id="s1" class="sc">
+  <div class="bg" style="background-image:url(assets/b1-acilis.jpg)"></div>
+  <div class="cx" style="top:640px"><div id="t1a" class="T" style="font-size:230px">ALTIN</div><div id="t1b" class="T" style="font-size:290px;margin-top:-6px">YIL</div></div>
+  <div id="s1x" class="cx M" style="top:1460px;font-size:46px;font-weight:600">Bazı yıllar takvimde kalır…</div>
+  <div id="s1y" class="cx M" style="top:1530px;font-size:52px;font-weight:800;color:#F6DC8C">…bazıları altınla yazılır.</div>
+ </div>
+
+ <!-- S2 isim -->
+ <div id="s2" class="sc">
+  <div class="bg" style="background-image:url(assets/b2-bina.jpg);background-position:50% 70%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,.55) 0%,rgba(7,11,38,0) 42%)"></div>
+  <img id="s2i" src="assets/logo-isaret.png" style="position:absolute;left:430px;top:170px;width:220px">
+  <img id="s2y" src="assets/logo-yazi.png" style="position:absolute;left:190px;top:420px;width:700px;filter:brightness(0) invert(1) drop-shadow(0 4px 14px rgba(0,0,0,.6))">
+  <div id="s2t" class="cx T" style="top:640px;font-size:118px">ALTIN YILI</div>
+ </div>
+
+ <!-- S3 akademik -->
+ <div id="s3" class="sc">
+  <div class="bg" style="background-image:url(assets/b3-akademik.jpg);background-position:50% 40%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 55%,rgba(7,11,38,.85) 72%)"></div>
+  <div class="cx" style="top:1260px"><div id="s3l" class="L">AKADEMİK</div><div id="s3t" class="T" style="font-size:118px;margin-top:22px">AKADEMİDE<br>ZİRVE</div>
+   <div style="margin-top:34px;padding:0 50px"><span class="chip c3">TÜRKİYE ŞAMPİYONLUKLARI</span><span class="chip c3">TAM PUANLAR</span><span class="chip c3">MATEMATİK MADALYALARI</span></div></div>
+ </div>
+
+ <!-- S4 olimpiyat -->
+ <div id="s4" class="sc">
+  <div class="bg" style="background-image:url(assets/b4-olimpiyat.jpg);background-position:50% 30%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 50%,rgba(7,11,38,.8) 68%)"></div>
+  <img id="m2" src="assets/madalya-gumus.png" style="position:absolute;left:150px;top:820px;width:210px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))">
+  <img id="m1" src="assets/madalya-altin.png" style="position:absolute;left:420px;top:760px;width:240px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))">
+  <img id="m3" src="assets/madalya-bronz.png" style="position:absolute;left:720px;top:820px;width:210px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))">
+  <div class="cx" style="top:1270px"><div id="s4l" class="L">ULUSLARARASI OLİMPİYATLAR</div><div id="s4t" class="T" style="font-size:104px;margin-top:22px">DÜNYA SAHNESİNDE<br>MADALYA</div>
+   <div style="margin-top:34px"><span class="chip c4">MATEMATİK OLİMPİYATLARI</span><span class="chip c4">DÜNYA FİNALİ</span></div></div>
+ </div>
+
+ <!-- S5 spor -->
+ <div id="s5" class="sc">
+  <div class="bg" style="background-image:url(assets/b5-spor.jpg);background-position:50% 50%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 50%,rgba(7,11,38,.88) 70%)"></div>
+  <div id="f5" class="frame" style="left:250px;top:250px;width:580px;height:770px;transform:rotate(-3deg)"><div class="im" style="background-image:url(assets/bora.jpg);background-position:50% 30%"></div><div class="gl"></div></div>
+  <div class="cx" style="top:1180px"><div id="s5l" class="L">SPORTİF</div><div id="s5t" class="T" style="font-size:90px;margin-top:22px">HAVUZDA, SAHADA,<br>KÜRSÜDE</div>
+   <div style="margin-top:30px;padding:0 40px"><span class="chip c5">TÜRKİYE BİRİNCİLİKLERİ</span><span class="chip c5">YÜZME</span><span class="chip c5">BASKETBOL</span><span class="chip c5">OKÇULUK</span><span class="chip c5">SATRANÇ</span><span class="chip c5">TENİS</span></div></div>
+ </div>
+
+ <!-- S6 sanat -->
+ <div id="s6" class="sc">
+  <div class="bg" style="background-image:url(assets/b6-sanat.jpg);background-position:50% 45%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 55%,rgba(7,11,38,.85) 72%)"></div>
+  <div id="f6" class="frame" style="left:150px;top:330px;width:780px;height:600px;transform:rotate(2deg)"><div class="im" style="background-image:url(assets/koro.jpg);background-position:50% 25%"></div><div class="gl"></div></div>
+  <div class="cx" style="top:1260px"><div id="s6l" class="L">SANATSAL</div><div id="s6t" class="T" style="font-size:118px;margin-top:22px">SANATTA VE<br>SAHNEDE</div>
+   <div style="margin-top:34px"><span class="chip c6">SERGİLER</span><span class="chip c6">SAHNE</span><span class="chip c6">KORO</span></div></div>
+ </div>
+
+ <!-- S7 yurt dışı -->
+ <div id="s7" class="sc">
+  <div class="bg" id="b7" style="background-image:url(assets/b7-yurtdisi.jpg);background-position:50% 30%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 55%,rgba(7,11,38,.8) 70%)"></div>
+  <div class="cx" style="top:1260px"><div id="s7l" class="L">YURT DIŞI</div><div id="s7t" class="T" style="font-size:118px;margin-top:22px">SINIRLARIN<br>ÖTESİNDE</div>
+   <div style="margin-top:34px;padding:0 40px"><span class="chip c7">YURT DIŞI ÜNİVERSİTE KABULLERİ</span><span class="chip c7">ULUSLARARASI KONFERANSLAR</span></div></div>
+ </div>
+
+ <!-- S8 hepsi bir arada -->
+ <div id="s8" class="sc">
+  <div class="bg" style="background-image:url(assets/b1-acilis.jpg);filter:brightness(.55) blur(6px)"></div>
+  <div class="frame g8" style="left:110px;top:270px;width:420px;height:460px"><div class="im" style="background-image:url(assets/kursu.jpg);background-position:50% 30%"></div><div class="gl"></div></div>
+  <div class="frame g8" style="left:550px;top:270px;width:420px;height:460px"><div class="im" style="background-image:url(assets/b3-akademik.jpg);background-position:50% 45%"></div><div class="gl"></div></div>
+  <div class="frame g8" style="left:110px;top:750px;width:420px;height:460px"><div class="im" style="background-image:url(assets/bora.jpg);background-position:50% 35%"></div><div class="gl"></div></div>
+  <div class="frame g8" style="left:550px;top:750px;width:420px;height:460px"><div class="im" style="background-image:url(assets/koro.jpg);background-position:50% 30%"></div><div class="gl"></div></div>
+  <div id="s8t" class="cx T" style="top:1340px;font-size:100px">HİÇBİR BAŞARI<br>TESADÜF DEĞİLDİR</div>
+ </div>
+
+ <!-- S9 slogan -->
+ <div id="s9" class="sc">
+  <div class="bg" style="background-image:url(assets/b9-kursu.jpg);background-position:50% 40%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(7,11,38,0) 58%,rgba(7,11,38,.8) 74%)"></div>
+  <div id="s9a" class="cx M" style="top:1250px;font-size:54px;font-weight:800;letter-spacing:.08em">ŞAMPİYONLARIN OKULUNDA</div>
+  <div id="s9b" class="cx T" style="top:1350px;font-size:170px">SIRADAKİ<br>SEN OL</div>
+  <div id="bz"></div>
+ </div>
+
+ <!-- S10 kapanış -->
+ <div id="s10" class="sc">
+  <div class="bg" style="background-image:url(assets/b1-acilis.jpg);filter:brightness(.6)"></div>
+  <img id="ki" src="assets/logo-isaret.png" style="position:absolute;left:360px;top:520px;width:360px">
+  <img id="ky" src="assets/logo-yazi.png" style="position:absolute;left:180px;top:930px;width:720px;filter:brightness(0) invert(1)">
+  <div id="kl" style="position:absolute;top:1160px;left:340px;width:400px;height:3px;background:linear-gradient(90deg,transparent,#E9C45E,transparent)"></div>
+  <div id="kt" class="cx M" style="top:1210px;font-size:64px;font-weight:800;letter-spacing:.04em">0545 365 39 39</div>
+  <div id="ka" class="cx M" style="top:1310px;font-size:34px;font-weight:600;color:#E3E6F7;line-height:1.45">Çarşı Mh. Enis Akaygen Sk. No:15<br>Yakacık · Kartal / İstanbul</div>
+ </div>
+
+ <div id="lock"><img class="i" src="assets/logo-isaret.png"><img class="y" src="assets/logo-yazi.png"></div>
+ <div id="sp"></div>
+ <div id="flare"></div><div id="streak"></div>
+</div>
+
+<script>
+// deterministik rastgele
+let seed=7; const R=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const D=35.5, tl=gsap.timeline({paused:true});
+// --- kalıcı payet/parıltı katmanı (sahneler arası süreklilik)
+const sp=document.getElementById('sp');
+for(let i=0;i<70;i++){const sq=R()<.45;const e=document.createElement('div');e.className=sq?'sq':'pt';const s=sq?(6+R()*10):(8+R()*26);
+ e.style.width=e.style.height=s+'px';e.style.left=(R()*1080)+'px';e.style.top=(-60-R()*1900)+'px';sp.appendChild(e);
+ const sp0=40+R()*70; // px/sn
+ tl.fromTo(e,{y:0,rotation:R()*180,opacity:.25+R()*.6},{y:sp0*D+1900,rotation:'+='+(200+R()*500),duration:D,ease:'none'},0);
+ if(!sq) tl.to(e,{scale:.3,repeat:Math.floor(D/1.2),yoyo:true,duration:.6+R()*.6,ease:'sine.inOut'},R()*1.2);}
+// --- yardımcılar
+const SC=['#s1','#s2','#s3','#s4','#s5','#s6','#s7','#s8','#s9','#s10'];
+const CUT=[0,5.3,8.3,12.75,16.45,19.45,22.4,25.5,28.0,31.7,D];
+function shine(sel,t,d=1.4){tl.fromTo(sel,{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:d,ease:'power2.inOut'},t);}
+function title(sel,t){tl.fromTo(sel,{opacity:0,y:40,scaleX:1.28,filter:'blur(14px) drop-shadow(0 6px 18px rgba(0,0,0,.75))'},{opacity:1,y:0,scaleX:1,filter:'blur(0px) drop-shadow(0 6px 18px rgba(0,0,0,.75))',duration:.8,ease:'power3.out'},t);shine(sel,t+.25);}
+function up(sel,t,d=.5){tl.fromTo(sel,{opacity:0,y:30},{opacity:1,y:0,duration:d,ease:'power2.out'},t);}
+function chips(sel,ts){document.querySelectorAll(sel).forEach((c,i)=>tl.fromTo(c,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:'back.out(2.2)'},ts[Math.min(i,ts.length-1)]+(i>=ts.length?(i-ts.length+1)*.18:0)));}
+function frameIn(sel,t,rot){tl.fromTo(sel,{opacity:0,scale:1.25,rotation:rot*3,filter:'blur(10px)'},{opacity:1,scale:1,rotation:rot,filter:'blur(0px)',duration:.7,ease:'power3.out'},t);tl.fromTo(sel+' .gl',{xPercent:0},{xPercent:520,duration:1.1,ease:'power1.inOut'},t+.5);}
+// sahne ömürleri + yakınlaşarak geçiş (zoom-through) + altın ışık patlaması
+SC.forEach((s,i)=>{const a=CUT[i],b=CUT[i+1];const bg=s+' .bg';
+ tl.set(s,{visibility:'visible'},Math.max(0,a-.35));
+ if(i>0){tl.fromTo(s,{opacity:0,scale:1.18,filter:'blur(14px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.6,ease:'power2.out'},a-.3);}
+ tl.fromTo(bg,{scale:1.0},{scale:1.09,duration:b-a+.4,ease:'none'},a-.3);
+ if(i<SC.length-1){tl.to(s,{scale:1.14,opacity:0,filter:'blur(12px)',duration:.45,ease:'power2.in'},b-.32);tl.set(s,{visibility:'hidden'},b+.2);}
+ if(i>0){tl.fromTo('#flare',{opacity:0,scale:.6},{opacity:.85,scale:1.2,duration:.22,ease:'power2.out'},a-.25);tl.to('#flare',{opacity:0,duration:.4,ease:'power2.in'},a-.03);
+  tl.fromTo('#streak',{opacity:0,scaleX:.3},{opacity:.9,scaleX:1.1,duration:.25,ease:'power2.out'},a-.25);tl.to('#streak',{opacity:0,duration:.35},a);}
+});
+// üst logo: 3-9. sahneler
+tl.set('#lock',{visibility:'visible'},8.0);tl.fromTo('#lock',{opacity:0,y:-30},{opacity:1,y:0,duration:.5,ease:'power2.out'},8.1);
+tl.to('#lock',{opacity:0,duration:.35},31.4);
+// S1
+title('#t1a',.7); title('#t1b',1.05);
+up('#s1x',.9); tl.to('#s1x',{opacity:0,duration:.3},2.6);
+up('#s1y',2.85);
+tl.fromTo(['#t1a','#t1b'],{scale:1},{scale:1.06,duration:.35,yoyo:true,repeat:1,ease:'power2.out'},3.75); shine('#t1a',3.75,1.0); shine('#t1b',3.8,1.0);
+tl.fromTo('#flare',{opacity:0},{opacity:.55,duration:.15},3.75);tl.to('#flare',{opacity:0,duration:.5},3.9);
+// S2
+tl.fromTo('#s2i',{opacity:0,y:-200,scale:.5,rotation:-25},{opacity:1,y:0,scale:1,rotation:0,duration:.8,ease:'back.out(1.6)'},5.45);
+tl.fromTo('#s2y',{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)',duration:.8,ease:'power2.inOut'},5.8);
+title('#s2t',7.05);
+// S3
+up('#s3l',8.5); title('#s3t',8.75); chips('.c3',[10.3,11.6,12.0]);
+// S4
+up('#s4l',12.95); title('#s4t',13.2);
+tl.fromTo('#m1',{opacity:0,y:-500,rotation:-20},{opacity:1,y:0,rotation:0,duration:.6,ease:'bounce.out'},14.1);
+tl.fromTo('#m2',{opacity:0,y:-500,rotation:15},{opacity:1,y:0,rotation:-6,duration:.6,ease:'bounce.out'},14.75);
+tl.fromTo('#m3',{opacity:0,y:-500,rotation:-15},{opacity:1,y:0,rotation:6,duration:.6,ease:'bounce.out'},15.55);
+chips('.c4',[13.6,15.9]);
+// S5
+frameIn('#f5',16.45,-3); up('#s5l',16.6); title('#s5t',16.85); chips('.c5',[17.9,18.2]);
+// S6
+frameIn('#f6',19.45,2); up('#s6l',19.6); title('#s6t',19.85); chips('.c6',[20.9,21.2,21.5]);
+// S7
+up('#s7l',22.6); title('#s7t',22.85); chips('.c7',[23.9,24.4]);
+tl.fromTo('#b7',{backgroundPosition:'50% 30%'},{backgroundPosition:'62% 30%',duration:3.5,ease:'none'},22.2);
+// S8: kareler müzik vuruşunda
+document.querySelectorAll('.g8').forEach((g,i)=>{const t=25.45+i*.22;tl.fromTo(g,{opacity:0,scale:1.3,filter:'blur(8px) brightness(2.2)'},{opacity:1,scale:1,filter:'blur(0px) brightness(1)',duration:.4,ease:'power3.out'},t);tl.fromTo(g.querySelector('.gl'),{xPercent:0},{xPercent:520,duration:.9},t+.3);});
+title('#s8t',25.8);
+// S9
+up('#s9a',28.2,.6); title('#s9b',29.9);
+tl.fromTo('#flare',{opacity:0},{opacity:.7,duration:.15},29.95);tl.to('#flare',{opacity:0,duration:.6},30.1);
+const bz=document.getElementById('bz');
+for(let i=0;i<60;i++){const e=document.createElement('div');e.className='burst';e.style.top='1500px';bz.appendChild(e);const a=R()*Math.PI*2,r=300+R()*600;
+ tl.fromTo(e,{x:0,y:0,opacity:1,rotation:0,scale:.6+R()},{x:Math.cos(a)*r,y:Math.sin(a)*r*.8+250,opacity:0,rotation:360+R()*720,duration:1.6+R()*.8,ease:'power3.out'},29.95);}
+// S10
+tl.fromTo('#ki',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.7,ease:'back.out(1.7)'},31.9);
+tl.fromTo('#ky',{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)',duration:.7,ease:'power2.inOut'},32.3);
+tl.fromTo('#kl',{scaleX:0},{scaleX:1,duration:.5},32.8); up('#kt',32.9); up('#ka',33.1);
+tl.set({}, {}, D);
+window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
