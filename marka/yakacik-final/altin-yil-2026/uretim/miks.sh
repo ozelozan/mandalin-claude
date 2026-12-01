@@ -9,7 +9,7 @@ args=(-i $K/vo-emre-v1.mp3 -i $K/muzik-v1.mp3)
 f="[0]adelay=600:all=1,apad=whole_dur=${D},asplit=2[vo][sc];[1]atrim=0:${D},afade=t=out:st=33.6:d=1.9,volume=0.5[mus];[mus][sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=300[duck];"
 mixin="[vo][duck]"; n=2; i=2
 for t in $W; do args+=(-i ses/whoosh$(( (i%2)+1 )).mp3); f+="[$i]volume=0.35,adelay=$(( int(t*1000) )):all=1[w$i];"; mixin+="[w$i]"; i=$((i+1)); n=$((n+1)); done
-for t in 14.5 15.15 15.95; do args+=(-i ses/vurus.mp3); f+="[$i]volume=0.5,adelay=$(( int(t*1000) )):all=1[w$i];"; mixin+="[w$i]"; i=$((i+1)); n=$((n+1)); done
+for t in 14.5 15.15 15.95 28.6 28.9 29.2; do args+=(-i ses/vurus.mp3); f+="[$i]volume=0.5,adelay=$(( int(t*1000) )):all=1[w$i];"; mixin+="[w$i]"; i=$((i+1)); n=$((n+1)); done
 args+=(-i ses/damga.mp3); f+="[$i]volume=0.7,adelay=29950:all=1[w$i];"; mixin+="[w$i]"; n=$((n+1))
 f+="${mixin}amix=inputs=${n}:normalize=0,atrim=0:${D}[out]"
 ffmpeg -y -loglevel error $args -filter_complex "$f" -map "[out]" -ar 48000 -ac 2 ses/miks-ham.wav
