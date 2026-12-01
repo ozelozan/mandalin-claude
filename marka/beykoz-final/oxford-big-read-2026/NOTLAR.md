@@ -24,3 +24,8 @@
 - Ölçüm (1638x2048, renkli piksel): amblem/yazı genişliği 0.40, amblem-yazı boşluğu = yazı yüksekliğinin 0.41'i, yazı genişliği = görsel genişliğinin %23,8'i, alt boşluk %3,6.
 - `kaynak/logo_ig_olcu.py` → `kaynak/logo-dikey-ig.png` (kurum logolarındaki `beykoz logo dikey.png` bununla değiştirildi).
 - Üretim: `python3 kaynak/uret_v2.py 206 52 logo-dikey-ig.png beykoz-final-oxford-big-read-v4.jpg` (logo 258x206, yazı genişliği 257 px).
+
+## v5 (1 Aralık 2026)
+- Ozan: "31 March" kartı üstteki kapaklara yapışık, logo ile arası çok açık; boşluklarda eşitlik/denge her tasarımda korunmalı.
+- `kaynak/uret_v5.py`: kart orijinal pikselleriyle kesilip aşağı taşındı, eski yeri yandaki zeminden yatay geçişle dolduruldu. Kapak altı → kart üstü = kart altı → logo üstü = 68 px (kapak_alt 869, kart 938-1114, logo 1182-1388, alt boşluk 52).
+- Çıktı: `cikti/beykoz-final-oxford-big-read-v5.jpg`.
