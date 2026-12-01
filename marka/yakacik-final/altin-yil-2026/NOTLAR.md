@@ -1,7 +1,7 @@
 # Yakacık Final · Altın Yıl Reels · üretim notları
 
 **Tarih:** 1 Aralık 2026
-**Çıktı:** `cikti/Yakacik-Final-Altin-Yil-reels-v2.mp4` (1080×1920, 30 fps, 35,5 sn, −14 LUFS). v1 aynı klasörde.
+**Çıktı:** `cikti/Yakacik-Final-Altin-Yil-reels-v3.mp4` (1080×1920, 30 fps, 35,5 sn, −14 LUFS). v1 ve v2 aynı klasörde.
 
 ## Kurallar (Ozan, 1 Aralık 2026)
 - Tek video. Kategoriler öne çıkar, öğrenciler tek tek vurgulanmaz. Dönem ya da yıl yazılmaz.
@@ -63,3 +63,6 @@ ffmpeg -i uretim/goruntu-v1.mp4 -i uretim/ses/miks.wav -map 0:v -map 1:a -c:v co
   - Kupalar DZurKiIjGLx afişinden `kaynak/kupa-dekupe.py` ile kesildi.
 - **Ses:** kupa inişlerinde 28,6 / 28,9 / 29,2 sn'de vuruş sesi var.
 - **İndirme yöntemi:** Chrome çoklu indirmeyi engelliyor. Görseller IndexedDB'de toplanıp tek bir yığın JPEG olarak indirildi, sonra ffmpeg ile parçalandı.
+
+## v3 (1 Aralık 2026)
+- S8 dördüncü kare: koro çıkarıldı, yerine havuz sahnesindeki okul sporları kürsüsü fotoğrafı (bora.jpg) kondu.
