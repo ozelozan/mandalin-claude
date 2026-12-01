@@ -1,17 +1,18 @@
 """v2: Magnific ile genişletilmiş zemine orijinal ChatGPT görselini (yazılar bozulmasın diye)
 yumuşak kenarla geri koyar, 1080x1440'a indirir, dikey logoyu (amblem üstte, yazı altta) alt ortaya yerleştirir.
 
-Kullanım: python3 kaynak/uret_v2.py [logo_yukseklik=290] [alt_bosluk=50]
+Kullanım: python3 kaynak/uret_v2.py [logo_yukseklik=290] [alt_bosluk=50] [logo_dosyasi] [cikti_adi]
 """
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 K = Path(__file__).resolve().parent
-CIKTI = K.parent / "cikti" / "beykoz-final-oxford-big-read-v2.jpg"
 W, H = 1080, 1440
 logo_h = int(sys.argv[1]) if len(sys.argv) > 1 else 290
 alt = int(sys.argv[2]) if len(sys.argv) > 2 else 50
+LOGO = sys.argv[3] if len(sys.argv) > 3 else "logo-dikey.png"
+CIKTI = K.parent / "cikti" / (sys.argv[4] if len(sys.argv) > 4 else "beykoz-final-oxford-big-read-v2.jpg")
 
 zemin = Image.open(K / "genisletilmis-v2.png").convert("RGB")   # 1232x1640
 orj = Image.open(K / "chatgpt-v1.png").convert("RGB")           # 1092x1440
@@ -27,7 +28,7 @@ hw = round(zemin.height * W / H)
 x0 = (zemin.width - hw) // 2
 img = zemin.crop((x0, 0, x0 + hw, zemin.height)).resize((W, H), Image.LANCZOS)
 
-logo = Image.open(K / "logo-dikey.png").convert("RGBA")
+logo = Image.open(K / LOGO).convert("RGBA")
 logo = logo.crop(logo.getbbox())
 lw = round(logo.width * logo_h / logo.height)
 logo = logo.resize((lw, logo_h), Image.LANCZOS)

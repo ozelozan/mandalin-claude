@@ -12,3 +12,9 @@
 - Çözüm: ChatGPT görseli Magnific Expand ile 1232x1640'a genişletildi (`kaynak/genisletilmis-v2.png`, 130 kredi). Expand yazıları yeniden çizdiği için orijinal ChatGPT görseli (70,1) ofsetiyle yumuşak kenarla geri yapıştırıldı → yazılar birebir ChatGPT çıktısı.
 - Logo: `kaynak/logo-dikey.png` (kurum_logolar/beykoz logo.png, orijinal), 337x290, alttan 50 px, plakasız.
 - Üretim: `python3 kaynak/uret_v2.py 290 50` → `cikti/beykoz-final-oxford-big-read-v2.jpg` (1080x1440).
+
+## v3 (1 Aralık 2026)
+- Ozan: amblem yazıya göre çok büyük, küçült; kurum logolarında bu logo olmalı.
+- `kaynak/logo_dikey_duzenle.py`: orijinal dikey logodan amblem ve yazıyı saydam satır bandından ayırır, amblemi yazı genişliğinin %38'ine indirir (boşluk = yazı yüksekliğinin %12'si). Yeniden çizim/renk değişimi yok.
+- Yeni logo: `kaynak/logo-dikey-kucuk-amblem.png` → kurum logolarına da `marka/kurum_logolar/beykoz logo dikey.png` olarak kopyalandı (orijinal `beykoz logo.png` duruyor).
+- Üretim: `python3 kaynak/uret_v2.py 280 55 logo-dikey-kucuk-amblem.png beykoz-final-oxford-big-read-v3.jpg` (logo 419x280).
