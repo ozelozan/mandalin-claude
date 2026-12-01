@@ -18,3 +18,9 @@
 - `kaynak/logo_dikey_duzenle.py`: orijinal dikey logodan amblem ve yazıyı saydam satır bandından ayırır, amblemi yazı genişliğinin %38'ine indirir (boşluk = yazı yüksekliğinin %12'si). Yeniden çizim/renk değişimi yok.
 - Yeni logo: `kaynak/logo-dikey-kucuk-amblem.png` → kurum logolarına da `marka/kurum_logolar/beykoz logo dikey.png` olarak kopyalandı (orijinal `beykoz logo.png` duruyor).
 - Üretim: `python3 kaynak/uret_v2.py 280 55 logo-dikey-kucuk-amblem.png beykoz-final-oxford-big-read-v3.jpg` (logo 419x280).
+
+## v4 (1 Aralık 2026)
+- Ozan: v3'te logo hâlâ çok büyük; ölçü olarak Beykoz Final Instagram gönderisi https://www.instagram.com/p/DgHNs5dCurc/ (24 Kasım Öğretmenler Günü) verildi.
+- Ölçüm (1638x2048, renkli piksel): amblem/yazı genişliği 0.40, amblem-yazı boşluğu = yazı yüksekliğinin 0.41'i, yazı genişliği = görsel genişliğinin %23,8'i, alt boşluk %3,6.
+- `kaynak/logo_ig_olcu.py` → `kaynak/logo-dikey-ig.png` (kurum logolarındaki `beykoz logo dikey.png` bununla değiştirildi).
+- Üretim: `python3 kaynak/uret_v2.py 206 52 logo-dikey-ig.png beykoz-final-oxford-big-read-v4.jpg` (logo 258x206, yazı genişliği 257 px).
