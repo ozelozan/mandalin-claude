@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- Beykoz Final · PMUN Reels v1. Taban: uretim/taban.py (xfade geçişli 11 klip), altyazı: uretim/altyazi.py. Ses miksi ffmpeg'de (uretim/miks.sh). -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "MontserratTR"; font-weight: 700; src: url("assets/fonts/Montserrat-Bold.ttf"); }
+  @font-face { font-family: "MontserratTR"; font-weight: 800; src: url("assets/fonts/Montserrat-ExtraBold.ttf"); }
+  @font-face { font-family: "MontserratTR"; font-weight: 900; src: url("assets/fonts/Montserrat-Black.ttf"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "MontserratTR", sans-serif; color: #fff; background: #000; }
+  .abs { position: absolute; }
+  :root { --lac: #1b1f6e; --kir: #e2231a; }
+  #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 760px; }
+  #cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%); }
+
+  /* açılış: grup fotoğrafı kadrajı doldurur */
+  #f1 { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+  #f1 img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
+  #f1sh { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(180deg, rgba(10,12,50,0.78) 0%, rgba(10,12,50,0.55) 30%, rgba(10,12,50,0) 52%); }
+  #ttl { left: 0; top: 250px; width: 1080px; text-align: center; }
+  #pmun { font-weight: 900; font-size: 250px; line-height: 1; letter-spacing: 6px; white-space: nowrap; }
+  #pmun span { display: inline-block; text-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+  #tline { margin: 28px auto 0; width: 520px; height: 10px; border-radius: 5px; background: var(--kir); transform-origin: 50% 50%; }
+  #tsub { margin-top: 34px; font-weight: 800; font-size: 46px; letter-spacing: 7px; line-height: 1.25; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+  #tsub2 { margin-top: 26px; font-weight: 700; font-size: 34px; letter-spacing: 4px; opacity: 0.92; text-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+
+  /* köprü: grup fotoğrafı tam, bulanık zemin */
+  #f2 { left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; transform-origin: 540px 1000px; }
+  #f2 .bl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #f2 .ph { position: absolute; left: 0; top: 470px; width: 1080px; height: 1440px; transform-origin: 540px 720px; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 80px, #000 1360px, rgba(0,0,0,0) 1440px); }
+  #slg { left: 0; top: 150px; width: 1080px; text-align: center; font-weight: 900; font-size: 84px; line-height: 1.22; letter-spacing: -1px; }
+  #slg .l { display: block; white-space: nowrap; text-shadow: 0 6px 28px rgba(0,0,0,0.5); }
+  #slg .hl { display: inline-block; margin-left: 22px; padding: 6px 0 12px; border-radius: 22px; background: var(--kir); box-shadow: -26px 0 0 0 var(--kir), 26px 0 0 0 var(--kir); }
+
+  /* altyazı */
+  .cap { left: 40px; width: 1000px; top: 1210px; text-align: center; font-weight: 800; font-size: 58px; line-height: 1.5; letter-spacing: -0.5px; opacity: 0; }
+  .cw { display: inline-block; position: relative; padding: 12px 0 14px; margin: 0 10px; line-height: 1; border-radius: 18px; text-shadow: 0 3px 14px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.6); }
+
+  #wlogo { left: 430px; top: 1452px; width: 220px; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45)); opacity: 0; }
+
+  /* kapanış */
+  #end { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; }
+  #endbar { left: 0; top: 0; width: 1080px; height: 36px; background: var(--kir); }
+  #elogo { left: 360px; top: 690px; width: 360px; }
+  #eline { left: 440px; top: 1010px; width: 200px; height: 8px; border-radius: 4px; background: var(--kir); transform-origin: 50% 50%; }
+  #etx { left: 0; top: 1050px; width: 1080px; text-align: center; color: var(--lac); font-weight: 800; font-size: 34px; letter-spacing: 5px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="52.4" data-width="1080" data-height="1920">
+  <div id="cam" class="abs">
+    <video id="v-taban" src="assets/taban.mp4" data-start="2.8" data-duration="43.333" muted playsinline></video>
+  </div>
+  <div id="vig" class="abs"></div>
+  <div id="caps" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+
+  <div id="f1" class="abs"><img src="assets/grup.jpg"><div id="f1sh" class="abs"></div></div>
+  <div id="ttl" class="abs">
+    <div id="pmun"><span>P</span><span>M</span><span>U</span><span>N</span></div>
+    <div id="tline"></div>
+    <div id="tsub">PRIMARY MODEL<br>UNITED NATIONS</div>
+    <div id="tsub2"></div>
+  </div>
+
+  <div id="f2" class="abs"><img class="bl" src="assets/grup-blur.jpg"><img class="ph" src="assets/grup-tam.jpg"></div>
+  <div id="slg" class="abs"><span class="l" id="s1">Think globally,</span><span class="l" id="s2">act <span class="hl">diplomatically!</span></span></div>
+
+  <img id="wlogo" class="abs" src="assets/logo-beyaz.png">
+
+  <div id="end" class="abs" style="transform: translateY(1960px)"><div id="endbar" class="abs"></div>
+    <img id="elogo" class="abs" src="assets/logo-renkli.png">
+    <div id="eline" class="abs"></div>
+    <div id="etx" class="abs">PRIMARY MODEL UNITED NATIONS</div>
+  </div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+var tl = gsap.timeline({ paused: true });
+function U(s) { return s.toLocaleUpperCase("tr-TR"); }
+document.getElementById("tsub2").textContent = U("Beykoz Final Okulları");
+var ALT = [{"n":"01","s":3.0,"e":6.333,"w":[{"w":"PMUN","s":3.22,"e":3.64},{"w":"means","s":3.64,"e":4.08},{"w":"Primary","s":4.08,"e":4.68},{"w":"Model","s":4.68,"e":5.18},{"w":"United","s":5.18,"e":5.52},{"w":"Nations.","s":5.52,"e":6.14}]},{"n":"02","s":6.333,"e":12.533,"w":[{"w":"We","s":6.553,"e":6.653},{"w":"want","s":6.703,"e":7.113},{"w":"to","s":7.113,"e":7.633},{"w":"make","s":7.633,"e":8.233},{"w":"the","s":8.233,"e":8.873},{"w":"world","s":8.873,"e":9.593},{"w":"a","s":9.593,"e":10.633},{"w":"better","s":10.633,"e":11.253},{"w":"place.","s":11.253,"e":11.813}]},{"n":"03","s":12.533,"e":16.633,"w":[{"w":"In","s":12.753,"e":13.443},{"w":"PMUN,","s":13.443,"e":13.843},{"w":"we","s":13.923,"e":14.203},{"w":"act","s":14.203,"e":14.383},{"w":"like","s":14.383,"e":14.563},{"w":"diplomats","s":14.563,"e":15.043},{"w":"from","s":15.043,"e":15.303},{"w":"different","s":15.303,"e":15.663},{"w":"countries.","s":15.663,"e":16.163}]},{"n":"04","s":16.633,"e":21.5,"w":[{"w":"We","s":16.853,"e":17.093},{"w":"will","s":17.093,"e":17.453},{"w":"talk","s":17.453,"e":17.853},{"w":"about","s":17.853,"e":18.273},{"w":"important","s":18.273,"e":19.893},{"w":"problems","s":19.893,"e":20.613},{"w":"in","s":20.613,"e":20.993},{"w":"the","s":20.993,"e":21.133},{"w":"world.","s":21.143,"e":21.293}]},{"n":"05","s":21.5,"e":24.233,"w":[{"w":"We","s":21.72,"e":21.97},{"w":"will","s":21.97,"e":22.31},{"w":"listen","s":22.31,"e":22.59},{"w":"carefully","s":22.59,"e":23.25},{"w":"to","s":23.25,"e":23.61},{"w":"each","s":23.61,"e":23.75},{"w":"other.","s":23.76,"e":23.99}]},{"n":"06","s":24.233,"e":27.533,"w":[{"w":"We","s":24.453,"e":24.843},{"w":"will","s":24.843,"e":25.423},{"w":"share","s":25.423,"e":25.843},{"w":"our","s":25.843,"e":26.283},{"w":"ideas","s":26.283,"e":26.783},{"w":"collectively.","s":26.783,"e":27.343}]},{"n":"07","s":27.533,"e":30.467,"w":[{"w":"Working","s":27.753,"e":28.233},{"w":"together","s":28.233,"e":28.933},{"w":"helps","s":28.933,"e":29.333},{"w":"us","s":29.333,"e":29.613},{"w":"solve","s":29.613,"e":29.933},{"w":"problems.","s":29.933,"e":30.433}]},{"n":"08","s":30.467,"e":33.767,"w":[{"w":"We","s":30.687,"e":30.987},{"w":"will","s":30.987,"e":31.207},{"w":"represent","s":31.207,"e":31.847},{"w":"our","s":31.847,"e":32.207},{"w":"countries","s":32.207,"e":32.847},{"w":"with","s":32.847,"e":33.327},{"w":"pride.","s":33.327,"e":33.717}]},{"n":"09","s":33.767,"e":37.233,"w":[{"w":"We","s":33.987,"e":34.187},{"w":"are","s":34.187,"e":34.627},{"w":"excited","s":34.627,"e":35.327},{"w":"and","s":35.327,"e":36.147},{"w":"we","s":36.147,"e":36.327},{"w":"are","s":36.327,"e":36.587},{"w":"ready.","s":36.587,"e":36.927}]},{"n":"10","s":37.233,"e":40.633,"w":[{"w":"We","s":37.573,"e":37.833},{"w":"are","s":37.833,"e":38.153},{"w":"the","s":38.153,"e":38.633},{"w":"delegates","s":38.633,"e":39.233},{"w":"of","s":39.233,"e":39.993},{"w":"PMUN.","s":39.993,"e":40.453}]},{"n":"11","s":40.633,"e":45.933,"w":[{"w":"See","s":40.853,"e":41.683},{"w":"you","s":41.683,"e":42.023},{"w":"at","s":42.023,"e":42.383},{"w":"PMUN.","s":42.383,"e":43.063},{"w":"Let's","s":43.363,"e":44.043},{"w":"change","s":44.043,"e":44.463},{"w":"the","s":44.463,"e":44.863},{"w":"world","s":44.863,"e":45.063},{"w":"together.","s":45.063,"e":45.643}]}];
+
+/* ---------- açılış başlığı ---------- */
+tl.fromTo("#f1", { scale: 1.06 }, { scale: 1.0, duration: 2.75, ease: "power1.out" }, 0);
+var L = document.querySelectorAll("#pmun span");
+L.forEach(function (s, i) {
+  tl.fromTo(s, { y: -260, opacity: 0, scaleY: 1.15 }, { y: 0, opacity: 1, scaleY: 1, duration: 0.32, ease: "power4.in" }, 0.25 + i * 0.09);
+  tl.to(s, { scaleY: 0.9, scaleX: 1.06, duration: 0.06, transformOrigin: "50% 100%", ease: "power2.out" }, 0.57 + i * 0.09);
+  tl.to(s, { scaleY: 1, scaleX: 1, duration: 0.16, ease: "back.out(2)" }, 0.63 + i * 0.09);
+});
+/* tokmak darbesi: son harf oturduğunda sarsıntı */
+[0,1,2,3,4].forEach(function (i) { tl.set("#ttl", { x: [0,9,-7,4,0][i], y: [7,-5,3,-1,0][i] }, 0.84 + i * 0.034); });
+tl.fromTo("#tline", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.95);
+tl.fromTo("#tsub", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 1.15);
+tl.fromTo("#tsub2", { opacity: 0, y: 18 }, { opacity: 0.92, y: 0, duration: 0.45, ease: "power2.out" }, 1.45);
+/* çıkış: zoom-through, videoya geçiş */
+tl.to("#ttl", { y: -120, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 2.62);
+tl.to("#f1", { scale: 1.4, opacity: 0, filter: "blur(12px)", duration: 0.42, ease: "power3.in" }, 2.78);
+tl.fromTo("#cam", { scale: 1.22, filter: "blur(10px)" }, { scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 2.95);
+
+var B = 45.93;
+/* ---------- konuşmacılar: kesintisiz yavaş itme (yön her klipte değişir) ---------- */
+ALT.forEach(function (k, i) {
+  var a = i % 2 ? 1.05 : 1.0, b = i % 2 ? 1.0 : 1.05;
+  if (i === 0) { tl.to("#cam", { scale: 1.05, duration: k.e - 3.45 - 0.01, ease: "none" }, 3.45); }
+  else tl.fromTo("#cam", { scale: a }, { scale: b, duration: Math.min(k.e, B - 0.2) - k.s, ease: "none", immediateRender: false }, k.s);
+});
+
+/* ---------- altyazı: 2-3 kelimelik parçalar, söylenen kelime kırmızı kutuda ---------- */
+var ON = "-13px 0 0 0 rgba(226,35,26,1), 13px 0 0 0 rgba(226,35,26,1)", OFF = "-13px 0 0 0 rgba(226,35,26,0), 13px 0 0 0 rgba(226,35,26,0)";
+var caps = document.getElementById("caps");
+ALT.forEach(function (k, ki) {
+  var ws = k.w, ch = [], cur = [];
+  ws.forEach(function (w, i) {
+    cur.push(i);
+    var punct = /[.,!?]$/.test(w.w), kalan = ws.length - 1 - i;
+    if (punct || cur.length === 3 || (cur.length === 2 && kalan === 2)) { ch.push(cur); cur = []; }
+  });
+  if (cur.length) ch.push(cur);
+  var son = Math.min(ws[ws.length - 1].e + 0.3, k.e - 0.12);
+  ch.forEach(function (c, ci) {
+    var d = document.createElement("div"); d.className = "abs cap";
+    c.forEach(function (wi) { var s = document.createElement("span"); s.className = "cw"; s.textContent = ws[wi].w.replace(/[.,!?]$/, "").toUpperCase(); d.appendChild(s); });
+    caps.appendChild(d);
+    var t0 = ws[c[0]].s - 0.04, t1 = (ci < ch.length - 1) ? ws[ch[ci + 1][0]].s - 0.04 : son;
+    tl.set(d, { opacity: 1 }, t0);
+    var sp = d.querySelectorAll(".cw");
+    c.forEach(function (wi, j) {
+      var s0 = ws[wi].s - 0.04;
+      tl.fromTo(sp[j], { scale: 0.7, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.2, ease: "back.out(1.3)" }, s0);
+      tl.set(sp[j], { backgroundColor: "rgba(226,35,26,1)", boxShadow: ON }, s0);
+      var e0 = (j < c.length - 1) ? ws[c[j + 1]].s - 0.04 : t1;
+      tl.set(sp[j], { backgroundColor: "rgba(226,35,26,0)", boxShadow: OFF }, e0);
+    });
+    tl.set(d, { opacity: 0 }, t1);
+  });
+});
+
+/* ---------- beyaz logo: baştan kapanışa kadar sabit ---------- */
+tl.fromTo("#wlogo", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.6);
+tl.to("#wlogo", { opacity: 0, duration: 0.2 }, 48.75);
+
+/* ---------- köprü: grup fotoğrafı + slogan ---------- */
+tl.to("#cam", { scale: 1.35, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, B - 0.2);
+tl.fromTo("#f2", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, B - 0.05);
+tl.fromTo("#f2 .ph", { scale: 1.0 }, { scale: 1.06, duration: 3.2, ease: "none" }, B);
+tl.fromTo("#s1", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, B + 0.45);
+tl.fromTo("#s2", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, B + 1.0);
+tl.fromTo("#slg .hl", { backgroundColor: "rgba(226,35,26,0)", boxShadow: "-26px 0 0 0 rgba(226,35,26,0), 26px 0 0 0 rgba(226,35,26,0)" }, { backgroundColor: "rgba(226,35,26,1)", boxShadow: "-26px 0 0 0 rgba(226,35,26,1), 26px 0 0 0 rgba(226,35,26,1)", duration: 0.2 }, B + 1.35);
+
+/* ---------- kapanış: beyaz perde aşağıdan, renkli logo ---------- */
+var E = 48.85;
+tl.fromTo("#end", { y: 1960 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, E);
+tl.to("#endbar", { scaleY: 0, transformOrigin: "50% 0%", duration: 0.3, ease: "power2.in" }, E + 0.45);
+tl.set("#slg", { opacity: 0 }, E + 0.6);
+tl.fromTo("#elogo", { scale: 0.55, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, E + 0.5);
+tl.fromTo("#eline", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, E + 0.95);
+tl.fromTo("#etx", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, E + 1.1);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
