@@ -13,3 +13,5 @@ mandalina-gunaydin DgNd1jApEtB  2.1  3.3   tek    0.35 0.25
 mandalina-maske    DgWJN09xp2x  17.2 19.7  tek
 -mandalina-cee     DgJI57URYLk  13.2 14.8  tek
 mandalina-kurabiye DgF0wKyxpQG  7.4  9.2   tek
+ikili-sarki        DgbIz_WRO9_-kling  0  5.0  sarki  1.2  1.0
+mandalina-sarki    =ikili-sarki       0  0    sarki  1.2  1.0  0.40-1.0

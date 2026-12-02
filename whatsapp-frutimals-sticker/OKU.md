@@ -29,6 +29,10 @@ yazışmalarında kullanılmaz, paket herkese açık bir yere yüklenmez.
 | mandalina-gunaydin | Uyanıp gülümsüyor |
 | mandalina-maske | LED cilt bakım maskesi |
 | mandalina-kurabiye | Kurabiye kavanozuyla utangaç |
+| ikili-sarki | Mandalina mikrofonla şarkı söylüyor, portakal kulaklarını kapatıyor |
+| mandalina-sarki | Mandalina tek başına şarkı söylüyor |
+
+Şarkı söyleme sahneleri bir fotoğraf gönderisinden (DgbIz_WRO9_) üretildi. Fotoğraftaki yazılar Magnific'te temizlendi (`ham/gorsel/`), Kling 2.5 ile 5 saniyelik video yapıldı (`ham/DgbIz_WRO9_-kling.mp4`), sonra arka planı silindi. Toplam yaklaşık 465 kredi.
 
 ## Telefona ekleme
 
@@ -48,7 +52,7 @@ WhatsApp bir pakette en az 3, en çok 30 çıkartma ister. Hareketli paketlere s
 
 1. `kaynak/secim.txt` dosyasını düzenle.
 2. `kaynak/hazirla.sh` betiğini çalıştır.
-3. Magnific'te `ara/toplu-ikili.mp4` ve `ara/toplu-tek.mp4` için video arka plan silme aracını çalıştır (General Use Heavy, refine açık). Sonuçları `ara/seffaf-ikili.webm` ve `ara/seffaf-tek.webm` olarak kaydet. 2 Aralık 2026'da yaklaşık 330 kredi tuttu.
+3. Magnific'te `ara/toplu-<tip>.mp4` dosyaları (ikili, tek, sarki) için video arka plan silme aracını çalıştır (General Use Heavy, refine açık). Sonuçları `ara/seffaf-<tip>.webm` olarak kaydet. 2 Aralık 2026'da ikili ve tek için yaklaşık 330 kredi tuttu.
 4. Şu komutu çalıştır: `~/tools/venv-rembg/bin/python kaynak/uret.py`
 
 Not: Yalnızca `secim.txt` dosyasındaki son iki sütunu (baştan ya da sondan atılacak süre) değiştirdiysen Magnific adımını tekrarlamana gerek yok.

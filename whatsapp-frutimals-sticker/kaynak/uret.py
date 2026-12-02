@@ -33,7 +33,8 @@ def secimler():
         ad, tip = p[0], p[4]
         bas = float(p[5]) if len(p) > 5 else 0.0   # kesitin başından atılacak saniye
         son = float(p[6]) if len(p) > 6 else 0.0   # kesitin sonundan atılacak saniye
-        yield ad, tip, bas, son
+        alan = tuple(map(float, p[7].split("-"))) if len(p) > 7 else (0.0, 1.0)  # yatay alan (oran)
+        yield ad, p[1], tip, bas, son, alan
 
 
 def kare_sayisi(yol):
@@ -121,17 +122,33 @@ def main():
     (KOK / "cikti").mkdir(exist_ok=True)
     (KOK / "onizleme").mkdir(exist_ok=True)
     liste = list(secimler())
-    for tip in ("ikili", "tek"):
+    tipler = list(dict.fromkeys(t for _, _, t, *_ in liste))
+    for tip in tipler:
+        grup = [x for x in liste if x[2] == tip]
+        if istenen and not any(x[0] in istenen for x in grup):
+            continue
         kareler_ = seffaf_kareler(tip)
         i = 0
-        for ad, t, bas, son_kirp in liste:
-            if t != tip:
-                continue
-            n = kare_sayisi(KOK / "ara" / f"{ad.lstrip('-')}.mp4")
-            b0 = i + round(bas * KAYNAK_FPS)
-            b1 = i + n - round(son_kirp * KAYNAK_FPS)
+        bolum = {}  # ad -> (baslangic, kare sayisi) toplu videoda
+        for ad, kod, t, bas, son_kirp, alan in grup:
+            if kod.startswith("="):
+                # Aynı kesitin başka kadrajı: kare tüketmez, adı verilen kesitin karelerini kullanır
+                i0, n = bolum[kod[1:]]
+            else:
+                n = kare_sayisi(KOK / "ara" / f"{ad.lstrip('-')}.mp4")
+                i0 = i
+                bolum[ad] = (i, n)
+                i += n
+            b0 = i0 + round(bas * KAYNAK_FPS)
+            b1 = i0 + n - round(son_kirp * KAYNAK_FPS)
             parca = kareler_[b0:b1]
-            i += n
+            if alan != (0.0, 1.0):
+                w = parca[0].shape[1]
+                x0, x1 = int(alan[0] * w), int(alan[1] * w)
+                parca = [a.copy() for a in parca]
+                for a in parca:
+                    a[:, :x0, 3] = 0
+                    a[:, x1:, 3] = 0
             if ad.startswith("-") or (istenen and ad not in istenen):
                 continue
             son = cikartma_kareleri(parca)
