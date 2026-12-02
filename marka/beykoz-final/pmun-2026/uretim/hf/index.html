@@ -38,8 +38,11 @@
   #slg .hl { display: inline-block; margin-left: 22px; padding: 6px 0 12px; border-radius: 22px; background: var(--kir); box-shadow: -26px 0 0 0 var(--kir), 26px 0 0 0 var(--kir); }
 
   /* altyazı */
-  .cap { left: 40px; width: 1000px; top: 1210px; text-align: center; font-weight: 800; font-size: 58px; line-height: 1.5; letter-spacing: -0.5px; opacity: 0; }
-  .cw { display: inline-block; position: relative; padding: 12px 0 14px; margin: 0 10px; line-height: 1; border-radius: 18px; text-shadow: 0 3px 14px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.6); }
+  .cap { left: 40px; width: 1000px; top: 1225px; text-align: center; font-weight: 800; font-size: 46px; line-height: 1.5; letter-spacing: -0.3px; opacity: 0; }
+  .cw { display: inline-block; position: relative; padding: 10px 0 12px; margin: 0 9px; line-height: 1; border-radius: 15px; text-shadow: 0 3px 14px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.6); }
+  /* yüzün altyazı bandına düştüğü sahneler: üstte, kelimeler alt alta */
+  .cap.ust { top: 300px; }
+  .cap.ust .cw { display: table; margin: 0 auto 22px; text-shadow: 0 3px 16px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.7); }
 
   #wlogo { left: 430px; top: 1452px; width: 220px; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45)); opacity: 0; }
 
@@ -112,7 +115,8 @@ ALT.forEach(function (k, i) {
 });
 
 /* ---------- altyazı: 2-3 kelimelik parçalar, söylenen kelime kırmızı kutuda ---------- */
-var ON = "-13px 0 0 0 rgba(226,35,26,1), 13px 0 0 0 rgba(226,35,26,1)", OFF = "-13px 0 0 0 rgba(226,35,26,0), 13px 0 0 0 rgba(226,35,26,0)";
+var ON = "-11px 0 0 0 rgba(226,35,26,1), 11px 0 0 0 rgba(226,35,26,1)", OFF = "-11px 0 0 0 rgba(226,35,26,0), 11px 0 0 0 rgba(226,35,26,0)";
+var UST = ["01", "04", "06", "09"], USTY = { "01": 660, "04": 300, "06": 660, "09": 300 };   /* tabeladan kaçın */   /* yüz tespiti: bu klipte yüz 1080-1290 px bandında */
 var caps = document.getElementById("caps");
 ALT.forEach(function (k, ki) {
   var ws = k.w, ch = [], cur = [];
@@ -124,7 +128,7 @@ ALT.forEach(function (k, ki) {
   if (cur.length) ch.push(cur);
   var son = Math.min(ws[ws.length - 1].e + 0.3, k.e - 0.12);
   ch.forEach(function (c, ci) {
-    var d = document.createElement("div"); d.className = "abs cap";
+    var d = document.createElement("div"); d.className = "abs cap" + (UST.indexOf(k.n) >= 0 ? " ust" : ""); if (USTY[k.n]) d.style.top = USTY[k.n] + "px";
     c.forEach(function (wi) { var s = document.createElement("span"); s.className = "cw"; s.textContent = ws[wi].w.replace(/[.,!?]$/, "").toUpperCase(); d.appendChild(s); });
     caps.appendChild(d);
     var t0 = ws[c[0]].s - 0.04, t1 = (ci < ch.length - 1) ? ws[ch[ci + 1][0]].s - 0.04 : son;

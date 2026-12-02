@@ -24,3 +24,9 @@ uretim/parca.sh → uretim/taban.py → uretim/altyazi.py → uretim/hf (HyperFr
 - Whisper kesin değil: 02 "We/I want", 03 "act like diplomats", 08 "We/They will represent", 10 başındaki "Hand off/Hands up" (kesildi). Altyazılar düzeltilmiş metindir.
 - Kulakla dinlenmedi.
 # Birleştirme: goruntu-v1.mp4 + ses/miks-ham.wav → iki geçişli loudnorm -14 LUFS, TP -1.5 → cikti/Beykoz-Final-PMUN-reels-v1.mp4
+
+## v2 (2 Aralık 2026, Ozan revizyonu)
+- Altyazı küçültüldü: 58 → 46 px, kutu taşması 13 → 11 px.
+- Yüz tespiti (yunet) ile altyazı bandına (1210–1300 px) yüzü düşen 4 sahne bulundu: 1. (PMUN means), 4. (talk about), 6. (share our ideas), 9. (excited/ready). Bu sahnelerde altyazı üstte, kelimeler alt alta; 1. ve 6. sahnede tabelanın altında (top 660), 4. ve 9.'da üstte (top 300).
+- Teyit edilemeyen kelimeler Ozan'ın kararıyla olduğu gibi kaldı.
+- Çıktı: cikti/Beykoz-Final-PMUN-reels-v2.mp4 (v1 duruyor).
