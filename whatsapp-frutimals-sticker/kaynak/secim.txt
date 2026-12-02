@@ -1,0 +1,15 @@
+# ad  kaynak  baslangic  bitis  tip  [bastan_at  sondan_at]  (son iki sütun: Magnific sonrası ince kırpma, saniye; adı "-" ile başlayan satır üretilmez ama sırası korunur)
+ikili-opucuk       DgJI57URYLk  8.8  11.6  ikili  0    0.44
+ikili-battaniye    DgJI57URYLk  28.7 30.3  ikili
+ikili-barisma      DgDJS48xl47  27.4 30.1  ikili
+ikili-selfie       DgKnI1zxEfG  11.8 14.5  ikili
+ikili-yaslanma     DgF0wKyxpQG  13.2 16.2  ikili  0.6  0
+ikili-maske        DgWJN09xp2x  23.8 25.7  ikili  0.45 0
+ikili-kalp         DgF0wKyxpQG  27.8 30.1  ikili  1.15 0
+mandalina-utanma   DgWJN09xp2x  13.4 16.2  tek    0    1.9
+mandalina-aglama   DgDJS48xl47  10.4 11.9  tek
+mandalina-kus      DgDJS48xl47  12.8 14.0  tek    0    0.3
+mandalina-gunaydin DgNd1jApEtB  2.1  3.3   tek    0.35 0.25
+mandalina-maske    DgWJN09xp2x  17.2 19.7  tek
+-mandalina-cee     DgJI57URYLk  13.2 14.8  tek
+mandalina-kurabiye DgF0wKyxpQG  7.4  9.2   tek

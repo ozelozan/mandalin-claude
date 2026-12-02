@@ -1,0 +1,7 @@
+file 'mandalina-utanma.mp4'
+file 'mandalina-aglama.mp4'
+file 'mandalina-kus.mp4'
+file 'mandalina-gunaydin.mp4'
+file 'mandalina-maske.mp4'
+file 'mandalina-cee.mp4'
+file 'mandalina-kurabiye.mp4'
