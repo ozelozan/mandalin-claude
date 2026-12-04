@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket 4P Çekim Okulu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sahada okunan, net ve öğretici bir kamera asistanı defteri; kısa emir cümleleri.
+   IDEA: çekim setindeki klaket ve çekim listesi: her alıştırma bir sahne kartı, işaretlenip kapanır.
+   PICTURE: derinlik şeması: kamera, özne, arka plan; mesafe arttıkça bulanıklaşan ışık topları.
+   COLOUR and TYPE: beyaz zemin, grafit mürekkep, tek vurgu kayıt ışığı kırmızısı; gece grafit zemin. Archivo + Inter.
+   LAYOUT: başlık ve şema üstte, temel ayar tablosu, derinlik kuralları, numarasız sahne kartları, hatalar, kaynaklar. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--ink:light-dark(#14181c,#e9ecef);--mute:light-dark(#5b646d,#9aa4ad);
+--line:light-dark(#e3e6ea,#2a3036);--panel:light-dark(#f4f6f8,#1a1f24);--rec:light-dark(#e8341c,#ff5a3c);--ok:light-dark(#1f7a4d,#4fc48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center}
+.lead{font-size:17px;color:var(--mute);margin-top:14px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--rec);margin-bottom:14px}
+.rec i{width:11px;height:11px;border-radius:50%;background:var(--rec)}
+.fig{position:relative;min-height:320px;background:var(--panel);border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:99px;background:var(--panel)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.alt{background:var(--panel)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rule{padding:18px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.rule b{display:block;font-family:Archivo;font-size:30px;color:var(--rec);line-height:1}
+.rule h3{margin:8px 0 6px}
+.rule p{font-size:15px;color:var(--mute);margin:0}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.meter{flex:1 1 220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;background:var(--bg)}
+.card.done{border-color:var(--ok)}
+.card.done h3{color:var(--ok)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tag{font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;flex:none;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--ok)}
+dl{margin:12px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 12px;font-size:15px}
+dt{font-weight:600;color:var(--mute)}
+dd{margin:0}
+dd ul{margin:0;padding-left:18px}
+.warn{color:var(--rec);font-weight:600}
+.err{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding:0;list-style:none}
+.err li{padding:12px 0;border-bottom:1px solid var(--line)}
+.err b{display:block}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--rec)}
+:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.err{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.rules{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="rec"><i></i>DJI Osmo Pocket 4P · alıştırma defteri</div>
+    <h1>Arkası bulanık, önü keskin: Pocket 4P çekim okulu</h1>
+    <p class="lead">Kamerayı tanımak için 12 sahne. Her kart tek bir özelliği öğretir: hangi ayar, nasıl çekilir, neye dikkat edilir, ne zaman “oldu” denir. Çektiğiniz denemeleri Mac'e takın, dosyaların ayarlarını okuyup yorumlayayım.</p>
+    <p class="small">İki lens: 20 mm f/2.0 geniş açı (1 inç sensör) ve 60 mm f/1.8 tele (1/1.28 inç sensör, en yakın odak 0,3 m). 103 GB dahili hafıza, en fazla 180 Mbps.</p>
+  </div>
+  <div class="fig" id="fig" aria-label="Derinlik şeması: kamera, özne ve uzaktaki arka plan"><svg id="dof" role="img"></svg></div>
+</div></header>
+
+<nav class="nav" aria-label="Bölümler">
+  <a href="#temel">Temel ayarlar</a><a href="#derinlik">Derinlik kuralları</a><a href="#sahneler">12 sahne</a><a href="#hatalar">Yaygın hatalar</a><a href="#sonra">Çekimden sonra</a>
+</nav>
+
+<section class="band" id="temel"><div class="wrap">
+  <h2>Önce bir kez ayarlayın</h2>
+  <p>Bu ayarlar her çekimin başlangıç noktası. Alıştırmalarda yalnızca kartın söylediğini değiştirin, sonra buraya geri dönün. Menü adları firmware sürümüne göre biraz farklı olabilir.</p>
+  <table class="stack">
+    <thead><tr><th>Ayar</th><th>Değer</th><th>Neden</th></tr></thead>
+    <tbody>
+      <tr><td>Firmware</td><td>En güncel sürüm (DJI Mimo)</td><td>Ağustos 2026 güncellemesi ağır çekime 10-bit D-Log getirdi. Güncelleme sırasında kamera kapanmasın.</td></tr>
+      <tr><td>Çözünürlük</td><td>4K</td><td>Sonradan kırpıp dikey Reels çıkarmaya yer kalır.</td></tr>
+      <tr><td>Kare hızı</td><td>25 fps</td><td>Türkiye'de elektrik 50 Hz. 25/50 fps ile lambalar titremez, Reels'te akıcı görünür.</td></tr>
+      <tr><td>Bitrate</td><td>Yüksek</td><td>Dün okuduğum kayıt 26 Mbps'ti. Yüksekte gölge ve gökyüzü bloklanmaz.</td></tr>
+      <tr><td>Enstantane</td><td>1/50 (kare hızının iki katı)</td><td>“180° kuralı”: hareket doğal bulanık, kesik kesik değil.</td></tr>
+      <tr><td>ISO</td><td>Mümkün olan en düşük, en fazla 800–1600</td><td>Diyafram sabit. Işığı enstantane ve ISO ile ayarlarsınız; ISO yükseldikçe kumlanma artar.</td></tr>
+      <tr><td>Beyaz ayarı</td><td>Sabit: dışarıda 5600K, içeride 3200–4300K</td><td>Otomatikte renk kayıt ortasında kayar.</td></tr>
+      <tr><td>Renk profili</td><td>Normal (Rec.709)</td><td>Hızlı teslim edilen işler için. D-Log 2'yi ayrı sahnede öğreneceğiz.</td></tr>
+      <tr><td>Titreşim önleme</td><td>50 Hz</td><td>LED ve floresan altında görüntünün dalgalanmasını önler.</td></tr>
+      <tr><td>Hafıza</td><td>103 GB dahili + V30 microSD (en fazla 1 TB)</td><td>180 Mbps'te dakikada yaklaşık 1,35 GB gider. Dahili hafıza yaklaşık 75 dakika 4K Yüksek kayıt alır.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band alt" id="derinlik"><div class="wrap">
+  <h2>Arka plan derinliği dört şeye bağlı</h2>
+  <p>Bu kameranın diyaframı sabit, menüden “daha bulanık” yapamazsınız. Derinlik çekim sırasında kurulur. Tele lensin f/1.8'i küçük sensör yüzünden tam kare karşılığında yaklaşık f/6.3 eder. Bu yüzden bulanıklığı kameraya değil, aşağıdaki dört kurala borçlu olacaksınız.</p>
+  <div class="rules">
+    <div class="rule"><b>60 mm</b><h3>Tele lensi seçin</h3><p>Uzun odak arka planı hem büyütür hem bulanıklaştırır. Portre ve konuşan kafa için ilk tercih. Dijital zoom değil, lens geçişi kullanın.</p></div>
+    <div class="rule"><b>1 m</b><h3>Özneye yaklaşın</h3><p>Tele ile özne 0,5–1,5 m. Geniş lensle ürün çekiyorsanız 20–40 cm.</p></div>
+    <div class="rule"><b>5 m+</b><h3>Arka planı uzaklaştırın</h3><p>Özneyi duvardan çekin. Arka plan özneden en az 5 m, mümkünse 10 m uzakta olsun. En güçlü kural bu.</p></div>
+    <div class="rule"><b>Işık</b><h3>Arkaya ışık koyun</h3><p>Arkadaki lambalar, güneşli yapraklar, vitrinler yuvarlak ışık topları olur. Özneyi yandan aydınlatın.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="sahneler"><div class="wrap">
+  <h2>12 sahne</h2>
+  <div class="bar"><strong id="cnt">0 / 12 tamamlandı</strong><div class="meter" aria-hidden="true"><span id="met"></span></div></div>
+  <p class="small">Tamamladığınız sahneyi işaretleyin. İşaretler yalnızca bu cihazdaki tarayıcıda saklanır.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band alt" id="hatalar"><div class="wrap">
+  <h2>Yaygın hatalar</h2>
+  <ul class="err">
+    <li><b>Dijital zoom ile “tele” yapmak</b>Görüntü bozulur, derinlik gelmez. 60 mm lense geçin.</li>
+    <li><b>Özneyi duvara yaslamak</b>Arka plan yakınken hiçbir lens bulanıklaştıramaz.</li>
+    <li><b>Güneşte otomatik enstantane</b>1/2000'e çıkar, hareket kesik kesik olur. ND filtre kullanın ya da gölgede çekin.</li>
+    <li><b>Ağır çekimi içeride, LED altında çekmek</b>Görüntü titrer ve kararır. Ağır çekim gün ışığında çekilir.</li>
+    <li><b>Her şeyi D-Log ile çekmek</b>Renk düzeltmesi yapılmazsa soluk kalır. Hızlı işte Normal kullanın.</li>
+    <li><b>Kamerayı tepesinden tutmak</b>Uzun 4K kayıtta üst kısım ısınır, aşırı ısınmada kamera kaydı durdurur. Sapı alttan tutun, güneşte gölgeye alın.</li>
+    <li><b>Hızlı pan</b>Gimbal yetişir ama göz yetişmez. Yarı hızda dönün, başta ve sonda 2 saniye sabit durun.</li>
+    <li><b>Beyaz ayarını otomatikte bırakmak</b>Bir sahne turuncu, diğeri mavi olur; kurguda eşleşmez.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="sonra"><div class="wrap">
+  <h2>Çekimden sonra</h2>
+  <p>1. Kamerayı açık hâldeyken, veri taşıyan kabloyla Mac'e takın ve ekranda “USB depolama / dosya aktarımı”nı seçin.</p>
+  <p>2. Bana “bağladım” yazın. Her dosyanın lensini, enstantanesini, ISO'sunu, beyaz ayarını ve bitrate'ini okuyup sahne kartıyla karşılaştırırım; hatalı ayarı söylerim.</p>
+  <p>3. Dosyaları önce Mac'e kopyalayın; kameradaki hafızayı ancak yedek alındıktan sonra boşaltın. LRF dosyaları düşük çözünürlüklü önizleme kopyalarıdır, kurguda kullanılmaz.</p>
+  <p class="small">Kaynaklar: <a href="https://www.dji.com/my/support/product/osmo-pocket-4p">DJI destek</a>, <a href="https://www.dji.com/uk/osmo-pocket-4p/faq?set_region=GB">DJI SSS</a>, <a href="https://www.notebookcheck.net/DJI-Osmo-Pocket-4P-review-Dual-lenses-and-impressive-4K-quality-at-a-highly-competitive-price.1355639.0.html">Notebookcheck</a>, <a href="https://petapixel.com/2026/07/30/dji-osmo-pocket-4p-review-can-lightning-strike-twice/">PetaPixel</a>, <a href="https://www.newsshooter.com/2026/10/05/dji-osmo-pocket-4-and-4p-firmware-roundup/">Newsshooter</a>, <a href="https://dji-retail.co.uk/blogs/dji-beginners-guides/a-beginners-guide-to-osmo-pocket-4p">DJI Retail başlangıç rehberi</a>. ND filtrenin 4P ile uyumu ve menü adları kameradan teyit edilmeli.</p>
+</div></section>
+
+<script>
+{
+const S=[
+{id:'tele-portre',t:'Tele portre, arkası bulanık',k:'Derinlik · 60 mm',
+ a:'Konuşan kafa ya da portrede arka planı eritmek.',
+ s:['Tele lens (60 mm)','4K 25 fps, 1/50, ISO en düşük','Normal renk, beyaz ayarı sabit'],
+ n:['Özneyi 1 m önünüze koyun; arkasında en az 5 m boşluk olsun','Pencereyi öznenin yanına alın (yandan ışık)','Ekranda yüze dokunup odağı kilitleyin','10 saniye konuşturun, sonra özneyi duvara 1 m yaklaştırıp aynısını çekin'],
+ d:'İkinci çekimde bulanıklığın azaldığını görmek dersin kendisi.',
+ b:'Göz keskin, arkadaki nesneler tanınmayacak kadar yumuşak.'},
+{id:'urun-yakin',t:'Ürün ve detay yakın çekimi',k:'Derinlik · geniş lens',
+ a:'Kupa, kitap, madalya gibi küçük nesneleri 1 inç sensörle bulanık arka planla çekmek.',
+ s:['Geniş lens (20 mm)','4K 25 fps, 1/50','Ürüne dokunarak odak'],
+ n:['Nesneyi masanın ön kenarına koyun, arka plan odanın öbür ucu olsun','Kamerayı 20–40 cm yaklaştırın','Gimbal ile çok yavaş yana kayın (kaydırma çekimi)'],
+ d:'Çok yaklaşınca odak kaçarsa 5 cm geri gelin.',
+ b:'Nesnenin yazısı okunur, arka plan renk lekesine dönüşür.'},
+{id:'isik-toplari',t:'Işık topları (bokeh)',k:'Derinlik · akşam',
+ a:'Arkadaki ışıkları yuvarlak, yumuşak toplara çevirmek.',
+ s:['Tele lens','25 fps, 1/50, ISO 800 civarı','Beyaz ayarı 3200–4000K'],
+ n:['Akşam, arkasında sokak lambası, vitrin ya da yılbaşı ışıkları olan yer seçin','Özne ışıklardan 10 m+ uzakta, size 1 m yakın','Özneyi bir lambayla önden-yandan aydınlatın'],
+ d:'ISO 1600 üstüne çıkıyorsa özneye ışık ekleyin.',
+ b:'Arkada keskin ampuller değil, yuvarlak ışık topları var.'},
+{id:'odak-gecisi',t:'Odak geçişi',k:'Pro · odak',
+ a:'İzleyicinin gözünü öndeki nesneden arkadaki kişiye taşımak.',
+ s:['Tele lens','Manuel ya da dokunarak odak','Kamera sabit (tripod ya da masa)'],
+ n:['Öne 0,5 m uzağa bir nesne, 3 m geriye bir kişi koyun','Öndekine dokunun, 3 saniye bekleyin','Arkadakine dokunun, 3 saniye bekleyin','Manuel odak varsa aynı geçişi yavaşça elle yapın'],
+ d:'Otomatik odak geçişi hızlıdır; sinematik his için manuel yavaş geçiş daha iyi.',
+ b:'Geçiş tek seferde, ileri-geri “arama” yapmadan oluyor.'},
+{id:'pro-pozlama',t:'Pro modda pozlama',k:'Pro · enstantane, ISO',
+ a:'Otomatikten çıkıp ışığı kendiniz yönetmek.',
+ s:['Pro mod','Enstantane 1/50 sabit','ISO ve beyaz ayarı elle'],
+ n:['Aynı sahneyi önce otomatikte, sonra Pro'da 10 sn çekin','Pro’da ISO’yu yüz doğru parlaklıkta görünene kadar ayarlayın','Bir kez de 1/500 enstantaneyle yürüyen birini çekin, farkı izleyin'],
+ d:'Gökyüzü beyaza patlıyorsa poz telafisini düşürün; yüz karanlıksa ışık ekleyin.',
+ b:'1/50 doğal, 1/500 kesik görünüyor; farkı gözle tanıyorsunuz.'},
+{id:'gunes-nd',t:'Güneşte doğru enstantane',k:'Pro · ND filtre',
+ a:'Parlak havada 1/50’yi koruyabilmek.',
+ s:['ND filtre (ND16–ND64)','1/50, ISO en düşük'],
+ n:['ND filtreyi takın, ISO’yu en düşüğe alın','Doğru parlaklığı ND kademesini değiştirerek bulun','ND yoksa: gölgede ya da gün batımına yakın çekin'],
+ d:'Pocket 4 için manyetik ND seti var; 4P ile uyumu almadan önce teyit edin.',
+ b:'Öğlen güneşinde 1/50 ile doğru parlaklık.'},
+{id:'dlog2',t:'D-Log 2 ve renk düzeltme',k:'Pro · renk',
+ a:'En geniş dinamik aralıkla çekip rengi sonradan kurmak.',
+ s:['Geniş lens, 1x (D-Log 2 yalnızca burada)','10-bit, bitrate Yüksek','Pozu biraz parlak tutun'],
+ n:['Pencere önünde, hem iç hem dış görünen bir sahne seçin','Aynı sahneyi Normal ve D-Log 2 ile çekin','Bana getirin; DJI LUT’u uygulayıp ikisini yan yana koyarım'],
+ d:'Tele lens D-Log 2 değil normal D-Log kullanır. Ağır çekimde D-Log 2 yok.',
+ b:'D-Log 2 kaydında pencere dışı patlamıyor, içerisi de kararmıyor.'},
+{id:'agir-cekim',t:'Ağır çekim',k:'Özellik · 4K 240 / 200',
+ a:'Saç savurma, su, top, konfeti gibi anları yavaşlatmak.',
+ s:['Ağır Çekim modu','Geniş 4K 240 fps, tele 4K 200 fps','Enstantane ≈ 1/500, bol gün ışığı'],
+ n:['Dışarıda, güneşte çekin','Hareketi başlatmadan 2 sn önce kayda başlayın','Aynı anı 100 fps ve 240 fps ile karşılaştırın'],
+ d:'İçeride LED altında titreme olur. Pek çok ağır çekim modunda ses kaydedilmez.',
+ b:'Akıcı, kararmayan, titremeyen yavaş hareket.'},
+{id:'activetrack',t:'ActiveTrack ile takip',k:'Özellik · ActiveTrack 8.0',
+ a:'Yürüyen ya da koşan birini kadrajda tutmak.',
+ s:['Geniş lens ile başlayın, sonra tele','Takip modu','4K 25 fps'],
+ n:['Ekranda kişinin etrafına kutu çizin ya da dokunun','Kişi yürürken siz sabit durun, sonra yanında yürüyün','Tele lensle uzaktan aynı takibi deneyin (12x’e kadar)'],
+ d:'Önünden başka biri geçince takip kopabilir; yeniden seçin.',
+ b:'Kişi kadrajın aynı yerinde kalıyor, kamera sarsılmıyor.'},
+{id:'gimbal',t:'Gimbal hareketleri',k:'Özellik · gimbal modları',
+ a:'Beş temel kamera hareketini öğrenmek.',
+ s:['Takip (Follow) modu','Eğim Kilitli ve FPV modlarını da deneyin'],
+ n:['İtme: özneye yavaşça yürüyün','Pan: sabit durup yavaşça yana dönün','Yörünge: özneye bakarak etrafında yarım daire çizin','Açılış: yere bakıp yavaşça yukarı kaldırın','Alçak açı: kamerayı ters çevirip yere yakın taşıyın'],
+ d:'Yürürken dizleri hafif bükün, topuk yerine ayak ucuyla basın (“ninja yürüyüşü”).',
+ b:'Her hareket başta ve sonda 2 sn durarak, sarsıntısız.'},
+{id:'dusuk-isik',t:'Düşük ışık',k:'Özellik · gece modu',
+ a:'Akşam etkinliklerinde temiz görüntü almak.',
+ s:['Düşük Işık modu (ISO 25600’e kadar)','Geniş lens (daha büyük sensör)'],
+ n:['Aynı karanlık sahneyi normal modda ve düşük ışık modunda çekin','Hareketli bir sahnede de deneyin'],
+ d:'Düşük ışık modunda otomatik odak çalışmaz; özneyi baştan odakta tutun.',
+ b:'Kumlanma az, yüz seçilebiliyor.'},
+{id:'ses-timelapse',t:'Ses ve zaman atlamalı',k:'Özellik · mikrofon, timelapse',
+ a:'Temiz konuşma kaydı ve okul girişinin hızlandırılmış hâli.',
+ s:['DJI Mic 2/3/Mini vericisi Bluetooth ile, alıcısız (en fazla 2)','Timelapse / Hyperlapse / Motionlapse'],
+ n:['Vericiyi yakaya, ağızdan bir karış aşağı takın; 10 sn konuşun','Aynı cümleyi dahili mikrofonla kaydedip karşılaştırın','Okul bahçesini 10 dk Timelapse, yürüyerek 1 dk Hyperlapse çekin'],
+ d:'Ses tepe seviyesi yaklaşık −12 dB olsun; kırmızıya vurmasın.',
+ b:'Konuşma uğultusuz, timelapse titremesiz.'}
+];
+const box=document.getElementById('cards');
+let done={};try{done=JSON.parse(localStorage.getItem('p4p-done')||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+box.innerHTML=S.map(c=>`<article class="card${done[c.id]?' done':''}" id="s-${c.id}">
+ <div class="top"><div><h3>${esc(c.t)}</h3><div class="tag">${esc(c.k)}</div></div>
+ <label class="chk"><input type="checkbox" data-id="${c.id}"${done[c.id]?' checked':''}>Çektim</label></div>
+ <dl><dt>Amaç</dt><dd>${esc(c.a)}</dd><dt>Ayar</dt><dd>${li(c.s)}</dd><dt>Çekim</dt><dd>${li(c.n)}</dd>
+ <dt>Dikkat</dt><dd class="warn">${esc(c.d)}</dd><dt>Oldu sayılır</dt><dd>${esc(c.b)}</dd></dl></article>`).join('');
+const upd=()=>{const n=S.filter(c=>done[c.id]).length;document.getElementById('cnt').textContent=n+' / '+S.length+' tamamlandı';document.getElementById('met').style.width=(n/S.length*100)+'%'};
+box.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;
+ document.getElementById('s-'+id).classList.toggle('done',e.target.checked);
+ try{localStorage.setItem('p4p-done',JSON.stringify(done))}catch(err){}upd()});
+upd();
+
+const sv=document.getElementById('dof');
+const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const sm=W<520;
+ const g=H*0.78,cs=getComputedStyle(document.documentElement);
+ const ink=cs.getPropertyValue('--ink'),mute=cs.getPropertyValue('--mute'),rec=cs.getPropertyValue('--rec'),line=cs.getPropertyValue('--line');
+ const cx=W*0.1,px=W*0.36,bx=W*0.8;
+ let balls='';const cols=['#f6b73c','#ff7a59','#9ad0ff','#ffd98a','#c7a0ff','#7fe0b0'];
+ for(let i=0;i<9;i++){const x=bx-W*0.12+(i%3)*W*0.09+(i>2?W*0.03:0),y=H*0.2+Math.floor(i/3)*H*0.15,r=Math.min(W,H)*(0.045+(i%2)*0.02);
+  balls+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i%6]}" opacity=".55" filter="url(#bl)"/>`}
+ sv.innerHTML=`<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${Math.max(4,W/90)}"/></filter></defs>
+ <line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="${line}" stroke-width="2"/>
+ ${balls}
+ <g transform="translate(${cx},${g})"><rect x="-9" y="-70" width="18" height="70" rx="6" fill="${ink}"/><rect x="-13" y="-96" width="26" height="30" rx="7" fill="${ink}"/><circle cx="7" cy="-81" r="6" fill="${rec}"/></g>
+ <path d="M${cx+20},${g-81} L${px-24},${g-120} M${cx+20},${g-81} L${px-24},${g-40}" stroke="${rec}" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+ <g transform="translate(${px},${g})"><circle cx="0" cy="-128" r="18" fill="${ink}"/><path d="M-26,0 C-26,-70 26,-70 26,0 Z" fill="${ink}"/></g>
+ <g font-family="Inter,sans-serif" font-size="${sm?12:14}" font-weight="600" fill="${mute}" text-anchor="middle">
+ <text x="${cx}" y="${g+24}">kamera</text><text x="${px}" y="${g+24}">özne</text><text x="${bx}" y="${g+24}">arka plan</text>
+ <text x="${(cx+px)/2}" y="${g+48}" fill="${rec}">${sm?'~1 m':'yakın: ~1 m'}</text><text x="${(px+bx)/2}" y="${g+48}" fill="${rec}">${sm?'5 m+':'uzak: 5 m ve fazlası'}</text></g>
+ <path d="M${cx},${g+34} H${px-6} M${px+6},${g+34} H${bx}" stroke="${rec}" stroke-width="2"/>`};
+const ro=new ResizeObserver(draw);ro.observe(sv);
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
