@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-SURUM = sys.argv[1] if len(sys.argv) > 1 else "v1"
+SURUM = sys.argv[1] if len(sys.argv) > 1 else "v3"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1080, 1350
 
@@ -44,15 +44,19 @@ bg = bg.resize((round(bw * s), round(bh * s)), Image.LANCZOS)
 bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
 
 portre = Image.open(KOK / "girdi/portre-dekupe.png").convert("RGBA")
-K_W, K_H = 590, 720                            # kemer çerçeve
+K_W, K_H = 560, 660                            # kemer çerçeve
 K_L, K_T = (W - K_W) // 2, 78
 P_W = 700                                      # portre omuzlar kemeri doldursun
 P_H = round(portre.height * P_W / portre.width)
 portre = portre.resize((P_W, P_H), Image.LANCZOS)
 P_IC_TOP = 18
 
+# Metin bloğu çerçeve altı ile logo üstü arasında flex ile dikey ortalanır (eşit boşluk).
+LOGO_UST = H - LOGO_ALT - LOGO_H
+GORUNUR_ALT = K_T + K_H + 16                 # çerçeve çizgisinin altı
+
 HTML = f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,800;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#141a5e}}
@@ -67,36 +71,37 @@ body{{position:relative;font-family:'Montserrat',sans-serif;color:#fff;-webkit-f
 .cerceve:after{{content:'';position:absolute;left:50%;bottom:-2px;width:120px;height:4px;margin-left:-60px;background:#e2231a}}
 .portre{{position:absolute;left:{(K_W - P_W)//2}px;top:{P_IC_TOP}px;width:{P_W}px;height:{P_H}px;
   background:url({b64(portre)}) center/contain no-repeat}}
-.blok{{position:absolute;left:0;right:0;text-align:center}}
-.kicker{{font-weight:700;font-size:21px;letter-spacing:.34em;color:#fff;opacity:.92}}
+.blok{{position:absolute;left:0;right:0;top:{GORUNUR_ALT}px;height:{LOGO_UST-GORUNUR_ALT}px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:11px}}  /* optik düzeltme: ölçümle eşitlendi */
+.kicker{{font-weight:700;font-size:24px;letter-spacing:.34em;color:#fff;opacity:.92}}
 .kicker span{{color:#ff3b30}}
-.ad{{font-family:'Playfair Display',serif;font-weight:600;font-size:76px;line-height:1.05;letter-spacing:.005em;
-  text-shadow:0 6px 26px rgba(0,0,0,.35)}}
-.cizgi{{display:flex;align-items:center;justify-content:center;gap:22px}}
-.cizgi i{{display:block;width:74px;height:2px;background:#e2231a}}
-.unvan{{font-weight:600;font-size:27px;letter-spacing:.20em;text-transform:uppercase}}
+.ad{{font-family:'Playfair Display',serif;font-weight:800;font-size:56px;line-height:1.1;letter-spacing:.02em;
+  text-shadow:0 6px 26px rgba(0,0,0,.35);white-space:nowrap}}
+.ad em{{font-weight:600;font-style:italic;font-size:42px;letter-spacing:0;margin-right:14px;opacity:.9}}
+.ayrac{{width:74px;height:3px;background:#e2231a}}
+.govde{{font-weight:500;font-size:29px;line-height:1.45;letter-spacing:.02em;opacity:.95}}
+.govde b{{font-weight:700}}
 .logo{{position:absolute;left:{(W - LOGO_W) // 2}px;bottom:{LOGO_ALT}px;width:{LOGO_W}px;height:{LOGO_H}px;
   background:url({b64(logo_beyaz)}) center/contain no-repeat}}
+.etiket{{position:absolute;left:{(W + LOGO_W) // 2 + 34}px;bottom:{LOGO_ALT}px;height:{LOGO_H}px;
+  display:flex;flex-direction:column;justify-content:center;
+  font-weight:700;font-size:23px;line-height:1.25;letter-spacing:.01em;color:#fff}}
+.etiket div{{border-left:3px solid #e2231a;padding:4px 0 4px 16px}}
 </style></head><body>
 <div class="bg"></div>
 <div class="cerceve"></div>
 <div class="kemer"><div class="portre"></div></div>
-<div class="blok" id="metin" style="top:{{TOP}}px">
+<div class="blok" id="metin">
   <div class="kicker">AİLEMİZE <span>HOŞ</span> GELDİNİZ</div>
-  <div class="ad" style="margin-top:18px">Damla Güven Kenarlı</div>
-  <div class="cizgi" style="margin-top:24px"><i></i><div class="unvan">Kampüs Müdürü</div><i></i></div>
+  <div class="ad" style="margin-top:20px"><em>Sayın</em>DAMLA GÜVEN KENARLI</div>
+  <div class="ayrac" style="margin-top:18px"></div>
+  <div class="govde" style="margin-top:18px"><b>Beykoz Final Okulları Kampüs Müdürü</b><br>olarak atanmıştır.</div>
 </div>
 <div class="logo"></div>
+<div class="etiket"><div>#EğitimeYönVeren<br>YarımYüzyıl</div></div>
 </body></html>"""
 
-# Metin bloğu yüksekliği ≈ 21 + 18 + 80 + 20 + 33 = ~172 px. Portre görünür alt sınırı (maske %88 civarı)
-# ile logo üstü arasında eşit boşlukla ortala.
-LOGO_UST = H - LOGO_ALT - LOGO_H
-GORUNUR_ALT = K_T + K_H + 16                 # çerçeve çizgisinin altı
-BLOK_H = 172
-bosluk = (LOGO_UST - GORUNUR_ALT - BLOK_H) / 2
-TOP = round(GORUNUR_ALT + bosluk) + 2          # optik düzeltme (ölçümle eşitlendi)
-html = HTML.replace("{TOP}", str(TOP))
+html = HTML
 
 src = KOK / "kaynak/_post.html"
 src.write_text(html, encoding="utf-8")
@@ -107,4 +112,4 @@ subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", 
 Image.open(png).convert("RGB").save(png.with_suffix(".jpg"), quality=95)
 png.unlink()
 src.unlink()
-print(png.with_suffix(".jpg"), "metin top:", TOP, "logo ust:", LOGO_UST, "bosluk:", round(bosluk))
+print(png.with_suffix(".jpg"), "cerceve alt:", GORUNUR_ALT, "logo ust:", LOGO_UST)
