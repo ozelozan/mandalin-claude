@@ -60,3 +60,9 @@ sunar (eski Safari'ye uygun, kendini yenileyen), iPad tam ekran açar ve Rehberl
   yerel ağda http://192.168.1.74:8765/ adresinden yayınlar; iPad Safari kareleri sırayla çeker.
   Ölçüm: 12 kare/sn, ~210 KB/kare, ~2,5 MB/sn.
 - Kullanım: pencereyi (WhatsApp vb.) fareyle sağdaki iPad ekranına sürükle; yazma/tıklama Mac'ten.
+- Otomatik başlatma: `~/Library/LaunchAgents/com.mandalin.ipad-ekran.plist` (kopyası `kaynak/` altında),
+  betik `~/tools/ipad-ekran/ekran_yayini.py` kopyasından çalışır, günlük `~/tools/ipad-ekran/gunluk.txt`.
+  BetterDisplay oturum açılışında başlıyor. Arka planda çalışan Python için Ekran Kaydı izni
+  (Sistem Ayarları → Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı → Python) bir kez verilmeli.
+  Betik güncellenirse `~/tools/ipad-ekran/` kopyası yenilenip
+  `launchctl kickstart -k gui/$(id -u)/com.mandalin.ipad-ekran` ile yeniden başlatılır.
