@@ -15,3 +15,8 @@
 - Kemer 560x660'a küçüldü; metin bloğu çerçeve altı ile logo üstü arasında flex ile ortalanıyor (+11 px optik düzeltme).
 - Ölçüm: çerçeve çizgisi 753 → başlık 824 = 71 px; gövde alt 1028 → logo 1098 = 70 px.
 - Açıklamaya #EğitimeYönVerenYarımYüzyıl eklendi.
+
+## v3 (7 Aralık 2026) — Ozan revizesi
+- İsim Playfair 800 (56 px), başlık 24 px, gövde 29 px.
+- #EğitimeYönVerenYarımYüzyıl görselde logonun sağında, iki satır, solunda kısa kırmızı çizgi, logoya dikey ortalı.
+- Ölçüm: çerçeve → başlık 62 px; gövde → logo 63 px.

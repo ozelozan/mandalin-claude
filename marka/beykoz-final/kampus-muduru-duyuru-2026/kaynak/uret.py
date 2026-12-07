@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-SURUM = sys.argv[1] if len(sys.argv) > 1 else "v2"
+SURUM = sys.argv[1] if len(sys.argv) > 1 else "v3"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1080, 1350
 
@@ -56,7 +56,7 @@ LOGO_UST = H - LOGO_ALT - LOGO_H
 GORUNUR_ALT = K_T + K_H + 16                 # çerçeve çizgisinin altı
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,800;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#141a5e}}
@@ -73,16 +73,20 @@ body{{position:relative;font-family:'Montserrat',sans-serif;color:#fff;-webkit-f
   background:url({b64(portre)}) center/contain no-repeat}}
 .blok{{position:absolute;left:0;right:0;top:{GORUNUR_ALT}px;height:{LOGO_UST-GORUNUR_ALT}px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:11px}}  /* optik düzeltme: ölçümle eşitlendi */
-.kicker{{font-weight:700;font-size:21px;letter-spacing:.34em;color:#fff;opacity:.92}}
+.kicker{{font-weight:700;font-size:24px;letter-spacing:.34em;color:#fff;opacity:.92}}
 .kicker span{{color:#ff3b30}}
-.ad{{font-family:'Playfair Display',serif;font-weight:600;font-size:54px;line-height:1.1;letter-spacing:.02em;
+.ad{{font-family:'Playfair Display',serif;font-weight:800;font-size:56px;line-height:1.1;letter-spacing:.02em;
   text-shadow:0 6px 26px rgba(0,0,0,.35);white-space:nowrap}}
-.ad em{{font-weight:500;font-style:italic;font-size:40px;letter-spacing:0;margin-right:14px;opacity:.9}}
+.ad em{{font-weight:600;font-style:italic;font-size:42px;letter-spacing:0;margin-right:14px;opacity:.9}}
 .ayrac{{width:74px;height:3px;background:#e2231a}}
-.govde{{font-weight:500;font-size:25px;line-height:1.45;letter-spacing:.02em;opacity:.95}}
+.govde{{font-weight:500;font-size:29px;line-height:1.45;letter-spacing:.02em;opacity:.95}}
 .govde b{{font-weight:700}}
 .logo{{position:absolute;left:{(W - LOGO_W) // 2}px;bottom:{LOGO_ALT}px;width:{LOGO_W}px;height:{LOGO_H}px;
   background:url({b64(logo_beyaz)}) center/contain no-repeat}}
+.etiket{{position:absolute;left:{(W + LOGO_W) // 2 + 34}px;bottom:{LOGO_ALT}px;height:{LOGO_H}px;
+  display:flex;flex-direction:column;justify-content:center;
+  font-weight:700;font-size:23px;line-height:1.25;letter-spacing:.01em;color:#fff}}
+.etiket div{{border-left:3px solid #e2231a;padding:4px 0 4px 16px}}
 </style></head><body>
 <div class="bg"></div>
 <div class="cerceve"></div>
@@ -94,6 +98,7 @@ body{{position:relative;font-family:'Montserrat',sans-serif;color:#fff;-webkit-f
   <div class="govde" style="margin-top:18px"><b>Beykoz Final Okulları Kampüs Müdürü</b><br>olarak atanmıştır.</div>
 </div>
 <div class="logo"></div>
+<div class="etiket"><div>#EğitimeYönVeren<br>YarımYüzyıl</div></div>
 </body></html>"""
 
 html = HTML
