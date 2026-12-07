@@ -49,3 +49,14 @@ sunar (eski Safari'ye uygun, kendini yenileyen), iPad tam ekran açar ve Rehberl
 - Ayarlar: Otomatik Kilit "Hiçbir Zaman", Rehberli Erişim açık, parlaklık sabit.
 - Sayfa Mac mini'den yerel ağda sunulur (internete açılmaz); iPad'de "Ana Ekrana Ekle" ile tam ekran.
 - Sunucu Mac mini açılınca otomatik başlar (launchd).
+
+## İkinci ekran denemesi (7 Aralık 2026)
+
+- BetterDisplay (Homebrew cask) ile "iPad" adlı 4:3 sanal ekran: 1024×768 HiDPI (2048×1536 piksel),
+  ana ekran PA279CRV olarak kalır, aynalama kapalı (genişletilmiş masaüstü).
+  Dikkat: ilk bağlanışta sanal ekran ana ekran + aynalama oldu; `betterdisplaycli set -tagID=3 -mirror=off`
+  ve `-tagID=2 -main=on` ile düzeltildi.
+- `kaynak/ekran_yayini.py`: ffmpeg sanal ekranı yakalar (avfoundation, nv12, 12 kare/sn, JPEG q6),
+  yerel ağda http://192.168.1.74:8765/ adresinden yayınlar; iPad Safari kareleri sırayla çeker.
+  Ölçüm: 12 kare/sn, ~210 KB/kare, ~2,5 MB/sn.
+- Kullanım: pencereyi (WhatsApp vb.) fareyle sağdaki iPad ekranına sürükle; yazma/tıklama Mac'ten.
