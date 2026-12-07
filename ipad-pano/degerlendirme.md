@@ -52,7 +52,7 @@ sunar (eski Safari'ye uygun, kendini yenileyen), iPad tam ekran açar ve Rehberl
 
 ## İkinci ekran denemesi (7 Aralık 2026)
 
-- BetterDisplay (Homebrew cask) ile "iPad" adlı 4:3 sanal ekran: 1024×768 HiDPI (2048×1536 piksel),
+- (İlk deneme, sonra kaldırıldı) BetterDisplay (Homebrew cask) ile "iPad" adlı 4:3 sanal ekran: 1024×768 HiDPI (2048×1536 piksel),
   ana ekran PA279CRV olarak kalır, aynalama kapalı (genişletilmiş masaüstü).
   Dikkat: ilk bağlanışta sanal ekran ana ekran + aynalama oldu; `betterdisplaycli set -tagID=3 -mirror=off`
   ve `-tagID=2 -main=on` ile düzeltildi.
@@ -62,7 +62,21 @@ sunar (eski Safari'ye uygun, kendini yenileyen), iPad tam ekran açar ve Rehberl
 - Kullanım: pencereyi (WhatsApp vb.) fareyle sağdaki iPad ekranına sürükle; yazma/tıklama Mac'ten.
 - Otomatik başlatma: `~/Library/LaunchAgents/com.mandalin.ipad-ekran.plist` (kopyası `kaynak/` altında),
   betik `~/tools/ipad-ekran/ekran_yayini.py` kopyasından çalışır, günlük `~/tools/ipad-ekran/gunluk.txt`.
-  BetterDisplay oturum açılışında başlıyor. Arka planda çalışan Python için Ekran Kaydı izni
+  Arka planda çalışan Python için Ekran Kaydı izni
   (Sistem Ayarları → Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı → Python) bir kez verilmeli.
   Betik güncellenirse `~/tools/ipad-ekran/` kopyası yenilenip
   `launchctl kickstart -k gui/$(id -u)/com.mandalin.ipad-ekran` ile yeniden başlatılır.
+
+## BetterDisplay yerine kendi sanal ekranımız (7 Aralık 2026)
+
+BetterDisplay 14 günlük Pro denemesiyle geliyor ve ücretsiz sürümü yalnız ticari olmayan kullanım için.
+Bu yüzden kaldırıldı; yerine macOS'un kendi CGVirtualDisplay arayüzüyle küçük bir araç yazıldı:
+
+- `kaynak/sanal_ekran.m` → derlenmiş hali `~/tools/ipad-ekran/sanal_ekran`
+  (`clang -fobjc-arc -framework Foundation -framework CoreGraphics sanal_ekran.m -o ~/tools/ipad-ekran/sanal_ekran`).
+  "iPad" adlı 1024×768 HiDPI ekran açar; aynalamayı kapatır, gerçek monitörü ana ekran bırakır,
+  sanal ekranı onun sağına koyar. Süreç kapanınca ekran da kaybolur.
+- Başlangıç: `~/Library/LaunchAgents/com.mandalin.ipad-sanal-ekran.plist` (kopyası `kaynak/` altında).
+- Ücretsiz, lisans gerektirmez. CGVirtualDisplay Apple'ın belgelenmemiş arayüzü; büyük bir macOS
+  güncellemesinden sonra bozulursa ilk bakılacak yer burası.
+- Ekranı geçici kapatmak: `launchctl bootout gui/$(id -u)/com.mandalin.ipad-sanal-ekran`
