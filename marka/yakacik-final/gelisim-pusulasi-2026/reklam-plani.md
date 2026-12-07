@@ -1,6 +1,6 @@
 # Final Gelişim Pusulası – Meta reklam planı (8–31 Aralık 2026)
 
-Durum: TASLAK, Ozan onayı bekliyor. Reklam hesabı: **Yakacık Final Reklam 2026** (act_1430776205156805, TRY).
+Durum: Reklam Yöneticisi'nde TASLAK olarak kuruldu (7 Aralık 2026), "Yayınla" Ozan'da. Reklam hesabı: **Yakacık Final Reklam 2026** (act_1430776205156805, TRY).
 Sayfa: Yakacık Final Okulları (finalyakacik). Normal paylaşım 7 Aralık'ta yapıldı.
 
 ## 1. Kampanya yapısı
@@ -40,10 +40,12 @@ URL parametresi: `utm_source=meta&utm_medium=paid&utm_campaign=gelisim-pusulasi`
 
 Alternatifler: **Düşük 6.000 TL** (250 TL/gün) · **Güçlü 14.400 TL** (600 TL/gün).
 
-**Beklenti (tahmin, Kartal çevresi okul reklamı ortalamalarına göre):**
-- Bağlantı tıklaması başına 4–8 TL → 9.600 TL ile ~1.200–2.400 forma giriş
-- Forma girenlerin %5–10'u doldurur → **~60–200 başvuru**, başvuru başına ~50–160 TL
+**Beklenti (güncellendi):** Aynı hesaptaki bursluluk kampanyasında son 30 günde bağlantı tıklaması 0,57 TL
+(35.560 TL harcama, 138.622 kişi, sıklık 9,0). Bu reklam daha dar kitleye çıktığı için tıklama ~1–3 TL beklenir.
+- 9.600 TL ile ~3.000–9.000 forma giriş; açılış sayfası görüntüleme ölçüldüğü için gerçek giriş biraz daha az
+- Forma girenlerin %3–8'i doldurur → **~100–400 başvuru** (kaba tahmin; asıl ölçü form yanıt sayısı)
 - İlk 3–4 gün Meta öğrenme aşamasında, rakamlar sonra oturur.
+- Risk: bursluluk kampanyası aynı velilere sıklık 9 ile çıkıyor; reklam yorgunluğu olabilir. İlk hafta sıklık 3'ü geçerse görsel yenilenir.
 
 Bursluluk sınavı (9–10 Ocak) reklamları aynı hesapta dönüyorsa iki kampanya aynı velilere çıkar; bütçe bu reklama ayrı ayrılır, bursluluk bütçesinden kesilmez.
 
@@ -53,7 +55,19 @@ Bursluluk sınavı (9–10 Ocak) reklamları aynı hesapta dönüyorsa iki kampa
 - **Haftalık (Pazartesi):** başvuru başına maliyet = harcama ÷ yeni form yanıtı. 150 TL'yi geçerse metin/görsel yenilenir veya yarıçap 6 km'ye daraltılır.
 - Öneri: Okul isterse forma isteğe bağlı "Bizi nereden duydunuz?" sorusu (Instagram reklamı / Instagram gönderisi / Arkadaş / Okul) eklenir; böylece reklam başvuruları ayrılır.
 
-## 5. Teyit bekleyenler
+## 5. Reklam Yöneticisi'ndeki taslak (7 Aralık 2026)
+
+- Kampanya: Gelişim Pusulası - 3. Sınıf - Aralık 2026 · Trafik
+- Reklam seti: Kartal 8 km - 3. sınıf veli · Toplam bütçe 9.600 TL · 8 Ara 00:00 – 31 Ara 23:59
+  · Performans hedefi: Açılış sayfası görüntülemeleri · Konum: "Özel Yakacık Final Okulları" +8 km
+  · Advantage+ kitle önerisi: yaş 28–48, ebeveynler 6–8 yaş ve 9–12 yaş
+- Reklam: "Afiş - Form - Şimdi Başvur" · Sayfa Özel Yakacık Final Okulları + IG yakacikfinalokullari
+  · Afiş (kaynak/afis.jpg) · 2 ana metin (uzun + kısa, Meta dönüşümlü gösterir; ayrı B reklamı yerine)
+  · Başlık, açıklama, düğme "Şimdi Başvur" · URL = Google Form + UTM
+  · Kapatılan AI iyileştirmeleri: görsel rötuş, animasyon, metin iyileştirmeleri (afiş yazısı ve telefon bozulmasın). Müzik açık.
+  · Meta'nın önerdiği yapay zekâ görsel varyasyonları seçilmedi.
+
+## 6. Teyit bekleyenler
 
 1. Toplam bütçe rakamı (öneri 9.600 TL) ve ödemeyi hangi kartın/hesabın yapacağı
 2. Check-up sınav tarihi ve son başvuru tarihi (reklam bitişi buna göre ayarlanır)
