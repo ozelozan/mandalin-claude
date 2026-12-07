@@ -42,6 +42,11 @@ comp = exp.copy()
 comp.paste(up, (X, Y), mask)
 comp.save("ara/03-birlesik.png")
 
+# v2: yapay zekânın ürettiği el/önkol (büyük el, 6 parmak) kadraja girmesin diye
+# 4:5 oranında, yüz ortada kalacak şekilde göğüs hizasından kırp.
+CROP = (320, 80, 320 + 1920, 80 + 2400)
+comp = comp.crop(CROP)
+
 # --- Renk / ton ayarı ---
 a = np.asarray(comp, dtype=np.float32) / 255.0
 # hafif pozlama + yumuşak S eğrisi
@@ -58,6 +63,6 @@ out = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 # hafif netlik
 out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=3))
 
-out.save("portre-duzenlenmis-2560x3200.jpg", quality=95)
+out.save("portre-duzenlenmis-1920x2400.jpg", quality=95)
 out.resize((1080, 1350), Image.LANCZOS).save("portre-duzenlenmis-1080x1350.jpg", quality=95)
 print("tamam")
