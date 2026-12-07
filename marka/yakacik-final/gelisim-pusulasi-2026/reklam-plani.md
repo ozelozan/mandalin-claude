@@ -1,6 +1,7 @@
 # Final Gelişim Pusulası – Meta reklam planı (8–31 Aralık 2026)
 
-Durum: Reklam Yöneticisi'nde TASLAK olarak kuruldu (7 Aralık 2026), "Yayınla" Ozan'da. Reklam hesabı: **Yakacık Final Reklam 2026** (act_1430776205156805, TRY).
+Durum: YAYINLANDI (7 Aralık 2026, Ozan'ın onayıyla). Meta incelemesinden sonra 8 Aralık 00:00'da başlar.
+Ozan'ın son düzenlemesi: yerleşimler elle (Akışlar, Hikâyeler/Reels, Yayın içi açık; Arama sonuçları ve Uygulamalar/siteler kapalı). Reklam hesabı: **Yakacık Final Reklam 2026** (act_1430776205156805, TRY).
 Sayfa: Yakacık Final Okulları (finalyakacik). Normal paylaşım 7 Aralık'ta yapıldı.
 
 ## 1. Kampanya yapısı
