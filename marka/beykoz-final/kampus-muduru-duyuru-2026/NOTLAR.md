@@ -8,3 +8,10 @@
 - Boşluk ölçümü (v1): çerçeve altı → başlık 56 px, unvan altı → logo 55 px.
 - Üretim: `python3 kaynak/uret.py v1` → `cikti/beykoz-final-kampus-muduru-v1.jpg` (1080x1350).
 - Açıklama: `aciklama.txt`.
+
+## v2 (7 Aralık 2026) — Ozan revizesi
+- Metin: "AİLEMİZE HOŞ GELDİNİZ" / "Sayın DAMLA GÜVEN KENARLI" (isim büyük harf, Sayın italik) / kırmızı ayraç /
+  "Beykoz Final Okulları Kampüs Müdürü" + "olarak atanmıştır." (2 satır). Logo yine en altta.
+- Kemer 560x660'a küçüldü; metin bloğu çerçeve altı ile logo üstü arasında flex ile ortalanıyor (+11 px optik düzeltme).
+- Ölçüm: çerçeve çizgisi 753 → başlık 824 = 71 px; gövde alt 1028 → logo 1098 = 70 px.
+- Açıklamaya #EğitimeYönVerenYarımYüzyıl eklendi.
