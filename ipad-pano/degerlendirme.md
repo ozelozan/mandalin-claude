@@ -1,0 +1,51 @@
+# Mac mini'deki iPad: durum ve kullanım değerlendirmesi
+
+İnceleme tarihi: 7 Aralık 2026 (USB üzerinden `ideviceinfo` ile okundu)
+
+## Cihaz
+
+| Bilgi | Değer |
+|---|---|
+| Ad | Ömer Asaf (ağda `Omer-Asaf-2.home`, 192.168.1.28) |
+| Model | iPad 4. nesil, Wi-Fi + Cellular, 32 GB (MD523TU/A, iPad3,6) — 2012 |
+| İşlemci | Apple A6, 32 bit (armv7s) |
+| İşletim sistemi | iOS 10.3.4 (14G61) — bu cihazın alabileceği son sürüm, 2019'dan beri güncelleme yok |
+| Depolama | 28,7 GB kullanılabilir alanın 19,4 GB'ı boş |
+| Pil | İncelemede %16, şarjda; Mac mini USB'si yalnız 7,5 W veriyor (iPad 12 W ister) |
+| Bağlantı | Lightning, USB 2.0; Mac'e güvenilmiş (eşleşme var); şifre yok; SIM yok |
+| Wi-Fi MAC | 98:B8:E3:E1:0C:75 |
+
+## Neyi yapamaz
+
+- **Sidecar / Universal Control** (Mac'in ikinci ekranı): iPadOS 13 ve daha yeni iPad ister. Olmaz.
+- **Yeni App Store uygulamaları**: güncel uygulamalar iOS 15-17 ister. Instagram, Meta Business Suite, Canva, ChatGPT, CapCut kurulamaz.
+- **Modern web uygulamaları**: Safari 10'da WebRTC yok, yeni JavaScript özelliklerinin bir kısmı yok. Claude artifact'larımız (takvim, kasa) ve Google uygulamaları büyük ihtimalle düzgün açılmaz.
+- **Güvenlik**: 2019'dan beri yama almıyor. Meta, banka, e-posta gibi önemli hesaplara bu cihazdan giriş yapılmamalı.
+
+## Neyi iyi yapar
+
+Ekranı (9,7" Retina, 2048×1536) hâlâ iyi; video oynatma (H.264 MP4) ve basit web sayfaları sorunsuz.
+Doğru yol: işi **Mac mini yapar, iPad yalnızca gösterir**. Mac mini yerel ağda sade bir sayfa
+sunar (eski Safari'ye uygun, kendini yenileyen), iPad tam ekran açar ve Rehberli Erişim ile kiosk olur.
+
+## Ürün önerileri (öncelik sırasıyla)
+
+1. **Mandalin Pano (masa/duvar ekranı)** — önerilen ilk ürün.
+   Günün işleri (çalışma takvimi), bekleyen tahsilatlar (kasa), aktif Meta reklamlarının dünkü
+   harcama/sonuç özeti, yaklaşan domain/SSL yenilemeleri (Turhost), saat ve tarih.
+   Mac mini her 5-10 dakikada veriyi toplar, sade HTML üretir; iPad otomatik yeniler.
+   Mevcut sabah bülteni ve gün içi takvim özeti görevlerinin çıktısı buraya da düşer.
+2. **Teleprompter (çekim metni okuyucu)** — Ozan'ın yüz+ses çektiği videolar için.
+   Metin Mac'ten gönderilir, iPad kameranın yanında kayar; hız/duraklatma Mac'ten veya telefondan.
+3. **Ofis/toplantı vitrini** — müşteri toplantısında ya da okul etkinliklerinde Reels ve
+   tasarım portföyünün döngüde oynadığı ekran. Videolar Mac'ten otomatik eşitlenir.
+4. **Müşteri onay ekranı** — hazır postun/Reels'in telefon akışında nasıl görüneceğini
+   toplantıda göstermek için önizleme sayfası.
+
+## Kurulum notları
+
+- Sürekli açık kullanım için 10-12 W Apple adaptörüyle prize bağlanmalı; Mac mini USB'si
+  ekran açıkken pili ancak yerinde tutar. Pil 2012'den kalma, yıpranmış olabilir.
+- Ayarlar: Otomatik Kilit "Hiçbir Zaman", Rehberli Erişim açık, parlaklık sabit.
+- Sayfa Mac mini'den yerel ağda sunulur (internete açılmaz); iPad'de "Ana Ekrana Ekle" ile tam ekran.
+- Sunucu Mac mini açılınca otomatik başlar (launchd).
