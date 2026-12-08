@@ -13,4 +13,5 @@
 - `cam-kumlama-dalga-desen/` — 120 cm cam kumlama dalga deseni (yatayda kesintisiz vektör).
 - `omer-asaf/` — RKR207 Eğitsel Oyunlar ödevi (PowerPoint sunumu, Word belgesi, ana oyun videosu).
 - `portre-duzenleme/` — beyaz ceketli kadın portresi: omuz tamamlama, ortalama, renk ayarı (post için).
+- `lakeside-site-davasi/` — Lakeside Garden 11.07.2026 genel kurul davası (2026/772) değerlendirmesi ve site grubuna bilgilendirme mesajı.
 - `terapotik-rekreasyon-alzheimer/` — Terapötik Rekreasyon dersi, Yaşlılarda Alzheimer örnek çalışma: uzun sunum (23 s.), kısa sunum (13 s.) ve anlatım metni PDF; kaynak HTML + pdf-uret.sh.
