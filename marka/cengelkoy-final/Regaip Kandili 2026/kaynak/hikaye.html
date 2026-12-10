@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Regaip Kandili – Çengelköy Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=block" rel="stylesheet">
+<style>
+  :root{
+    --gece:#0B0F3A; --lacivert:#1B1F6B; --altin:#E2BE72; --altin-k:#B98A3A; --krem:#F7EDD6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--gece)}
+  .sahne{position:relative;width:1080px;height:1920px;overflow:hidden}
+  svg.zemin{position:absolute;inset:0}
+  .metin{position:absolute;left:0;right:0;top:510px;text-align:center;color:var(--krem)}
+  .ust{font-family:Montserrat,sans-serif;font-weight:500;font-size:27px;letter-spacing:9px;
+       text-transform:uppercase;color:var(--altin);padding-left:9px}
+  .sus{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px auto}
+  .sus i{display:block;height:1.5px;width:120px;background:linear-gradient(90deg,transparent,var(--altin))}
+  .sus i:last-child{background:linear-gradient(90deg,var(--altin),transparent)}
+  .sus b{display:block;width:11px;height:11px;transform:rotate(45deg);border:1.5px solid var(--altin)}
+  .baslik{font-family:'Great Vibes',cursive;font-weight:400;font-size:128px;line-height:1.05;color:var(--krem);
+          text-shadow:0 0 30px rgba(255,220,150,.25)}
+  .baslik2{font-family:'Great Vibes',cursive;font-size:168px;line-height:1.0;margin-top:-4px;
+           background:linear-gradient(180deg,#FBE7B0 0%,#E6C077 45%,#C2913F 100%);
+           -webkit-background-clip:text;background-clip:text;color:transparent;
+           filter:drop-shadow(0 0 22px rgba(240,190,100,.35));padding:0 30px}
+  .govde{font-family:Montserrat,sans-serif;font-weight:400;font-size:33px;line-height:1.55;
+         color:rgba(247,237,214,.88);letter-spacing:.3px}
+  .logo{position:absolute;left:50%;transform:translateX(-50%);bottom:190px;width:270px}
+</style>
+</head>
+<body>
+<div class="sahne">
+<svg class="zemin" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070A2C"/>
+      <stop offset=".45" stop-color="#151A5E"/>
+      <stop offset=".66" stop-color="#262B78"/>
+      <stop offset=".72" stop-color="#3A3274"/>
+    </linearGradient>
+    <radialGradient id="ufukIsik" cx=".5" cy="1" r=".6">
+      <stop offset="0" stop-color="#E8A65A" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#B0627A" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#B0627A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="deniz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C2160"/>
+      <stop offset=".25" stop-color="#11154A"/>
+      <stop offset="1" stop-color="#05072A"/>
+    </linearGradient>
+    <radialGradient id="ayIsik" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE9B5" stop-opacity=".22"/>
+      <stop offset=".4" stop-color="#FFD88A" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#FFD88A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kandilIsik" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFC765" stop-opacity=".75"/>
+      <stop offset=".3" stop-color="#FFAA45" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pirinc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6B4518"/>
+      <stop offset=".35" stop-color="#D9A956"/>
+      <stop offset=".55" stop-color="#F2CF85"/>
+      <stop offset="1" stop-color="#7A5220"/>
+    </linearGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7A8"/>
+      <stop offset=".6" stop-color="#FFB54F"/>
+      <stop offset="1" stop-color="#F0862E"/>
+    </linearGradient>
+    <linearGradient id="silus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1244"/>
+      <stop offset="1" stop-color="#080B30"/>
+    </linearGradient>
+    <filter id="bulanik" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="cokBulanik" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+
+    <!-- Osmanlı kandili (yerel: genişlik ~140, yükseklik ~270, asma noktası 0,0) -->
+    <g id="kandil">
+      <circle cx="0" cy="135" r="230" fill="url(#kandilIsik)"/>
+      <circle cx="0" cy="-6" r="7" fill="none" stroke="url(#pirinc)" stroke-width="3"/>
+      <path d="M0 2 L0 22" stroke="#C99A4C" stroke-width="3"/>
+      <path d="M-8 22 Q0 10 8 22 L4 30 L-4 30 Z" fill="url(#pirinc)"/>
+      <!-- kubbe -->
+      <path d="M-50 78 Q-48 40 0 30 Q48 40 50 78 Z" fill="url(#pirinc)"/>
+      <path d="M-34 70 Q-30 50 0 42 Q30 50 34 70" fill="none" stroke="#5E3C14" stroke-width="2" opacity=".6"/>
+      <rect x="-60" y="76" width="120" height="10" rx="3" fill="url(#pirinc)"/>
+      <!-- gövde -->
+      <path d="M-56 86 L56 86 L48 196 L-48 196 Z" fill="#3B260C"/>
+      <path d="M-46 94 L-20 94 L-20 188 L-41 188 Z" fill="url(#cam)"/>
+      <path d="M-14 94 L14 94 L14 188 L-14 188 Z" fill="url(#cam)"/>
+      <path d="M20 94 L46 94 L41 188 L20 188 Z" fill="url(#cam)"/>
+      <!-- kemerli kafes -->
+      <g fill="none" stroke="#6E4716" stroke-width="3">
+        <path d="M-44 188 L-44 128 Q-33 100 -22 128 L-22 188"/>
+        <path d="M-12 188 L-12 124 Q0 96 12 124 L12 188"/>
+        <path d="M22 188 L22 128 Q33 100 44 128 L44 188"/>
+        <path d="M-50 150 L50 150" stroke-width="2"/>
+      </g>
+      <g fill="#6E4716" opacity=".85">
+        <circle cx="-33" cy="168" r="4"/><circle cx="0" cy="168" r="4"/><circle cx="33" cy="168" r="4"/>
+      </g>
+      <path d="M-56 86 L56 86 L48 196 L-48 196 Z" fill="none" stroke="url(#pirinc)" stroke-width="5"/>
+      <rect x="-54" y="194" width="108" height="10" rx="3" fill="url(#pirinc)"/>
+      <!-- alt -->
+      <path d="M-44 204 Q-30 236 0 246 Q30 236 44 204 Z" fill="url(#pirinc)"/>
+      <path d="M0 246 L0 262" stroke="#C99A4C" stroke-width="3"/>
+      <circle cx="0" cy="266" r="5" fill="#D8AA58"/>
+      <path d="M0 270 L-4 292 L4 292 Z" fill="#B23A2A"/>
+    </g>
+  </defs>
+
+  <!-- gökyüzü -->
+  <rect width="1080" height="1400" fill="url(#gok)"/>
+  <rect x="-200" y="900" width="1480" height="500" fill="url(#ufukIsik)"/>
+
+  <!-- yıldızlar -->
+  <g id="yildizlar" fill="#FFF4DA"></g>
+
+  <!-- hilal -->
+  <circle cx="790" cy="418" r="200" fill="url(#ayIsik)"/>
+  <mask id="hilalMaske"><rect x="600" y="200" width="420" height="420" fill="#fff"/><circle cx="834" cy="392" r="54" fill="#000"/></mask>
+  <g mask="url(#hilalMaske)"><circle cx="808" cy="408" r="60" fill="#FBE6B3"/></g>
+
+  <!-- uzak sahil (Avrupa yakası) -->
+  <path d="M0 1352 C120 1338 210 1344 300 1336 C420 1326 520 1340 640 1332 C760 1324 880 1340 1080 1328 L1080 1400 L0 1400 Z" fill="#232867" opacity=".9"/>
+  <g id="uzakIsiklar" fill="#FFC56A"></g>
+
+  <!-- cami silueti -->
+  <g fill="url(#silus)">
+    <!-- minareler -->
+    <rect x="243" y="1236" width="15" height="160"/>
+    <rect x="238" y="1296" width="25" height="6"/><rect x="238" y="1262" width="25" height="6"/>
+    <path d="M241 1238 L250.5 1176 L260 1238 Z"/>
+    <rect x="249.5" y="1158" width="2" height="20"/>
+    <rect x="687" y="1236" width="15" height="160"/>
+    <rect x="682" y="1296" width="25" height="6"/><rect x="682" y="1262" width="25" height="6"/>
+    <path d="M685 1238 L694.5 1176 L704 1238 Z"/>
+    <rect x="693.5" y="1158" width="2" height="20"/>
+    <!-- gövde -->
+    <rect x="290" y="1300" width="370" height="95"/>
+    <!-- yarım kubbeler -->
+    <path d="M318 1302 A58 50 0 0 1 434 1302 Z"/>
+    <path d="M516 1302 A58 50 0 0 1 632 1302 Z"/>
+    <path d="M296 1312 A26 24 0 0 1 348 1312 Z"/><path d="M602 1312 A26 24 0 0 1 654 1312 Z"/>
+    <!-- kasnak + ana kubbe -->
+    <rect x="390" y="1240" width="170" height="62"/>
+    <path d="M378 1244 A97 88 0 0 1 572 1244 Z"/>
+    <rect x="474" y="1124" width="2" height="34"/>
+    <circle cx="475" cy="1152" r="4"/>
+    <!-- avlu kubbecikleri -->
+    <path d="M660 1340 A18 16 0 0 1 696 1340 Z"/><path d="M254 1340 A18 16 0 0 1 290 1340 Z"/>
+    <rect x="254" y="1338" width="442" height="60"/>
+  </g>
+  <!-- cami pencere ışıkları -->
+  <g fill="#FFC56A" opacity=".85">
+    <rect x="404" y="1262" width="7" height="16" rx="3.5"/><rect x="428" y="1262" width="7" height="16" rx="3.5"/>
+    <rect x="452" y="1262" width="7" height="16" rx="3.5"/><rect x="476" y="1262" width="7" height="16" rx="3.5"/>
+    <rect x="500" y="1262" width="7" height="16" rx="3.5"/><rect x="524" y="1262" width="7" height="16" rx="3.5"/>
+    <rect x="312" y="1330" width="6" height="14" rx="3"/><rect x="336" y="1330" width="6" height="14" rx="3"/>
+    <rect x="608" y="1330" width="6" height="14" rx="3"/><rect x="632" y="1330" width="6" height="14" rx="3"/>
+    
+  </g>
+  <!-- sağ yakadaki yalılar -->
+  <g fill="url(#silus)">
+    <path d="M760 1398 L760 1352 L790 1336 L820 1352 L820 1398 Z"/>
+    <path d="M826 1398 L826 1360 L856 1344 L886 1360 L886 1398 Z"/>
+    <path d="M892 1398 L892 1348 L930 1330 L968 1348 L968 1398 Z"/>
+    <path d="M974 1398 L974 1362 L1000 1350 L1026 1362 L1026 1398 Z"/>
+    <path d="M30 1398 L30 1358 L62 1342 L94 1358 L94 1398 Z"/>
+    <path d="M100 1398 L100 1350 L136 1334 L172 1350 L172 1398 Z"/>
+  </g>
+  <g fill="#FFC56A" opacity=".8">
+    <rect x="776" y="1366" width="6" height="9"/><rect x="798" y="1366" width="6" height="9"/>
+    <rect x="846" y="1372" width="6" height="9"/><rect x="910" y="1362" width="6" height="9"/>
+    <rect x="944" y="1362" width="6" height="9"/><rect x="994" y="1372" width="6" height="9"/>
+    <rect x="52" y="1370" width="6" height="9"/><rect x="120" y="1364" width="6" height="9"/><rect x="148" y="1364" width="6" height="9"/>
+  </g>
+
+  <!-- deniz -->
+  <rect y="1396" width="1080" height="524" fill="url(#deniz)"/>
+  <g id="yansima" filter="url(#bulanik)"></g>
+  <ellipse cx="808" cy="1460" rx="70" ry="10" fill="#FFE3A3" opacity=".10" filter="url(#cokBulanik)"/>
+
+  <!-- kandiller -->
+  <g transform="translate(150 0)">
+    <path d="M0 0 L0 300" stroke="#9C7536" stroke-width="2.5"/>
+    <g transform="translate(0 300) scale(1.08)"><use href="#kandil"/></g>
+  </g>
+  <g transform="translate(948 0)">
+    <path d="M0 0 L0 150" stroke="#9C7536" stroke-width="2.5"/>
+    <g transform="translate(0 150) scale(.82)"><use href="#kandil"/></g>
+  </g>
+  <g transform="translate(300 0)" opacity=".55" filter="url(#bulanik)">
+    <path d="M0 0 L0 96" stroke="#9C7536" stroke-width="2"/>
+    <g transform="translate(0 96) scale(.5)"><use href="#kandil"/></g>
+  </g>
+</svg>
+
+<div class="metin">
+  <div class="ust">Üç ayların müjdecisi</div>
+  <div class="sus"><i></i><b></b><i></i></div>
+  <div class="baslik">Regaip Kandilimiz</div>
+  <div class="baslik2">Mübarek Olsun</div>
+  <div class="sus"><i></i><b></b><i></i></div>
+  <div class="govde">Dualarınızın kabul olduğu,<br>huzur ve bereket dolu bir gece dileriz.</div>
+</div>
+
+<img class="logo" src="logo-beyaz-yazi.png" alt="Çengelköy Final Okulları">
+</div>
+
+<script>
+  // sabit tohumlu rastgele: her render aynı
+  let s = 20261210; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const y = document.getElementById('yildizlar');
+  for (let i = 0; i < 150; i++) {
+    const cx = r() * 1080, cy = r() * 1150;
+    const c = document.createElementNS(NS, 'circle');
+    const big = r() > .93;
+    c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1));
+    c.setAttribute('r', (big ? 2.2 : .6 + r() * 1.1).toFixed(2));
+    c.setAttribute('opacity', ((big ? .9 : .25 + r() * .5) * (1 - cy / 1600)).toFixed(2));
+    y.appendChild(c);
+  }
+  const u = document.getElementById('uzakIsiklar');
+  for (let i = 0; i < 70; i++) {
+    const x = r() * 1080; if (x > 230 && x < 720) continue;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', (1340 + r() * 50).toFixed(1));
+    c.setAttribute('r', (.8 + r() * 1.2).toFixed(2)); c.setAttribute('opacity', (.4 + r() * .5).toFixed(2));
+    u.appendChild(c);
+  }
+  // su üstü ışık yansımaları (logo bölgesinde sönümlenir)
+  const g = document.getElementById('yansima');
+  const kaynaklar = [[407,.9],[431,.9],[455,1],[479,1],[503,.9],[527,.9],[315,.6],[339,.6],[611,.6],[635,.6],
+                     [779,.5],[801,.5],[849,.5],[913,.6],[947,.6],[997,.5],[55,.5],[123,.5],[151,.5],[808,.7]];
+  for (const [x, k] of kaynaklar) {
+    for (let j = 0; j < 14; j++) {
+      const yy = 1404 + j * 9 + r() * 6;
+      const sonum = Math.max(0, 1 - j / 14);
+      const w = 6 + r() * 22 * (1 + j / 8);
+      const e = document.createElementNS(NS, 'rect');
+      e.setAttribute('x', (x - w / 2 + (r() - .5) * 8).toFixed(1)); e.setAttribute('y', yy.toFixed(1));
+      e.setAttribute('width', w.toFixed(1)); e.setAttribute('height', '2.4');
+      e.setAttribute('fill', '#FFC66E'); e.setAttribute('opacity', (k * .55 * sonum * (.5 + r() * .5)).toFixed(2));
+      g.appendChild(e);
+    }
+  }
+</script>
+</body>
+</html>
