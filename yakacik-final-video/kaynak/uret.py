@@ -91,14 +91,24 @@ def golgeli_kart(boyut, yaricap, renk, golge=18):
     return kat, golge
 
 def logo_karti():
+    """Zeminsiz logo: renkler korunur, okunurluk için ince beyaz kontür + yumuşak gölge."""
     logo = logo_kirp()
-    lh = 168; lw = round(logo.width * lh / logo.height)
+    lh = 190; lw = round(logo.width * lh / logo.height)
     logo = logo.resize((lw, lh), Image.LANCZOS)
-    kw, kh = lw + 56, lh + 28
-    kart, g = golgeli_kart((kw, kh), 26, (255, 255, 255, 255))
-    kart.alpha_composite(logo, (g + 28, g + 14))
-    p = os.path.join(TMP, "logo_kart.png"); kart.save(p)
-    return p, kart.size, g
+    m = 22
+    tuval = Image.new("RGBA", (lw + 2 * m, lh + 2 * m), (0, 0, 0, 0))
+    tuval.alpha_composite(logo, (m, m))
+    a = tuval.getchannel("A").point(lambda v: 255 if v > 40 else 0)
+    kontur = a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
+    golge = a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.55))
+    out = Image.new("RGBA", tuval.size, (0, 0, 0, 0))
+    gk = Image.new("RGBA", tuval.size, (0, 0, 0, 0)); gk.putalpha(golge)
+    out.alpha_composite(gk, (0, 4))
+    bk = Image.new("RGBA", tuval.size, (255, 255, 255, 0)); bk.putalpha(kontur)
+    out.alpha_composite(bk)
+    out.alpha_composite(tuval)
+    p = os.path.join(TMP, "logo_kart.png"); out.save(p)
+    return p, out.size, m
 
 def isim_bandi():
     f1 = ImageFont.truetype(FONT_B, 60); f2 = ImageFont.truetype(FONT_M, 36)
@@ -139,7 +149,7 @@ def main():
     # Logo kartı: alt orta, alt kenardan ~150 px yukarıda (Reels/Shorts arayüzünden uzak)
     lx, ly = (W - lkw) // 2, H - 150 - lkh + lg
     # İsim bandı: sol, altyazının üstünde
-    bx, by = 80, 1070
+    bx, by = 80, 250   # üstte, Reels/Shorts üst menüsünün altında; video boyunca sabit
 
     # Ses: orijinal zaman çizelgesinde kurucu sesini yükselt (yaklaşık 11 dB fark)
     vol = "1+between(t,12.30,16.05)*2.55+between(t,23.55,24.60)*4.6+between(t,24.60,30.45)*2.45"
@@ -169,14 +179,11 @@ def main():
     # bindirmeler
     fc.append(f"[1:v]format=rgba[lk]")
     fc.append(f"[{vprev}][lk]overlay={lx}:{ly}:format=auto[vl]")
-    fc.append(f"[2:v]format=rgba,split={len(KURUCU)}" + "".join(f"[bd{i}]" for i in range(len(KURUCU))))
-    cur = "vl"
-    for i, (a, b) in enumerate(KURUCU):
-        t0, t1 = yeni(a) + 0.15, yeni(b) - 0.05
-        x = f"if(lt(t,{t0:.2f}+0.35),{bx}-({bw}+{bx})*pow(1-(t-{t0:.2f})/0.35,3),{bx})"
-        fc.append(f"[bd{i}]fade=t=out:st={t1-0.25:.2f}:d=0.25:alpha=1[bdf{i}]")
-        fc.append(f"[{cur}][bdf{i}]overlay=x='{x}':y={by}:enable='between(t,{t0:.2f},{t1:.2f})':eval=frame[vb{i}]")
-        cur = f"vb{i}"
+    t0 = 0.3
+    x = f"if(lt(t,{t0}+0.45),{bx}-({bw}+{bx})*pow(1-(t-{t0})/0.45,3),{bx})"
+    fc.append(f"[2:v]format=rgba,fade=t=out:st={uz-END_XF-0.3:.2f}:d=0.3:alpha=1[bdf]")
+    fc.append(f"[vl][bdf]overlay=x='{x}':y={by}:enable='gte(t,{t0})':eval=frame[vb]")
+    cur = "vb"
     fc.append(f"[{cur}]ass={ass}:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p[vmain]")
     # kapanış kartı
     fc.append(f"[3:v]scale={W}:{H},fps=30,format=yuv420p,trim=0:{END},setpts=PTS-STARTPTS[vend]")
