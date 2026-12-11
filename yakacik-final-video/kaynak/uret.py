@@ -91,24 +91,12 @@ def golgeli_kart(boyut, yaricap, renk, golge=18):
     return kat, golge
 
 def logo_karti():
-    """Zeminsiz logo: renkler korunur, okunurluk için ince beyaz kontür + yumuşak gölge."""
-    logo = logo_kirp()
+    """Video içi logo: beyaz yazılı sürüm, zeminsiz, gölgesiz, kontürsüz."""
+    logo = Image.open(G("girdi", "logo-beyaz-yazi.png")).convert("RGBA").crop((262, 225, 1660, 1176))
     lh = 190; lw = round(logo.width * lh / logo.height)
     logo = logo.resize((lw, lh), Image.LANCZOS)
-    m = 22
-    tuval = Image.new("RGBA", (lw + 2 * m, lh + 2 * m), (0, 0, 0, 0))
-    tuval.alpha_composite(logo, (m, m))
-    a = tuval.getchannel("A").point(lambda v: 255 if v > 40 else 0)
-    kontur = a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
-    golge = a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.55))
-    out = Image.new("RGBA", tuval.size, (0, 0, 0, 0))
-    gk = Image.new("RGBA", tuval.size, (0, 0, 0, 0)); gk.putalpha(golge)
-    out.alpha_composite(gk, (0, 4))
-    bk = Image.new("RGBA", tuval.size, (255, 255, 255, 0)); bk.putalpha(kontur)
-    out.alpha_composite(bk)
-    out.alpha_composite(tuval)
-    p = os.path.join(TMP, "logo_kart.png"); out.save(p)
-    return p, out.size, m
+    p = os.path.join(TMP, "logo_kart.png"); logo.save(p)
+    return p, logo.size, 0
 
 def isim_bandi():
     f1 = ImageFont.truetype(FONT_B, 60); f2 = ImageFont.truetype(FONT_M, 36)
