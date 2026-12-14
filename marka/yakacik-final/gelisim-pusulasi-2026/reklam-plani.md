@@ -75,3 +75,58 @@ Bursluluk sınavı (9–10 Ocak) reklamları aynı hesapta dönüyorsa iki kampa
 3. Programın ücretli/ücretsiz olduğu (metne "ücretsiz" yazılabilirse tıklama artar)
 4. Adres teyidi
 5. Kurulum yolu: Orphex'e "Yakacık Final Reklam 2026" hesabını bağlayıp durdurulmuş kurmak **ya da** Reklam Yöneticisi'nde Chrome ile kurmak; her iki durumda da son "Yayınla" onayı Ozan'da
+
+## Kontrol – 11 Aralık
+
+*Görev 11 Aralık'a planlıydı, 14 Aralık 09:50'de çalıştı. Veri aralığı: 8–13 Aralık (6 tam gün), Reklam Yöneticisi. Hiçbir ayar değiştirilmedi.*
+
+**Özet:** Reklam yayında ve bütçe tam temposunda; tıklama ucuz (1,47 TL) ama harcamanın yarısı 55 yaş üstüne gidiyor ve %93'ü Reels/Hikâye'de 4:5 afişle dönüyor.
+
+**Durum:** Reklam "Afiş - Form - Şimdi Başvur" Aktif; ret yok, öğrenme etiketi yok. Alaka tanıları: kalite *ortalamanın altı* (son %35), etkileşim *ortalama*, dönüşüm oranı *ortalamanın altı*.
+
+| Ölçüm (8–13 Ara) | Değer |
+|---|---|
+| Harcama | 2.403,30 TL (günlük ort. 400,55 TL; plan 400 TL → **tempoda**) |
+| Erişim / Gösterim / Sıklık | 37.938 / 85.877 / **2,26** |
+| CPM | 27,99 TL |
+| Bağlantı tıklaması / TBM (bağlantı) / TO | 1.634 / **1,47 TL** / %1,90 |
+| Yönlendirme sayfası görüntüleme / maliyeti | 1.242 / **1,94 TL** (tıklayanların %76'sı form sayfasını açmış) |
+
+**Yaş** (harcama gösterim × CPM'den hesaplandı):
+
+| Yaş | Harcama | Bağl. tık. | TO | Yönl. sayfa gör. | Maliyet/YSG |
+|---|---|---|---|---|---|
+| 18–24 | ~66 TL | 52 | %2,21 | 37 | 1,80 TL |
+| 25–34 | ~258 TL | 233 | %3,46 | 160 | 1,61 TL |
+| 35–44 | ~411 TL | 357 | %3,71 | 256 | 1,61 TL |
+| 45–54 | ~444 TL | 325 | %2,01 | 236 | 1,88 TL |
+| 55–64 | ~534 TL | 286 | %1,13 | 229 | 2,33 TL |
+| 65+ | ~689 TL | 381 | %1,48 | 324 | 2,13 TL |
+
+→ 55 yaş üstü: harcamanın **~%51'i**, tıklamaların %41'i, sayfa görüntülemelerin %45'i. 28–48 yaş "önerisi" Advantage+ kitlede fiilen uygulanmıyor. Asıl hedef olan 25–44 yaş en ucuz ve en yüksek TO'lu dilim ama bütçenin yalnızca ~%28'ini alıyor.
+
+**Yerleşim:**
+
+| Yerleşim | Harcama | Bağl. tık. | TBM |
+|---|---|---|---|
+| Facebook Reels | 1.330,40 TL (%55) | 693 | 1,92 TL |
+| Instagram Reels | 866,17 TL (%36) | 842 | 1,03 TL |
+| Facebook Akış | 154,18 TL | 78 | 1,98 TL |
+| FB + IG Hikâye | 37,51 TL | 17 | 2,21 TL |
+| Instagram Akış | 12,51 TL | 4 | 3,13 TL |
+| Yayın içi + diğerleri (Marketplace, bildirim, WhatsApp, Threads) | ~2,5 TL | 0 | – |
+
+→ Reels + Hikâye ≈ %93. Afiş 4:5 olduğu için Reels'te kenarları boş/kırpık görünüyor; kalite sıralamasının düşük olmasının olası nedeni bu.
+
+**Platform:** Facebook 1.509,63 TL / 786 tık (1,92 TL) · Instagram 893,46 TL / 842 tık (**1,05 TL**).
+
+**Eşik kontrolü:**
+- Sıklık 2,26 < 3 → görsel yenileme şartı yok (bursluluk reklam seti aynı dönemde 3,42 sıklıkla, 9.171 TL harcadı; çakışma sürüyor).
+- Bağlantı TBM 1,47 TL < 3 TL → metin/kitle şartı yok.
+- Tıklamalar 55 yaş üstüne kaydı (%41, harcama %51) → **zorunlu yaş sınırı önerisi tetiklendi.**
+- Başvuru başına maliyet: Google Form yanıt sayısı bekleniyor → 2.403,30 TL ÷ yeni yanıt. 16 ve üstü yanıt = 150 TL altı (kabul edilebilir); 15 ve altı = kötü.
+
+**Öneriler (Ozan onayı bekliyor, hiçbiri uygulanmadı):**
+1. **Yaşı zorunlu sınıra çevir:** Advantage+ kitle önerisi yerine kesin yaş 28–50 (ya da 25–50). 55+ dilimine giden ~200 TL/gün, TO'su 2,5–3 kat yüksek 25–44 dilimine kayar.
+2. **9:16 afiş sürümü ekle:** Harcamanın %93'ü Reels/Hikâye'de. Aynı reklama 9:16 görsel varlığı eklenirse kalite sıralaması ve Facebook Reels TBM'si (1,92 TL) iyileşir. Gerekirse Facebook Reels kapatılıp Instagram ağırlığa alınabilir (IG TBM 1,05 TL).
+3. **Form yanıtını ölç:** Google Form yanıt sayısı paylaşılınca başvuru başına maliyet hesaplanır; 150 TL'yi geçerse 1. ve 2. öneri birlikte uygulanır, gerekirse yarıçap 6 km'ye iner.
