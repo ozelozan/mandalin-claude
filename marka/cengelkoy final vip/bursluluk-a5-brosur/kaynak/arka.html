@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çengelköy Final VIP Bursluluk A5 - Arka</title>
+<style>
+  @font-face { font-family: M; font-weight: 700; src: url(fonts/Montserrat-Bold.ttf); }
+  @font-face { font-family: M; font-weight: 800; src: url(fonts/Montserrat-ExtraBold.ttf); }
+  @font-face { font-family: M; font-weight: 900; src: url(fonts/Montserrat-Black.ttf); }
+  @page { size: 154mm 216mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 154mm; height: 216mm; }
+  body { font-family: M, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .sayfa { position: relative; width: 154mm; height: 216mm; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70mm 40mm at 50% 185mm, rgba(40,80,200,.30), transparent 70%),
+      linear-gradient(#0a1c5a 0%, #061452 60%, #041149 100%); }
+  /* ChatGPT görseli 150 mm genişlikte: başlık kenarlara taşmasın diye; yan kenarlar zemine erir */
+  .art { position: absolute; left: 2mm; top: 0; width: 150mm;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 146mm, transparent 150mm);
+            mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 146mm, transparent 150mm); }
+
+  .baslik { position: absolute; left: 0; right: 0; top: 160mm; text-align: center;
+    color: #fff; font-weight: 900; font-size: 12pt; letter-spacing: .06em; line-height: 1; }
+  .baslik b { color: #ffcc33; }
+  .baslik::before, .baslik::after { content: ""; display: inline-block; width: 22mm; height: .9mm;
+    vertical-align: middle; margin: 0 4mm; border-radius: 1mm;
+    background: linear-gradient(90deg, transparent, #f5c542); }
+  .baslik::after { background: linear-gradient(90deg, #f5c542, transparent); }
+
+  .tel { position: absolute; left: 12mm; right: 12mm; top: 167.5mm; height: 12.5mm;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .hap { border-radius: 6.5mm; border: .45mm solid #e9b93a; box-shadow: 0 0 3mm rgba(245,197,66,.25);
+    background: linear-gradient(160deg, #13286f, #0a1850);
+    display: flex; align-items: center; gap: 2.4mm; padding: 0 3mm 0 2mm; }
+  .hap svg { width: 8.6mm; height: 8.6mm; flex: none; }
+  .hap .k { color: #ffcc33; font-weight: 900; font-size: 6.2pt; letter-spacing: .04em; line-height: 1; }
+  .hap .n { color: #fff; font-weight: 900; font-size: 11.6pt; line-height: 1; margin-top: .9mm; white-space: nowrap; }
+
+  .adres { position: absolute; left: 14mm; right: 14mm; top: 183mm; display: flex; justify-content: center;
+    align-items: center; gap: 2.4mm; color: #fff; font-weight: 700; font-size: 7.6pt; line-height: 1.3; text-align: left; }
+  .adres svg { width: 5mm; height: 6.4mm; flex: none; }
+  .adres .web { color: #ffcc33; font-weight: 800; }
+
+  .logo { position: absolute; left: 50%; transform: translateX(-50%); top: 194mm; height: 14mm; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <img class="art" src="ara/arka-art.png" alt="">
+
+  <div class="baslik">BİLGİ VE <b>KAYIT</b></div>
+
+  <div class="tel">
+    <div class="hap">
+      <svg viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#25d366"/>
+        <path d="M24 9.5a14.5 14.5 0 0 0-12.4 22l-2 7.1 7.3-1.9A14.5 14.5 0 1 0 24 9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+        <g transform="translate(14.2 14.2) scale(.82)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
+      </svg>
+      <div><div class="k">WHATSAPP DESTEK HATTI</div><div class="n">0545 365 04 04</div></div>
+    </div>
+    <div class="hap">
+      <svg viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#e3231b"/>
+        <g transform="translate(11 11) scale(1.08)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
+      </svg>
+      <div><div class="k">TELEFON</div><div class="n">0216 310 00 88</div></div>
+    </div>
+  </div>
+
+  <div class="adres">
+    <svg viewBox="0 0 20 26"><path fill="#ffcc33" d="M10 0C4.5 0 0 4.4 0 9.9 0 17.3 10 26 10 26s10-8.7 10-16.1C20 4.4 15.5 0 10 0zm0 13.6a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z"/></svg>
+    <div>[ADRES EKLENECEK]<br><span class="web">skskurs.finalegitim.com.tr</span></div>
+  </div>
+
+  <img class="logo" src="ara/logo-beyaz.png" alt="Çengelköy Final VIP">
+</div>
+</body>
+</html>
