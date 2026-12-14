@@ -2,7 +2,10 @@
 
 Instagram afişinden (ChatGPT, `kaynak/on-yuz-chatgpt-ham.png`) uyarlanan çift yüz A5 broşür.
 
-## v2 (14 Ara 2026) — güncel
+## v3 (14 Ara 2026) — güncel
+Arka yüz kartları ChatGPT'de revize: "Anlayarak" kalktı → HIZLI OKUMA KURSU (8 SEANS), MAARİF MODEL SINAVLARINA HAZIRLIK (10 SEANS); beyaz açıklama satırları şeride/çerçeveye yapışık değil. Eski ChatGPT görseli `kaynak/arka-yuz-chatgpt-ham-v1.png`. Ön yüz v2 ile aynı.
+
+## v2 (14 Ara 2026)
 Ozan: iki eğitim ön ve arkada tekrar etmesin. Ön yüzden ÜCRETSİZ şeritleri çıkarıldı; ana ilgi tarih + BURSLULUK SINAVI.
 Ön yüz dikey ızgara: başlık bloğu / 3 kolay yol / logo, aralar ve üst-alt kesime ~11 mm eşit (ölçüldü: 11.6 / 11.3 / 10.6 / 11.2). Logo 14 → 26 mm.
 Arka yüz: ChatGPT görseli 150 → 144 mm'ye küçültülüp logo 13 → 16 mm yapıldı.
