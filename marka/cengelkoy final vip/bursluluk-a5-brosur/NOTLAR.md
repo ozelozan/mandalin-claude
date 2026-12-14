@@ -13,7 +13,7 @@ Instagram afişinden (ChatGPT, `kaynak/on-yuz-chatgpt-ham.png`) uyarlanan çift 
 ## Arka yüz
 - Zemin+başlık+iki kart ChatGPT'de üretildi (ön yüz referans verilerek, alt %30 boş istendi), `kaynak/arka-yuz-chatgpt-ham.png`.
 - Altı HTML: BİLGİ VE KAYIT, WhatsApp ve telefon, adres + web, logo.
-- **Adres bekleniyor:** `kaynak/arka.html` içindeki `[ADRES EKLENECEK]`.
+- Adres (Ozan, 14 Ara): Bahçelievler Mah., Natoyolu Cad., Bosna Bulvarı No: 144 Üsküdar / İstanbul (Doğuş Üniversitesi Yanı).
 
 ## Üretim
 `kaynak/uret.sh` → `hazirla.py` (ChatGPT görsellerini 300 dpi genişliğe büyütür, logonun lacivert yazısını beyaz yapar, karekod SVG) → headless Chromium ile PDF/PNG → `birlestir.py`.
