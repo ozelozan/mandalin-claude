@@ -1,3 +1,17 @@
+# Kısa açıklama (ChatGPT postu için)
+
+🏹 Okçulukta Türkiye ikinciliği! 🥈
+
+Öğrencimiz Halime Zeynep Odabaş, 2026 Salon Türkiye Okçuluk Şampiyonası & Kış Ligi Yarışması'nda Türkiye 2.'si oldu! 🎯
+
+Odağın, emeğin ve kararlılığınla bizleri gururlandırdın. Okların hep hedefi bulsun! 🇹🇷
+
+👏 Tebrikler Halime Zeynep!
+
+#YakacıkFinalOkulları #FinalOkulları #Okçuluk #Gururumuzsun
+
+---
+
 # Instagram açıklaması (öneri)
 
 🏹 HALİME ZEYNEP ODABAŞ'TAN TÜRKİYE İKİNCİLİĞİ! 🥈
