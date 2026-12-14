@@ -17,3 +17,9 @@ Notlar:
 - Fotoğrafta yandaki takım arkadaşları ChatGPT ile silindi; öğrencinin yüzü, saçı, elleri ve kupası orijinal fotoğraf pikselleriyle geri basıldı (kaynak/birlestir.py).
 - Kademe (lise/ortaokul) bilinmediği için plakada "Yakacık Final Okulları Öğrencimiz" yazıldı; okul kademesi teyit edilirse güncellenir.
 - Derecenin bireysel mi takım mı olduğu bilgide yok; metin "Türkiye 2.si" olarak genel bırakıldı.
+
+## ChatGPT okçuluk postu (v2, 14 Aralık 2026)
+- `halime-okculuk-post-chatgpt.png` (A, önerilen): ChatGPT tasarımı; öğrencinin yüzü, saçı, elleri ve kupası orijinal fotoğraf pikselleriyle geri basıldı (kaynak/post_birlestir.py). Orijinal fotoğraf küçük olduğu için yüz biraz yumuşak.
+- `halime-okculuk-post-chatgpt-B-ai-yuz.png` (B, alternatif): ChatGPT'nin kendi çizdiği yüz, daha net ama yapay zekâ yeniden çizimi.
+- Logo her ikisinde de orijinal dosyadan, büyütülmüş (amblem 96 px, yazı 200 px), koyu zeminde beyaz yazı.
+- ChatGPT istemi tek paragraf olmalı: satır sonu mesajı erken gönderiyor.
