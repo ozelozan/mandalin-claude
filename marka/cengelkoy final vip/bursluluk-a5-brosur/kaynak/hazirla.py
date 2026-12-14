@@ -30,16 +30,20 @@ def buyut(im: Image.Image, genislik: int) -> Image.Image:
 
 def on_art():
     im = Image.open(K / "on-yuz-chatgpt-ham.png").convert("RGB")
-    kes = 1082  # ikinci şeridin altı; ONLINE KAYIT hapı ~1088de başlıyor
+    kes = 712  # v2: SINAVI'nın altı; ÜCRETSİZ mühür/şeritler ~713'te başlıyor (v1: 1082)
     im = im.crop((0, 0, im.width, kes))
     big = buyut(im, GEN_PX)
-    # alt 40 px'i zemine erit
-    a = np.asarray(big).astype(np.float32)
-    h = a.shape[0]
-    fade = 40
-    t = np.clip((np.arange(h) - (h - fade)) / fade, 0, 1) ** 1.4
-    a = a * (1 - t[:, None, None]) + np.array(NAVY, np.float32) * t[:, None, None]
-    Image.fromarray(a.astype(np.uint8)).save(ARA / "on-art.png")
+    # v2: alt kenar saydamlaşarak zemine erir; ortada kısa (SINAVI'yı kesmemek için),
+    # yanlarda uzun (kenardaki ışık çizgileri yumuşak bitsin)
+    a = np.asarray(big.convert("RGBA")).copy()
+    h, w = a.shape[:2]
+    x = np.arange(w) / w
+    kenar = np.clip((0.22 - np.minimum(x, 1 - x)) / 0.22, 0, 1)  # 0 ortada, 1 kenarda
+    L = 45 + 260 * kenar                                          # px cinsinden erime boyu
+    y = np.arange(h)[:, None]
+    alfa = np.clip((h - y) / L[None, :], 0, 1) ** 1.3
+    a[:, :, 3] = (alfa * 255).astype(np.uint8)
+    Image.fromarray(a).save(ARA / "on-art.png")
 
 
 def arka_art():
@@ -47,7 +51,7 @@ def arka_art():
     if not src.exists():
         return
     im = Image.open(src).convert("RGB")
-    buyut(im, 1772).save(ARA / "arka-art.png")  # 150 mm @ 300 dpi
+    buyut(im, 1701).save(ARA / "arka-art.png")  # v2: 144 mm @ 300 dpi (v1: 150 mm)
 
 
 def logo_beyaz():

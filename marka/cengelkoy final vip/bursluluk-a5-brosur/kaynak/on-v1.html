@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çengelköy Final VIP Bursluluk A5 - Ön</title>
+<style>
+  @font-face { font-family: M; font-weight: 700; src: url(fonts/Montserrat-Bold.ttf); }
+  @font-face { font-family: M; font-weight: 800; src: url(fonts/Montserrat-ExtraBold.ttf); }
+  @font-face { font-family: M; font-weight: 900; src: url(fonts/Montserrat-Black.ttf); }
+  @page { size: 154mm 216mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 154mm; height: 216mm; }
+  body { font-family: M, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* 154x216 mm = A5 (148x210) + 3 mm taşma her kenarda */
+  .sayfa { position: relative; width: 154mm; height: 216mm; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70mm 40mm at 50% 182mm, rgba(40,80,200,.35), transparent 70%),
+      linear-gradient(#081752, #061243); }
+  .art { position: absolute; left: 0; top: 0; width: 154mm; }
+
+  /* başlık: tarih rozetinin yanındaki altın çizgilerle aynı dil */
+  .baslik { position: absolute; left: 0; right: 0; top: 153.5mm; text-align: center;
+    color: #fff; font-weight: 900; font-size: 13.5pt; letter-spacing: .06em; line-height: 1; }
+  .baslik b { color: #ffcc33; }
+  .baslik::before, .baslik::after { content: ""; display: inline-block; width: 18mm; height: .9mm;
+    vertical-align: middle; margin: 0 4mm; border-radius: 1mm;
+    background: linear-gradient(90deg, transparent, #f5c542); }
+  .baslik::after { background: linear-gradient(90deg, #f5c542, transparent); }
+
+  .kartlar { position: absolute; left: 9mm; right: 9mm; top: 162mm; height: 28mm;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+  .kart { position: relative; border-radius: 3mm; padding: 2.6mm 2.4mm 2.2mm;
+    background: linear-gradient(160deg, #13286f, #0a1850);
+    border: .45mm solid #e9b93a;
+    box-shadow: 0 0 3mm rgba(245,197,66,.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .no { position: absolute; left: -2mm; top: -2mm; width: 7mm; height: 7mm; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff4a3d, #c40d12 70%); border: .4mm solid #fff;
+    color: #fff; font-weight: 900; font-size: 11pt; line-height: 6.2mm; text-align: center; }
+  .etiket { color: #ffcc33; font-weight: 900; font-size: 7.6pt; letter-spacing: .02em; line-height: 1.15; }
+  .alt { color: #fff; font-weight: 700; font-size: 6.3pt; line-height: 1.2; margin-top: .8mm; }
+  .num { color: #fff; font-weight: 900; font-size: 11.2pt; letter-spacing: .01em; line-height: 1; margin-top: 1.4mm; white-space: nowrap; }
+  .ikon { width: 9.5mm; height: 9.5mm; margin-bottom: 1.8mm; }
+
+  /* karekod kartı: karekod solda, yazı sağda */
+  .kart.qr { flex-direction: row; gap: 2.2mm; padding-left: 2.6mm; }
+  .qrkutu { flex: none; width: 22.5mm; height: 22.5mm; background: #fff; border-radius: 1.6mm; padding: 1.6mm; }
+  .qrkutu img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .qr .yazi { text-align: left; }
+
+  .logo { position: absolute; left: 50%; transform: translateX(-50%); top: 194mm; height: 14mm; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <img class="art" src="ara/on-art.png" alt="">
+
+  <div class="baslik">BAŞVURU İÇİN <b>3 KOLAY YOL</b></div>
+
+  <div class="kartlar">
+    <div class="kart qr">
+      <div class="no">1</div>
+      <div class="qrkutu"><img src="ara/qr.svg" alt="karekod"></div>
+      <div class="yazi">
+        <div class="etiket">KAREKODU<br>OKUT</div>
+        <div class="alt">Online formu<br>doldur</div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="no">2</div>
+      <svg class="ikon" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#25d366"/>
+        <path d="M24 9.5a14.5 14.5 0 0 0-12.4 22l-2 7.1 7.3-1.9A14.5 14.5 0 1 0 24 9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+        <g transform="translate(14.2 14.2) scale(.82)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
+      </svg>
+      <div class="etiket">WHATSAPP'TAN YAZ</div>
+      <div class="num">0545 365 04 04</div>
+    </div>
+    <div class="kart">
+      <div class="no">3</div>
+      <svg class="ikon" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="23" fill="#e3231b"/>
+        <g transform="translate(11 11) scale(1.08)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
+      </svg>
+      <div class="etiket">ARA, KAYDOL</div>
+      <div class="num">0216 310 00 88</div>
+    </div>
+  </div>
+
+  <img class="logo" src="ara/logo-beyaz.png" alt="Çengelköy Final VIP">
+</div>
+</body>
+</html>

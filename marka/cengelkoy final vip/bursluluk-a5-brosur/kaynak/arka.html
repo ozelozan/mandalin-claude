@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Çengelköy Final VIP Bursluluk A5 - Arka</title>
+<title>Çengelköy Final VIP Bursluluk A5 - Arka (v2)</title>
 <style>
   @font-face { font-family: M; font-weight: 700; src: url(fonts/Montserrat-Bold.ttf); }
   @font-face { font-family: M; font-weight: 800; src: url(fonts/Montserrat-ExtraBold.ttf); }
@@ -16,12 +16,13 @@
     background:
       radial-gradient(ellipse 70mm 40mm at 50% 185mm, rgba(40,80,200,.30), transparent 70%),
       linear-gradient(#0a1c5a 0%, #061452 60%, #041149 100%); }
-  /* ChatGPT görseli 150 mm genişlikte: başlık kenarlara taşmasın diye; yan kenarlar zemine erir */
-  .art { position: absolute; left: 2mm; top: 0; width: 150mm;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 146mm, transparent 150mm);
-            mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 146mm, transparent 150mm); }
+  /* v2: ChatGPT görseli 144 mm (logoya yer açmak için); yan kenarlar zemine erir.
+     Alt ızgara: kartlar 149.8 → 4 mm eşit boşluklarla başlık / iletişim / adres / logo 16 mm → kesime 4 mm */
+  .art { position: absolute; left: 5mm; top: 0; width: 144mm;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 140mm, transparent 144mm);
+            mask-image: linear-gradient(90deg, transparent 0, #000 4mm, #000 140mm, transparent 144mm); }
 
-  .baslik { position: absolute; left: 0; right: 0; top: 160mm; text-align: center;
+  .baslik { position: absolute; left: 0; right: 0; top: 153.8mm; text-align: center;
     color: #fff; font-weight: 900; font-size: 12pt; letter-spacing: .06em; line-height: 1; }
   .baslik b { color: #ffcc33; }
   .baslik::before, .baslik::after { content: ""; display: inline-block; width: 22mm; height: .9mm;
@@ -29,7 +30,7 @@
     background: linear-gradient(90deg, transparent, #f5c542); }
   .baslik::after { background: linear-gradient(90deg, #f5c542, transparent); }
 
-  .tel { position: absolute; left: 12mm; right: 12mm; top: 167.5mm; height: 12.5mm;
+  .tel { position: absolute; left: 12mm; right: 12mm; top: 162mm; height: 12.5mm;
     display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
   .hap { border-radius: 6.5mm; border: .45mm solid #e9b93a; box-shadow: 0 0 3mm rgba(245,197,66,.25);
     background: linear-gradient(160deg, #13286f, #0a1850);
@@ -38,13 +39,13 @@
   .hap .k { color: #ffcc33; font-weight: 900; font-size: 6.2pt; letter-spacing: .04em; line-height: 1; }
   .hap .n { color: #fff; font-weight: 900; font-size: 11.6pt; line-height: 1; margin-top: .9mm; white-space: nowrap; }
 
-  .adres { position: absolute; left: 14mm; right: 14mm; top: 182mm; display: flex; justify-content: center;
+  .adres { position: absolute; left: 14mm; right: 14mm; top: 178.5mm; display: flex; justify-content: center;
     align-items: center; gap: 2.4mm; color: #fff; font-weight: 700; font-size: 7.4pt; line-height: 1.32; text-align: left; }
   .adres svg { width: 5mm; height: 6.4mm; flex: none; }
   .adres .web { color: #ffcc33; font-weight: 800; }
   .adres .not { color: #ffcc33; }
 
-  .logo { position: absolute; left: 50%; transform: translateX(-50%); top: 195mm; height: 13mm; }
+  .logo { position: absolute; left: 50%; transform: translateX(-50%); top: 193mm; height: 16mm; }
 </style>
 </head>
 <body>

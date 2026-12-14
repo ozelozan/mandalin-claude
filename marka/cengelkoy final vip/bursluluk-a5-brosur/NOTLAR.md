@@ -2,6 +2,12 @@
 
 Instagram afişinden (ChatGPT, `kaynak/on-yuz-chatgpt-ham.png`) uyarlanan çift yüz A5 broşür.
 
+## v2 (14 Ara 2026) — güncel
+Ozan: iki eğitim ön ve arkada tekrar etmesin. Ön yüzden ÜCRETSİZ şeritleri çıkarıldı; ana ilgi tarih + BURSLULUK SINAVI.
+Ön yüz dikey ızgara: başlık bloğu / 3 kolay yol / logo, aralar ve üst-alt kesime ~11 mm eşit (ölçüldü: 11.6 / 11.3 / 10.6 / 11.2). Logo 14 → 26 mm.
+Arka yüz: ChatGPT görseli 150 → 144 mm'ye küçültülüp logo 13 → 16 mm yapıldı.
+v1 çıktıları `cikti/v1/`, v1 HTML'leri `kaynak/on-v1.html`, `arka-v1.html` (v1 hazirla ayarları: kes 1082, arka 150 mm).
+
 ## Çıktılar (`cikti/`)
 - `cengelkoy-vip-bursluluk-a5-on-arka-baski.pdf` — matbaa dosyası: 2 sayfa (1 ön, 2 arka), 154x216 mm = A5 + her kenarda 3 mm taşma, TrimBox A5. RGB.
 - `bursluluk-a5-on-300dpi.png`, `bursluluk-a5-arka-300dpi.png` — 300 dpi önizleme.
