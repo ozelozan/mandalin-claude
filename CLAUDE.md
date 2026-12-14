@@ -17,3 +17,4 @@
 - `terapotik-rekreasyon-alzheimer/` — Terapötik Rekreasyon dersi, Yaşlılarda Alzheimer örnek çalışma: uzun sunum (24 s., sonda “Topla Atasözü” oyunu), kısa sunum (13 s.) ve anlatım metni PDF; kaynak HTML + pdf-uret.sh.
 - `fatma-kahve-fali/` — Fatma Hanım (51) kahve falı yorumu: metin + yaşlı bilge kadın/erkek seslendirme (Magnific TTS), `ses/` altında m4a.
 - `yakacik-final-video/` — Yakacık Final Okulları, kurucu Ertuğ Ertaş röportaj videosu (sosyal medya, 1080×1920): sondaki teşekkür kesildi, ses temizlendi/dengelendi, zeminsiz beyaz yazılı logo (efektsiz), üstte sabit isim bandı, renkli altyazı, beyaz logolu kapanış; `kaynak/uret.py`.
+- `kolye-urun-gorseli/` — boncuklu kolye ürün fotoğrafı: düz beyaz fon, ışık/beyaz dengesi, taş renkleri korunarak (flat-field), 2000×2000; `kaynak/duzenle.py`.
