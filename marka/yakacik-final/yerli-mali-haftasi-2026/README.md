@@ -26,3 +26,7 @@ Marmara/İstanbul (6990). Doğu Anadolu standının videosu gelmedi.
 
 Düzeltme: metin, sıra, çıkarılan aralıklar `kaynak/build.py` başındaki VIDEO tablosunda. `python3 kaynak/build.py` yeniden
 üretir; `--kare 3,50` ile tek kare önizleme.
+
+Reels kapağı: `cikti/Yakacik-Final-Yerli-Mali-Haftasi-Reels-Kapak.jpg` (1080×1920), `python3 kaynak/kapak.py` ile üretilir.
+Kırmızı zemin, "YERLİ MALI HAFTASI" etiketi, "YEDİ BÖLGE, TEK ÜLKE: TÜRKİYE!", 6 bölgeden birer kare (4K kaynaktan,
+`ham/kapak-kareleri/`), logo. Tümü profil ızgarasının gösterdiği ortadaki 3:4 alanda (y 240–1680), boşluklar eşit.
