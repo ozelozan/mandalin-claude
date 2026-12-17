@@ -14,7 +14,7 @@ Logo kullanımı Ozan'ın "LGS Premium Lig" postundaki gibi: alt kömür bantta 
 | 4 | 2028 LGS Kayıtlarımız Devam Ediyor | krem |
 | 5 | Tanışma ve Bursluluk Sınavı (mevcut) | kömür |
 
-Hardal → krem → kömür döngüsü: profil ızgarasında yan yana iki post hiç aynı renk olmuyor, aynı renkler alt alta geliyor. Önizleme: `onizleme-instagram-izgara.jpg`.
+Hardal → krem → kömür döngüsü: profil ızgarasında yan yana iki post hiç aynı renk olmuyor, aynı renkler alt alta geliyor. Önizlemeler: `onizleme-izgara-tamami-gorselli.jpg` (A), `onizleme-izgara-dengeli.jpg` (B), `onizleme-izgara-karsilastirma.jpg`.
 
 ## v2 — ChatGPT görselli, dengeli seri (17 Ara 2026, geçerli)
 
