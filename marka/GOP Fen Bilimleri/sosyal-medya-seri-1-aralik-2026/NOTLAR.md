@@ -16,6 +16,26 @@ Logo kullanımı Ozan'ın "LGS Premium Lig" postundaki gibi: alt kömür bantta 
 
 Hardal → krem → kömür döngüsü: profil ızgarasında yan yana iki post hiç aynı renk olmuyor, aynı renkler alt alta geliyor. Önizleme: `onizleme-instagram-izgara.jpg`.
 
+## v2 — ChatGPT görselli, dengeli seri (17 Ara 2026, geçerli)
+
+Ozan v1'i sade buldu; ChatGPT ile daha efektli istedi, ama "hepsinde görsel olmasın, kalabalık göz yorar, abartıya dikkat" dedi.
+
+| Sıra | Post | Zemin | Tür |
+|---|---|---|---|
+| 0 | LGS Premium Lig | hardal | görselsiz (logolar) |
+| 1 | Maarif Deneme Kulübü | krem | **ChatGPT görselli** |
+| 2 | 5, 6, 7. Sınıf Kayıt | kömür | tipografik (sade) |
+| 3 | 1,5 Yıllık Kurs | hardal | **ChatGPT görselli** |
+| 4 | 2028 LGS | krem | tipografik (sade) |
+| 5 | Bursluluk | kömür | ChatGPT görselli |
+
+Izgarada görselli postlar dama tahtası gibi dağılıyor; iki görselli post yan yana / alt alta gelmiyor.
+
+- ChatGPT'den yalnız görsel + büyük başlık alındı (onaylı bursluluk postu stil referansı olarak yüklendi). Küçük yazılar, logo, telefon `kaynak/build-ai.js` ile vektör yazı: net ve birebir kurumsal renk.
+- Abartı kontrolü: Maarif görselinde uçuşan kağıtlar ve altın ışık halkası, 1,5 yıllıkta bayrak parlaması ve parlak basamak çizgileri ChatGPT'ye sildirildi (`chatgpt/*-ham-sade.png`). Metinlerde "en iyi / ilk / tek" gibi iddia yok.
+- ChatGPT görseli alttaki logo bandına yer açmak için %92 küçültüldü, yanlar aynalanarak dolduruldu (`kaynak/ai_zemin.py`).
+- Yedekler: `alternatif/` (2 ve 4'ün ChatGPT sürümü), `alternatif/v1-tipografik/` (1 ve 3'ün sade sürümü).
+
 ## Instagram açıklamaları (taslak)
 
 **1 — Maarif Deneme Kulübü**
@@ -51,4 +71,4 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 - "Kontenjanlar sınırlı" ifadesi kullanılabilir mi.
 
 ## Üretim
-`kaynak/build.js` (Node + playwright-core + @fontsource/urbanist, ~/tools/chromium) → 4 PNG; `kaynak/grid.py` (~/tools/venv-img) → ızgara önizlemesi.
+`kaynak/build.js` → 2 ve 4 (tipografik); `kaynak/ai_zemin.py` + `kaynak/build-ai.js` → 1 ve 3 (ChatGPT zeminli). Node + playwright-core + @fontsource/urbanist, ~/tools/chromium; `kaynak/grid.py` (~/tools/venv-img) → ızgara önizlemesi.

@@ -141,7 +141,8 @@ ${rings(960, 150, 240, H, .18, 28)}${rings(90, 1030, 180, K, .06, 20)}
       return { top: Math.round(kids[0].top), bottom: Math.round(1190 - kids.at(-1).bottom), gaps, xs };
     });
     console.log(name, JSON.stringify(m));
-    await pg.screenshot({ path: path.join(OUT, `GOP_${name}_1080x1350.png`) });
+    const fin = /^0[24]/.test(name); // 2 ve 4 tipografik kullanılır, 1 ve 3 yedek
+    await pg.screenshot({ path: fin ? path.join(OUT, `GOP_${name}_1080x1350.png`) : path.join(OUT, 'alternatif', 'v1-tipografik', `GOP_${name}_1080x1350.png`) });
     await pg.close(); fs.unlinkSync(f);
   }
   await br.close();
