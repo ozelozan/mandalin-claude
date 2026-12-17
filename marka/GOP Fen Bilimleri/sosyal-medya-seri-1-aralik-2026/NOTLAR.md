@@ -72,3 +72,11 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 
 ## Üretim
 `kaynak/build.js` → 2 ve 4 (tipografik); `kaynak/ai_zemin.py` + `kaynak/build-ai.js` → 1 ve 3 (ChatGPT zeminli). Node + playwright-core + @fontsource/urbanist, ~/tools/chromium; `kaynak/grid.py` (~/tools/venv-img) → ızgara önizlemesi.
+
+## v3 (17 Aralık 2026) — Maarif ve 1,5 Yıllık öğrencisiz
+- Ozan'ın isteği: bu iki postta öğrenci olmasın, konsepte uygun nesne görseli kullanılsın.
+- Maarif: deneme kitapçıkları, optik form, kalem, hedef ve ok, kronometre (krem zemin). Ham: `chatgpt/01-ham-ogrencisiz.png`.
+- 1,5 Yıllık: üç basamak (ders kitapları → deneme formu → hedef + 2028 bayrağı), hardal zemin. Ham: `chatgpt/03-ham-ogrencisiz.png`.
+- Yan dolgu bu ikisinde aynalama yerine kenar uzatma (`ai_zemin.py`, CLAMP); aynalama kenarda iz bırakıyordu.
+- Öğrencili eski 01 ve 03: `alternatif/ogrencili/`.
+- Izgara A (tamamı görselli): öğrenci görselleri sol üst (bursluluk, 2028 LGS, 5-6-7), nesne görselleri sağ alt (1,5 Yıllık, Maarif, Premium Lig).

@@ -10,11 +10,21 @@ W, H, FOOT = 1080, 1350, 1190
 
 # dosya: (ChatGPT bandının başladığı satır [ham piksel], üstten kırpma [ham piksel])
 JOBS = {
-    '01': ('01-ham-sade.png', 1296, 0),
+    '01': ('01-ham-ogrencisiz.png', 1287, 0),
     '02': ('02-ham-a.png', None, 0),   # koyu zemin: ölçek yok, yalnız 4:5 kırpma
-    '03': ('03-ham-sade.png', 1299, 0),
+    '03': ('03-ham-ogrencisiz.png', 1280, 0),
     '04': ('04-ham.png', 1295, 0),
 }
+
+CLAMP = {'01', '03'}  # öğrencisiz sürümler: kenar sütunu uzatılarak doldurulur (aynalama iz bırakıyordu)
+
+def clamp_pad(img, pad):
+    w, h = img.size
+    out = Image.new('RGB', (w + 2 * pad, h))
+    out.paste(img, (pad, 0))
+    out.paste(img.crop((0, 0, 1, h)).resize((pad, h)), (0, 0))
+    out.paste(img.crop((w - 1, 0, w, h)).resize((pad, h)), (w + pad, 0))
+    return out
 
 def mirror_pad(img, pad):
     w, h = img.size
@@ -34,7 +44,7 @@ for k, (f, band, top) in JOBS.items():
         s = FOOT / (band - top)
         nw = round(im.width * s)
         im = im.resize((nw, round(im.height * s)), Image.LANCZOS)
-        if nw < W: im = mirror_pad(im, (W - nw + 1) // 2)
+        if nw < W: im = (clamp_pad if k in CLAMP else mirror_pad)(im, (W - nw + 1) // 2)
         im = im.crop(((im.width - W) // 2, 0, (im.width - W) // 2 + W, im.height))
     canvas = Image.new('RGB', (W, H), (31, 27, 24))
     canvas.paste(im.crop((0, 0, W, min(H, im.height))), (0, 0))
