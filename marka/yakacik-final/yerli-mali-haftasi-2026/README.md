@@ -30,3 +30,16 @@ Düzeltme: metin, sıra, çıkarılan aralıklar `kaynak/build.py` başındaki V
 Reels kapağı: `cikti/Yakacik-Final-Yerli-Mali-Haftasi-Reels-Kapak.jpg` (1080×1920), `python3 kaynak/kapak.py` ile üretilir.
 Kırmızı zemin, "YERLİ MALI HAFTASI" etiketi, "YEDİ BÖLGE, TEK ÜLKE: TÜRKİYE!", 6 bölgeden birer kare (4K kaynaktan,
 `ham/kapak-kareleri/`), logo. Tümü profil ızgarasının gösterdiği ortadaki 3:4 alanda (y 240–1680), boşluklar eşit.
+
+## v2 (18 Ara 2026)
+
+`cikti/Yakacik-Final-Yerli-Mali-Haftasi-Reels-v2.mp4` (2:49, −13,6 LUFS, 93 MB). v1 aynı yerde duruyor.
+- Başa Doğu Anadolu (IMG_6976, dikey çekim, 15,8 sn) eklendi: panelsiz tam ekran, üstte aynı etiket + "DOĞU ANADOLU
+  BÖLGESİ", altta slogan ve logo; ardından Ege'ye geçerken yatay çerçeveli düzene çözülür. Böylece 7 bölge tamam.
+  `ham/IMG_6976.mp4` 1080×1920 (`ham-kes.sh`), build.py'de `DIKEY` kümesi.
+- Müzik daha hareketli: "Turkish Instrumental Music – 3 Minutes of Happy Turkish Dance Music | No Vocals"
+  (YouTube 0pVkOzK1lmY, ~122 BPM, 2:54) → `kaynak/muzik.m4a`, baştan tek parça, sonu 3 sn fade.
+  v1'in kanun-gitar müziği `kaynak/muzik-v1-kanun-gitar.m4a`.
+- Diğer adaylar (Ozan'a 30 sn örnek gönderildi): "Festive Saz Dance – Upbeat Turkish Folk Instrumental"
+  (YouTube m293shtdDWc, ~120 BPM) ve "Happy Turkish Instrumental Music – Darbuka & Bağlama" (YouTube HnT5BmUd3wI).
+  Müzik değişecekse dosyayı `kaynak/muzik.m4a` yapıp `python3 kaynak/build.py` yeterli.
