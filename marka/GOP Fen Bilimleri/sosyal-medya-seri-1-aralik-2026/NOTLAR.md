@@ -81,3 +81,10 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 - Yan dolgu bu ikisinde aynalama yerine kenar uzatma (`ai_zemin.py`, CLAMP); aynalama kenarda iz bırakıyordu.
 - Öğrencili eski 01 ve 03: `alternatif/ogrencili/`.
 - Izgara A (tamamı görselli): öğrenci görselleri sol üst (bursluluk, 2028 LGS, 5-6-7), nesne görselleri sağ alt (1,5 Yıllık, Maarif, Premium Lig).
+
+## v4 (18 Aralık 2026) — Maarif Model örneğine göre revize
+- Ozan'ın örneğinden alınanlar: "YENİ MÜFREDATA UYGUN" (başlığın üstünde), "TOPLAM 40 DENEME", "HER HAFTA UYGULANACAKTIR".
+- Kullanılmayanlar (Ozan istemedi): "Türkiye'de ilk", "Cuma günü". Başlık ("MAARİF DENEME KULÜBÜ") ve "5,6,7. SINIF" bizimki kaldı; örnekteki "7. sınıflara özel" alınmadı.
+- "2028 LGS'ye erkenden hazırlanmak isteyen veliler için" satırı posta sığmadı (kalabalık olurdu) → Instagram açıklamasına.
+- Ham: `chatgpt/01-ham-v4-maarif-model.png` (üst etiket ve 40 deneme bandı ChatGPT'de; hap ve maddeler vektör).
+- Açıklama önerisi: "Yeni müfredata uygun Maarif Deneme Kulübü başlıyor! 5, 6 ve 7. sınıflar için toplam 40 deneme, her hafta uygulanır. Seçkin Yayınlar, yeni nesil sorular, analiz karnesi ve koçluk desteğiyle 2028 LGS'ye erkenden hazırlanmak isteyen veliler için. 📞 0535 103 61 65 · Gaziosmanpaşa Meydan"

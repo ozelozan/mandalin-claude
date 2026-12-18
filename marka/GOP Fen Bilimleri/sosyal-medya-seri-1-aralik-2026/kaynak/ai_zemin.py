@@ -10,7 +10,7 @@ W, H, FOOT = 1080, 1350, 1190
 
 # dosya: (ChatGPT bandının başladığı satır [ham piksel], üstten kırpma [ham piksel])
 JOBS = {
-    '01': ('01-ham-ogrencisiz.png', 1287, 0),
+    '01': ('01-ham-v4-maarif-model.png', 1262, 0),
     '02': ('02-ham-a.png', None, 0),   # koyu zemin: ölçek yok, yalnız 4:5 kırpma
     '03': ('03-ham-ogrencisiz.png', 1280, 0),
     '04': ('04-ham.png', 1295, 0),
