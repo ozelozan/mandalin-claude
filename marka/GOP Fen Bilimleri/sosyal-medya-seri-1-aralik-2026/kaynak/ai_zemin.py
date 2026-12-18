@@ -10,7 +10,7 @@ W, H, FOOT = 1080, 1350, 1190
 
 # dosya: (ChatGPT bandının başladığı satır [ham piksel], üstten kırpma [ham piksel])
 JOBS = {
-    '01': ('01-ham-v4-maarif-model.png', 1262, 0),
+    '01': ('01-ham-v4-maarif-model.png', 1313, 0),   # sanal bant: görsel %90,6; 40 bandının altı krem uzatılır (CUT),
     '02': ('02-ham-a.png', None, 0),   # koyu zemin: ölçek yok, yalnız 4:5 kırpma
     '03': ('03-ham-ogrencisiz.png', 1280, 0),
     '04': ('04-ham.png', 1295, 0),
@@ -34,6 +34,9 @@ def mirror_pad(img, pad):
     out.paste(L, (0, 0)); out.paste(R, (w + pad, 0))
     return out
 
+# CUT: ham görselde bu satırdan aşağısı atılır, yerine o satırın krem rengi aşağı uzatılır (not satırına yer açmak için)
+CUT = {'01': 1090}
+
 for k, (f, band, top) in JOBS.items():
     im = Image.open(D / f).convert('RGB')
     if top: im = im.crop((0, top, im.width, im.height))
@@ -48,5 +51,8 @@ for k, (f, band, top) in JOBS.items():
         im = im.crop(((im.width - W) // 2, 0, (im.width - W) // 2 + W, im.height))
     canvas = Image.new('RGB', (W, H), (31, 27, 24))
     canvas.paste(im.crop((0, 0, W, min(H, im.height))), (0, 0))
+    if k in CUT:
+        y0 = round(CUT[k] * s); row = canvas.crop((0, y0, W, y0 + 1))
+        canvas.paste(row.resize((W, FOOT - y0)), (0, y0))
     canvas.save(D / f'{k}-zemin.png')
     print(k, f, 'ölçek', round(s, 3))
