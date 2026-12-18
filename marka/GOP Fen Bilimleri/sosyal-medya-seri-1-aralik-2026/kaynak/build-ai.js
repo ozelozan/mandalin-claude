@@ -32,7 +32,8 @@ const mus = t => `<div class="chip" style="background:${H};color:${K}"><b style=
 const step = (a, b) => `<div class="chip" style="background:${K};color:${C};gap:10px;box-shadow:0 6px 18px rgba(31,27,24,.25)"><span style="color:${H};font-weight:900">${a}</span>${b}</div>`;
 
 const posts = {
-  '01_maarif-deneme-kulubu_krem': { y: 1107, row: ['Yeni nesil sorular', 'Detaylı analiz karnesi', 'Koçluk desteği'].map(dark).join('') },
+  // Seçkin Yayınlar maddesi eklendi (18 Ara): 4 hap tek satıra sığsın diye bu satırda yazı 26 px, iç boşluk 20 px, iki madde kısaltıldı
+  '01_maarif-deneme-kulubu_krem': { y: 1107, row: ['Seçkin Yayınlar', 'Yeni nesil sorular', 'Analiz karnesi', 'Koçluk'].map(dark).join('').replace(/class="chip" style="/g, 'class="chip" style="padding:0 20px;font-size:26px;gap:10px;') },
   '02_5-6-7-sinif-kayit_komur': { y: 1093, rule: 1, row: ['Okula destek', 'Okul sınavlarına hazırlık', 'Kişisel koçluk'].map(mus).join('') },
   '03_1-5-yillik-kurs_hardal': { y: 1099, row: [step('7. SINIF', 'Okula destek'), `<span class="arr" style="color:${K}">›</span>`, step('8. SINIF', 'Yoğun LGS'), `<span class="arr" style="color:${K}">›</span>`, step('HEDEF', 'LGS 2028')].join('').replace(/class="chip" style="/g, 'class="chip" style="padding:0 20px;') },
   '04_2028-lgs-kayit_krem': { y: 1097, row: ['Hedef odaklı program', 'Deneme ve analiz', 'Birebir koçluk'].map(dark).join('') },

@@ -75,7 +75,8 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 
 ## v3 (17 Aralık 2026) — Maarif ve 1,5 Yıllık öğrencisiz
 - Ozan'ın isteği: bu iki postta öğrenci olmasın, konsepte uygun nesne görseli kullanılsın.
-- Maarif: deneme kitapçıkları, optik form, kalem, hedef ve ok, kronometre (krem zemin). Ham: `chatgpt/01-ham-ogrencisiz.png`.
+- Maarif: deneme kitapçıkları, optik form, kalem, hedef ve ok, kronometre (krem zemin).
+- 18 Ara: Maarif şeridine "Seçkin Yayınlar" eklendi (ilk madde). Sığsın diye "Detaylı analiz karnesi" → "Analiz karnesi", "Koçluk desteği" → "Koçluk"; yazı 26 px. Ham: `chatgpt/01-ham-ogrencisiz.png`.
 - 1,5 Yıllık: üç basamak (ders kitapları → deneme formu → hedef + 2028 bayrağı), hardal zemin. Ham: `chatgpt/03-ham-ogrencisiz.png`.
 - Yan dolgu bu ikisinde aynalama yerine kenar uzatma (`ai_zemin.py`, CLAMP); aynalama kenarda iz bırakıyordu.
 - Öğrencili eski 01 ve 03: `alternatif/ogrencili/`.
