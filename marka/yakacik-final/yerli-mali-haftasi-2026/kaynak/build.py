@@ -1,10 +1,12 @@
 # Yakacık Final İlkokulu - Yerli Malı Haftası "Yedi Bölge, Tek Ülke: Türkiye!" Reels'i (dikey 1080x1920, 30 fps)
 # Kullanım: python3 build.py [çıktı.mp4] [--kare SN,SN,...]   (--kare: tek kare önizleme PNG, gecici/ içine)
+# 18 Ara: Doğu Anadolu (IMG_6976, dikey) başa eklendi, tam ekran; 7 bölge tamam.
 # Ozan'ın isteği (17 Ara 2026): videolar KESİLMEDEN tam kullanılır, yalnız bozuk anlar (savrulma, yere dönen kamera)
 # çıkarılır. Yatay video ortada beyaz çerçeveli panelde, zemin aynı görüntünün bulanık hali (videoya göre değişir).
 # Üstte "YERLİ MALI HAFTASI" etiketi + o anki bölge adı ve kısa satır; altta slogan ve logo (amblem renkli, yazı beyaz).
-# Bölge değişiminde kırmızı perde kartı sağdan girip sola çıkar. Müzik: Ozan'ın verdiği 'Instrumental Turkish Lounge
-# Music - Kanun & Guitar' derlemesinin ilk parçasından kesintisiz kesit (kaynak/muzik.m4a, 0:00.6'dan), sonu 3 sn fade.
+# Bölge değişiminde kırmızı perde kartı sağdan girip sola çıkar. Müzik v2: 'Turkish Instrumental Music - 3 Minutes of
+# Happy Turkish Dance Music' (YouTube 0pVkOzK1lmY, 'No Vocals', 122 BPM), baştan tek parça. v1: 'Instrumental Turkish Lounge
+# Music - Kanun & Guitar' derlemesinin ilk parçasından kesintisiz kesit (kaynak/muzik-v1-kanun-gitar.m4a), sonu 3 sn fade.
 # Son: Yakacık Final STANDART KAPANIŞ (../../standart-kapanis/kapanis-dikey.mp4), beyaza çözülerek.
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -32,6 +34,7 @@ UST_Y = 230                 # üst yazı bloğunun başladığı yer
 
 # (ham video, bölge anahtarı, bölge adı satırları, alt satır, çıkarılacak bozuk aralıklar [(bas, son)])
 VIDEO = [
+    ('IMG_6976', 'doguanadolu', ['DOĞU ANADOLU', 'BÖLGESİ'], 'Kayısı, bakır ve yöresel el emeği', []),
     ('IMG_6984', 'ege', ['EGE BÖLGESİ'], 'Antik kentler, pamuk ve Pamukkale', []),
     ('IMG_6983', 'akdeniz', ['AKDENİZ BÖLGESİ'], 'Narenciyenin bereketi, yöresel kıyafetler', [(15.0, 15.95)]),
     ('IMG_6987', 'guneydogu', ['GÜNEYDOĞU ANADOLU', 'BÖLGESİ'], "Fıstık, bakır ve Nemrut'un tarihi", []),
@@ -40,7 +43,8 @@ VIDEO = [
     ('IMG_6989', 'marmara', ['MARMARA BÖLGESİ'], "Lezzetler ve Trakya'nın kültürü", [(5.3, 6.05), (17.05, 18.8)]),
     ('IMG_6990', 'marmara', ['MARMARA BÖLGESİ'], 'İstanbul: vapurlar, Kız Kulesi, tramvay', []),
 ]
-KART_SATIR = {'ege': ['EGE'], 'akdeniz': ['AKDENİZ'], 'guneydogu': ['GÜNEYDOĞU', 'ANADOLU'],
+DIKEY = {'IMG_6976'}        # dikey çekim: panelsiz, tam ekran (yalnız ilk video olabilir, tek parça)
+KART_SATIR = {'doguanadolu': ['DOĞU', 'ANADOLU'], 'ege': ['EGE'], 'akdeniz': ['AKDENİZ'], 'guneydogu': ['GÜNEYDOĞU', 'ANADOLU'],
               'icanadolu': ['İÇ ANADOLU'], 'karadeniz': ['KARADENİZ'], 'marmara': ['MARMARA']}
 MESAJ_SURE = 4.6            # son videonun son bu kadar saniyesinde mesaj yazısı
 MESAJ = ('YAKACIK FİNAL İLKOKULU', ['Üreten, paylaşan ve', 'değerlerini tanıyan', 'nesiller için…'])
@@ -133,7 +137,7 @@ def ust_blok(ad, etiket, buyuk, kucuk, italik_buyuk=False, alt_y=None):
     return yuk
 
 
-def sabit_katman(panel_ust):
+def sabit_katman(panel_ust, dosya='sabit.png', panel=True):
     """Panel çerçevesi + gölge, üst/alt karartma, slogan ve logo. Döner: panel sol üst (çerçeve dahil)."""
     k = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for y0, h0, ters, a in [(0, 760, True, 150), (H - 760, 760, False, 175)]:
@@ -146,10 +150,11 @@ def sabit_katman(panel_ust):
         k.alpha_composite(sl, (0, y0))
     cw, ch = PW + 2 * C, PH + 2 * C
     px, py = (W - cw) // 2, panel_ust
-    gol = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(gol).rectangle([px + 8, py + 22, px + cw + 8, py + ch + 22], fill=(0, 0, 0, 160))
-    k.alpha_composite(gol.filter(ImageFilter.GaussianBlur(22)))
-    ImageDraw.Draw(k).rectangle([px, py, px + cw - 1, py + ch - 1], fill=WHITE + (255,))
+    if panel:
+        gol = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(gol).rectangle([px + 8, py + 22, px + cw + 8, py + ch + 22], fill=(0, 0, 0, 160))
+        k.alpha_composite(gol.filter(ImageFilter.GaussianBlur(22)))
+        ImageDraw.Draw(k).rectangle([px, py, px + cw - 1, py + ch - 1], fill=WHITE + (255,))
     isaret = Image.open(os.path.join(IS, 'logo-isaret.png')).convert('RGBA')
     isaret = isaret.resize((140, round(140 * isaret.height / isaret.width)), Image.LANCZOS)
     yazi = Image.open(os.path.join(IS, 'logo-yazi.png')).convert('RGBA')
@@ -171,7 +176,7 @@ def sabit_katman(panel_ust):
     sy = alt + bosluk
     golge_metin(k, (W / 2, sy - bb[1]), s, fs, blur=7)
     ImageDraw.Draw(k).rounded_rectangle([W / 2 - 40, sy + sh + 18, W / 2 + 40, sy + sh + 27], radius=4, fill=RED + (255,))
-    k.save(os.path.join(GEC, 'sabit.png'))
+    k.save(os.path.join(GEC, dosya))
     return px, py
 
 
@@ -230,13 +235,27 @@ def hazirla():
     ust_blok('ust-mesaj.png', MESAJ[0], MESAJ[1], None, italik_buyuk=True, alt_y=panel_ust - 50)
     px, py = sabit_katman(panel_ust)
 
-    # parçalar -> tek yatay sıra
+    sabit_katman(panel_ust, 'sabit-dikey.png', panel=False)
+    dikey_bas = VIDEO[0][0] in DIKEY
+    assert all(VIDEO[PARCA[k][0]][0] not in DIKEY for k in range(1, len(PARCA))), 'dikey video yalnız başta, tek parça'
+
+    # parçalar
     for k, (vi, a, b) in enumerate(PARCA):
         n = ekle('-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', os.path.join(HAM, VIDEO[vi][0] + '.mp4'))
         zincir.append(f'[{n}:v]fps={FPS},setsar=1,format=yuv420p,trim=0:{b - a:.3f},setpts=PTS-STARTPTS[p{k}]')
-    zincir.append(f'[p0]tpad=start_duration={GIRIS}:start_mode=clone[q0]')
-    onceki, uz = 'q0', GIRIS + PARCA[0][2] - PARCA[0][1]
-    for k in range(1, len(PARCA)):
+    ns = sabit_girdi(os.path.join(GEC, 'sabit.png'))
+    if dikey_bas:
+        # dikey açılış: tam ekran, üst/alt karartma + slogan + logo (panelsiz)
+        uz_a = GIRIS + PARCA[0][2] - PARCA[0][1]
+        nd = sabit_girdi(os.path.join(GEC, 'sabit-dikey.png'))
+        zincir.append(f'[p0]tpad=start_duration={GIRIS}:start_mode=clone,eq=contrast=1.04:saturation=1.08,'
+                      f'scale={W}:{H},setsar=1[da]')
+        zincir.append(f'[da][{nd}:v]overlay=0:0:shortest=1,format=yuv420p[A]')
+        ilk, onceki, uz = 2, 'p1', PARCA[1][2] - PARCA[1][1]
+    else:
+        zincir.append(f'[p0]tpad=start_duration={GIRIS}:start_mode=clone[q0]')
+        ilk, onceki, uz = 1, 'q0', GIRIS + PARCA[0][2] - PARCA[0][1]
+    for k in range(ilk, len(PARCA)):
         x = XI if PARCA[k - 1][0] == PARCA[k][0] else XV
         zincir.append(f'[{onceki}][p{k}]xfade=transition=fade:duration={x}:offset={uz - x:.3f}[q{k}]')
         onceki, uz = f'q{k}', uz - x + PARCA[k][2] - PARCA[k][1]
@@ -244,9 +263,12 @@ def hazirla():
     # zemin: aynı görüntü, dikeye doldurulmuş, bulanık ve koyu
     zincir.append(f'[ya]scale=-2:480,crop=270:480,boxblur=14:3,scale={W}:{H},eq=brightness=-0.16:saturation=0.95[zemin]')
     zincir.append(f'[yb]scale={PW}:{PH}:flags=lanczos,unsharp=5:5:0.6[on]')
-    ns = sabit_girdi(os.path.join(GEC, 'sabit.png'))
     zincir.append(f'[zemin][{ns}:v]overlay=0:0:shortest=1[z1]')
-    zincir.append(f'[z1][on]overlay={px + C}:{py + C}[z2]')
+    zincir.append(f'[z1][on]overlay={px + C}:{py + C},format=yuv420p[B]')
+    if dikey_bas:
+        zincir.append(f'[A][B]xfade=transition=fade:duration={XV}:offset={uz_a - XV:.3f}[z2]')
+    else:
+        zincir.append('[B]null[z2]')
     onceki = 'z2'
 
     # üst yazılar: bölge değişiminde kartın altında değişir, aynı bölgede yumuşak geçiş
@@ -305,7 +327,7 @@ def hazirla():
 
 if __name__ == '__main__':
     cikti = next((a for a in sys.argv[1:] if a.endswith('.mp4')),
-                 os.path.join(KOK, 'cikti', 'Yakacik-Final-Yerli-Mali-Haftasi-Reels-v1.mp4'))
+                 os.path.join(KOK, 'cikti', 'Yakacik-Final-Yerli-Mali-Haftasi-Reels-v2.mp4'))
     girdiler, graf = hazirla()
     print('video başları:', [round(v, 2) for v in V_BAS], 'kapanış:', round(T_KAP, 2), 'son:', SON)
     if '--kare' in sys.argv:
