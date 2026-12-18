@@ -1,0 +1,20 @@
+:root{--lac:#1b1d6f;--kir:#e2211f;--gri:#5b5f73}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{font-family:Montserrat,sans-serif;position:relative;color:var(--lac)}
+/* üst ve alt ince bayrak şeridi */
+body:before,body:after{content:"";position:absolute;left:0;right:0;height:14px;
+  background:repeating-linear-gradient(90deg,var(--kir) 0 120px,#fff 120px 132px,var(--lac) 132px 252px,#fff 252px 264px)}
+body:before{top:0} body:after{bottom:0}
+.kolon{position:absolute;left:0;right:0;top:110px;bottom:110px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.blok{display:flex;flex-direction:column;align-items:center}
+.ust{font-weight:700;font-size:26px;letter-spacing:7px;color:var(--kir);text-transform:uppercase}
+.baslik{font-weight:800;font-size:96px;line-height:1.02;text-align:center;letter-spacing:-1.5px;margin-top:18px}
+.baslik.orta{font-size:74px}
+.baslik .k{color:var(--kir)}
+.hap{margin-top:28px;background:var(--lac);color:#fff;font-weight:600;font-size:29px;padding:14px 34px;border-radius:60px;text-align:center}
+.alt{margin-top:22px;font-weight:600;font-size:30px;color:var(--gri);text-align:center;line-height:1.35}
+.foto{background:#fff;padding:12px;border-radius:22px;box-shadow:0 18px 44px rgba(27,29,111,.18)}
+.foto img{display:block;object-fit:cover;border-radius:14px}
+.ikili{display:flex;gap:28px}
+.logo{width:190px;display:block}
