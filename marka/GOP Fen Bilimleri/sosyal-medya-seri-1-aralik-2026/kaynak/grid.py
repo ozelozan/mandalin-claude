@@ -18,12 +18,14 @@ def grid(p4, p2):
     return img
 out = {}
 for k, (p4, p2) in SETS.items():
+    if not ((D/p4).exists() and (D/p2).exists()): print('atlandı (dosya yok):', k); continue
     out[k] = grid(p4, p2); out[k].save(D/f'onizleme-izgara-{k}.jpg', quality=90)
-# yan yana karşılaştırma
-F = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 34)
-a, b = out['tamami-gorselli'], out['dengeli']
-c = Image.new('RGB', (a.width*2 + 60, a.height + 80), 'white'); d = ImageDraw.Draw(c)
-c.paste(a, (0, 80)); c.paste(b, (a.width + 60, 80))
-d.text((10, 22), 'A — Tamamı görselli (alternatifler)', fill=(31, 27, 24), font=F)
-d.text((a.width + 70, 22), 'B — Dengeli (2 ve 4 sade)', fill=(31, 27, 24), font=F)
-c.save(D/'onizleme-izgara-karsilastirma.jpg', quality=88)
+# yan yana karşılaştırma (iki set de varsa)
+if len(out) == 2:
+    F = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 34)
+    a, b = out['tamami-gorselli'], out['dengeli']
+    c = Image.new('RGB', (a.width*2 + 60, a.height + 80), 'white'); d = ImageDraw.Draw(c)
+    c.paste(a, (0, 80)); c.paste(b, (a.width + 60, 80))
+    d.text((10, 22), 'A — Tamamı görselli (alternatifler)', fill=(31, 27, 24), font=F)
+    d.text((a.width + 70, 22), 'B — Dengeli (2 ve 4 sade)', fill=(31, 27, 24), font=F)
+    c.save(D/'onizleme-izgara-karsilastirma.jpg', quality=88)
