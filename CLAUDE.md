@@ -11,7 +11,7 @@
 
 - `gunluk-ozet/` — günlük takvim özetleri.
 - `cam-kumlama-dalga-desen/` — 120 cm cam kumlama dalga deseni (yatayda kesintisiz vektör).
-- `omer-asaf/` — RKR207 Eğitsel Oyunlar ödevi (PowerPoint sunumu, Word belgesi, ana oyun videosu). `omer-asaf/sporda-fair-play-final/` — Sporda Fair Play 2. sınıf final ezber notu (56 konu + son gece tablosu), `kaynak/final-ezber.html` + `pdf-uret.sh`.
+- `omer-asaf/` — RKR207 Eğitsel Oyunlar ödevi (PowerPoint sunumu, Word belgesi, ana oyun videosu). `omer-asaf/sporda-fair-play-final/` — Sporda Fair Play 2. sınıf final ezber notu (56 konu + son gece tablosu), `kaynak/final-ezber.html` + `pdf-uret.sh`. `omer-asaf/iletisim-becerileri-final/` — İletişim Becerileri final çalışma dosyası (15 sunumdan; vize sonrası yeni konular ayrıntılı + vize tekrarı + soru bankası), `kaynak/final-calisma.html` + `pdf-uret.sh`.
 - `portre-duzenleme/` — beyaz ceketli kadın portresi: omuz tamamlama, ortalama, renk ayarı (post için).
 - `lakeside-site-davasi/` — Lakeside Garden 11.07.2026 genel kurul davası (2026/772) değerlendirmesi ve site grubuna bilgilendirme mesajı.
 - `terapotik-rekreasyon-alzheimer/` — Terapötik Rekreasyon dersi, Yaşlılarda Alzheimer örnek çalışma: uzun sunum (24 s., sonda “Topla Atasözü” oyunu), kısa sunum (13 s.) ve anlatım metni PDF; kaynak HTML + pdf-uret.sh.
