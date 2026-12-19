@@ -10,3 +10,8 @@
 - Karekod: Ozan'ın SVG'si aynen (adres `https://1.yds.li/149RD?ref=qrcode`), okutma testi geçti.
 - Telefon/adres ön görseldeki gibi: 0 (535) 103 61 65 · Merkez Mah. Ali Galip Bey Cd. No:21E Kat:5 Gaziosmanpaşa Meydan. Web adresi bilinmediği için yazılmadı.
 - Kaynak: `kaynak/on_a5.py` → `kaynak/brosur.js` (Node + playwright-core + @fontsource/urbanist).
+
+## v2 (19 Aralık 2026)
+- Ozan: bina fotoğrafı tam görünsün. Kolaj 58 mm genişlikte dikey kareye çevrildi (60 mm yükseklik), bina tabeladan zemine kadar görünüyor; sağda danışma + Atatürk köşesi.
+- Tam binada Justenglish / English Time / Çocuk İngilizcesi afişleri de görünüyor (aynı binadaki başka kurumlar). Sağ kenardaki Çağdaş Bilgi dikey tabelası kadraj dışı.
+- Bloklar arası boşluk 4,9 mm eşit. Eski tabela kırpımlı arka yüz: `cikti/alternatif/YDS_arka_v1-tabela-kirpim.png`.

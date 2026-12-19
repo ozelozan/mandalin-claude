@@ -45,8 +45,8 @@ const arka = `<div class="pg" id="arka" style="background:${Z}">
   <div style="display:inline-block;margin-top:1.6mm;background:${K};color:${Z};font-weight:900;font-size:7.6mm;line-height:1;padding:1.5mm 3.4mm 1.9mm;transform:skew(-8deg)"><span style="display:inline-block;transform:skew(8deg)"><span style="color:${Y}">güçlü</span> İngilizce</span></div>
   <div style="margin:3.2mm auto 0;max-width:126mm;font-weight:600;font-size:3.3mm;line-height:1.42;color:#3a3833">Gaziosmanpaşa Meydan’daki kurs merkezimizde YKS Dil, YDS / YÖKDİL, Genel İngilizce ve Kids programlarıyla her seviyeye uygun dil eğitimi sunuyoruz.</div>
  </div>
- <div id="kolaj" style="display:grid;grid-template-columns:79mm 1fr;grid-template-rows:24.7mm 24.7mm;gap:2.6mm;height:52mm">
-  <div class="ph" style="grid-row:1/3;background-image:url('${F('girdi/bina.jpg')}');background-size:229.1% auto;background-position:43.4% 43.8%;position:relative">
+ <div id="kolaj" style="display:grid;grid-template-columns:58mm 1fr;grid-template-rows:1fr 1fr;gap:2.6mm;height:60mm">
+  <div class="ph" style="grid-row:1/3;background-image:url('${F('girdi/bina.jpg')}');background-size:120% auto;background-position:62.5% 100%;position:relative">
    <div style="position:absolute;left:2.4mm;top:2.4mm;background:${Y};color:${K};font-weight:900;font-size:2.7mm;letter-spacing:.1em;padding:1.1mm 2.2mm;border-radius:1.4mm">GAZİOSMANPAŞA MEYDAN</div></div>
   <div class="ph" style="background-image:url('${F('girdi/danisma.jpg')}');background-position:50% 52%"></div>
   <div class="ph" style="background-image:url('${F('girdi/ataturk-kosesi.jpg')}');background-position:50% 45%"></div>
