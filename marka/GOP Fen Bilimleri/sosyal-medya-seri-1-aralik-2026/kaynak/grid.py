@@ -7,6 +7,7 @@ PL = 'referans/premium-lig-ozan-v2.webp'
 SETS = {
     'dengeli': ['GOP_04_2028-lgs-kayit_krem_1080x1350.png', 'GOP_02_5-6-7-sinif-kayit_komur_1080x1350.png'],
     'tamami-gorselli': ['alternatif/GOP_v2-ChatGPT_04_2028-lgs-kayit_krem_1080x1350.png', 'alternatif/GOP_v2-ChatGPT_02_5-6-7-sinif-kayit_komur_1080x1350.png'],
+    '2028-hardal': ['GOP_04_2028-lgs-kayit_HARDAL-secenek_1080x1350.png', 'alternatif/GOP_v2-ChatGPT_02_5-6-7-sinif-kayit_komur_1080x1350.png'],
 }
 w, h, g = 360, 450, 6
 def grid(p4, p2):
@@ -21,7 +22,15 @@ for k, (p4, p2) in SETS.items():
     if not ((D/p4).exists() and (D/p2).exists()): print('atlandı (dosya yok):', k); continue
     out[k] = grid(p4, p2); out[k].save(D/f'onizleme-izgara-{k}.jpg', quality=90)
 # yan yana karşılaştırma (iki set de varsa)
-if len(out) == 2:
+if 'dengeli' not in out and '2028-hardal' in out:
+    F = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 34)
+    a, b = out['tamami-gorselli'], out['2028-hardal']
+    c = Image.new('RGB', (a.width*2 + 60, a.height + 80), 'white'); d = ImageDraw.Draw(c)
+    c.paste(a, (0, 80)); c.paste(b, (a.width + 60, 80))
+    d.text((10, 22), 'A — 2028 LGS krem', fill=(31, 27, 24), font=F)
+    d.text((a.width + 70, 22), 'B — 2028 LGS hardal', fill=(31, 27, 24), font=F)
+    c.save(D/'onizleme-izgara-2028-secenek.jpg', quality=88)
+if len(out) == 2 and 'dengeli' in out:
     F = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 34)
     a, b = out['tamami-gorselli'], out['dengeli']
     c = Image.new('RGB', (a.width*2 + 60, a.height + 80), 'white'); d = ImageDraw.Draw(c)

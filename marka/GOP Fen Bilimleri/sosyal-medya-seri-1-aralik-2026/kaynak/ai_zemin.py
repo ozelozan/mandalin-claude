@@ -14,6 +14,7 @@ JOBS = {
     '02': ('02-ham-a.png', None, 0),   # koyu zemin: ölçek yok, yalnız 4:5 kırpma
     '03': ('03-ham-v4-krem.png', 1296, 0),
     '04': ('04-ham.png', 1295, 0),
+    '04h': ('04-ham-hardal.png', 1296, 0),  # 19 Ara: 2028 LGS hardal seçeneği
 }
 
 CLAMP = {'01', '03'}  # öğrencisiz sürümler: kenar sütunu uzatılarak doldurulur (aynalama iz bırakıyordu)

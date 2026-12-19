@@ -39,13 +39,14 @@ const posts = {
   '02_5-6-7-sinif-kayit_komur': { y: 1093, rule: 1, row: ['Okula destek', 'Okul sınavlarına hazırlık', 'Kişisel koçluk'].map(mus).join('') },
   '03_1-5-yillik-kurs_krem': { y: 1089, row: [step('7. SINIF', 'Okula destek'), `<span class="arr" style="color:${K}">›</span>`, step('8. SINIF', 'Yoğun LGS'), `<span class="arr" style="color:${K}">›</span>`, step('HEDEF', 'LGS 2028')].join('').replace(/class="chip" style="/g, 'class="chip" style="padding:0 20px;') },
   '04_2028-lgs-kayit_krem': { y: 1097, row: ['Hedef odaklı program', 'Deneme ve analiz', 'Birebir koçluk'].map(dark).join('') },
+  '04h_2028-lgs-kayit_hardal': { zemin: '04h', out: 'GOP_04_2028-lgs-kayit_HARDAL-secenek_1080x1350.png', y: 1097, row: ['Hedef odaklı program', 'Deneme ve analiz', 'Birebir koçluk'].map(dark).join('') },
 };
 
 (async () => {
   const exe = require('child_process').execSync('ls -d ' + process.env.HOME + '/tools/chromium/browsers/chromium-1148/chrome-mac/*.app/Contents/MacOS/*').toString().trim().split('\n')[0];
   const br = await chromium.launch({ executablePath: exe, args: ['--allow-file-access-from-files'] });
   for (const [name, p] of Object.entries(posts)) {
-    const bg = 'file://' + encodeURI(path.join(AI, name.slice(0, 2) + '-zemin.png'));
+    const bg = 'file://' + encodeURI(path.join(AI, (p.zemin || name.slice(0, 2)) + '-zemin.png'));
     const f = path.join(__dirname, '_tmp.html');
     fs.writeFileSync(f, `<!doctype html><html lang="tr"><meta charset="utf-8"><style>${CSS}</style><body><img class="bg" src="${bg}">${p.pre || ''}<div class="row" id="row" style="top:${p.y}px">${p.row}</div>${foot(p.rule)}</body></html>`);
     const pg = await br.newPage({ viewport: { width: 1080, height: 1350 } });
@@ -53,7 +54,7 @@ const posts = {
     const r = await pg.evaluate(() => { const b = [...document.querySelectorAll('#row > *')].map(e => e.getBoundingClientRect()); return [Math.round(Math.min(...b.map(x => x.left))), Math.round(1080 - Math.max(...b.map(x => x.right))), Math.round(b[0].bottom)]; });
     console.log(name, 'kenar sol/sağ', r[0], r[1], 'şerit alt', r[2], '→ banda', 1190 - r[2]);
     const fin = /^0[13]/.test(name); // 1 ve 3 görselli kullanılır, 2 ve 4 yedek
-    await pg.screenshot({ path: fin ? path.join(OUT, `GOP_${name}_1080x1350.png`) : path.join(OUT, 'alternatif', `GOP_v2-ChatGPT_${name}_1080x1350.png`) });
+    await pg.screenshot({ path: p.out ? path.join(OUT, p.out) : fin ? path.join(OUT, `GOP_${name}_1080x1350.png`) : path.join(OUT, 'alternatif', `GOP_v2-ChatGPT_${name}_1080x1350.png`) });
     await pg.close(); fs.unlinkSync(f);
   }
   await br.close();

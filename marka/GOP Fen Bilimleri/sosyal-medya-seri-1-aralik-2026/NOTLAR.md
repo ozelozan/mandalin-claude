@@ -94,3 +94,4 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 - Yeni ChatGPT görseli (`chatgpt/03-ham-v4-krem.png`): altın 3B "1,5", kitap + mezuniyet kepinden kupaya yükselen ışıklı yol, 3 kilometre taşı halkası. Hedef, basamak, insan yok.
 - Dosya adı `GOP_03_1-5-yillik-kurs_krem_1080x1350.png`; eski hardal basamaklı sürüm `alternatif/GOP_03_v3-hardal-basamakli_1080x1350.png`.
 - Renk notu: 1,5 krem olunca ızgarada 2028 LGS (krem) ile yan yana iki krem geliyor. Üç krem post varken hiçbir sıralama komşuluğu çözmüyor; öneri: 2028 LGS hardala çevrilsin.
+- 19 Ara: 2028 LGS için hardal seçenek hazırlandı (`GOP_04_2028-lgs-kayit_HARDAL-secenek_1080x1350.png`, ham `chatgpt/04-ham-hardal.png`; 2028'e kömür kontur). Karşılaştırma `onizleme-izgara-2028-secenek.jpg` (A krem / B hardal). Seçim kurumda.
