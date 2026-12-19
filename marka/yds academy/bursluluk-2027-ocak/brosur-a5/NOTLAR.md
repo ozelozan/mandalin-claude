@@ -15,3 +15,4 @@
 - Ozan: bina fotoğrafı tam görünsün. Kolaj 58 mm genişlikte dikey kareye çevrildi (60 mm yükseklik), bina tabeladan zemine kadar görünüyor; sağda danışma + Atatürk köşesi.
 - Tam binada Justenglish / English Time / Çocuk İngilizcesi afişleri de görünüyor (aynı binadaki başka kurumlar). Sağ kenardaki Çağdaş Bilgi dikey tabelası kadraj dışı.
 - Bloklar arası boşluk 4,9 mm eşit. Eski tabela kırpımlı arka yüz: `cikti/alternatif/YDS_arka_v1-tabela-kirpim.png`.
+- "GAZİOSMANPAŞA MEYDAN" etiketi tabelanın üstünden fotoğrafın altına (sokak seviyesi) alındı.

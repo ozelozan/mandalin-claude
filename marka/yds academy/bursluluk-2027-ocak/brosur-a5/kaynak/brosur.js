@@ -47,7 +47,7 @@ const arka = `<div class="pg" id="arka" style="background:${Z}">
  </div>
  <div id="kolaj" style="display:grid;grid-template-columns:58mm 1fr;grid-template-rows:1fr 1fr;gap:2.6mm;height:60mm">
   <div class="ph" style="grid-row:1/3;background-image:url('${F('girdi/bina.jpg')}');background-size:120% auto;background-position:62.5% 100%;position:relative">
-   <div style="position:absolute;left:2.4mm;top:2.4mm;background:${Y};color:${K};font-weight:900;font-size:2.7mm;letter-spacing:.1em;padding:1.1mm 2.2mm;border-radius:1.4mm">GAZİOSMANPAŞA MEYDAN</div></div>
+   <div style="position:absolute;left:2.4mm;bottom:2.4mm;background:${Y};color:${K};font-weight:900;font-size:2.7mm;letter-spacing:.1em;padding:1.1mm 2.2mm;border-radius:1.4mm">GAZİOSMANPAŞA MEYDAN</div></div>
   <div class="ph" style="background-image:url('${F('girdi/danisma.jpg')}');background-position:50% 52%"></div>
   <div class="ph" style="background-image:url('${F('girdi/ataturk-kosesi.jpg')}');background-position:50% 45%"></div>
  </div>
