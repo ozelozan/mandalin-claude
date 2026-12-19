@@ -2,7 +2,7 @@
 // Kalıp: girdi/kup-blok-sablon.ai (Otorite örneği) bıçak ve kırım çizgileri birebir; artboard 356x336 mm, koordinatlar mm.
 // Yüzler (soldan): 1 yan (logo kartı) · 2 ön (logo + iletişim) · 3 yan (Instagram karekodu) · 4 arka (çekme oyuğu) · yapıştırma kulağı.
 // 2. yüzün üstü: A kapak ön yarısı (kömür kart, logo) · B kapak arka yarısı (örnekteki gibi ters logo) · dil.
-// Sayfa: 85x85 mm (79x79 net + 3 mm taşma), üstte kömür bant.
+// Sayfa: 85x85 mm (79x79 net + 3 mm taşma), üstte kömür bant (logo + slogan, telefon, web).
 // Çıktılar: cikti/GOP_kup_blok_kutu_baski.pdf (bıçaklı), _bicaksiz.pdf, GOP_kup_blok_kutu_bicak.svg,
 //           cikti/GOP_kup_blok_sayfa_baski.pdf, önizleme PNG'leri.
 // Çalıştırma: NODE_PATH=<playwright-core ve @fontsource/urbanist bulunan node_modules> node kaynak/kup.js
@@ -72,13 +72,14 @@ const icerik = `
 
 // Bloknot sayfası (85x85, 3 mm taşma; net 79x79)
 const sayfaIc = `<div id="sy" style="position:relative;width:85mm;height:85mm;background:#fff;overflow:hidden">
- <div style="position:absolute;left:0;top:0;width:85mm;height:17.6mm;background:${K}"></div>
- <div style="position:absolute;left:0;top:17.6mm;width:85mm;height:.6mm;background:${H}"></div>
- <img id="s-logo" data-s="1" src="${F('girdi/GOP-FBP_G-yatay_ters.svg')}" style="position:absolute;left:6.6mm;top:5.75mm;width:28mm">
- <div id="s-sag" data-s="1" style="position:absolute;right:8mm;top:5.9mm;text-align:right;line-height:1.18;white-space:nowrap">
-  <div style="font-weight:800;font-size:2.35mm;color:${C}">Hedefe giden yolda</div>
-  <div style="font-weight:900;font-size:2.35mm;color:${H}">premium eğitim</div>
-  <div style="font-weight:700;font-size:2mm;color:${C};opacity:.85;margin-top:.4mm">gopfenbilimleri.com</div></div>
+ <div style="position:absolute;left:0;top:0;width:85mm;height:20.6mm;background:${K}"></div>
+ <div style="position:absolute;left:0;top:20.6mm;width:85mm;height:.6mm;background:${H}"></div>
+ <img id="s-logo" data-s="1" src="${F('girdi/GOP-FBP_G-yatay_ters.svg')}" style="position:absolute;left:6.6mm;top:7.7mm;width:28mm">
+ <div id="s-sag" data-s="1" style="position:absolute;right:8mm;top:6.25mm;text-align:right;line-height:1.15;white-space:nowrap">
+  <div style="font-weight:800;font-size:2.25mm;color:${C}">Hedefe giden yolda</div>
+  <div style="font-weight:900;font-size:2.25mm;color:${H}">premium eğitim</div>
+  <div style="font-weight:900;font-size:2.7mm;color:${C};margin-top:.55mm;letter-spacing:.02em">0535 103 61 65</div>
+  <div style="font-weight:700;font-size:2mm;color:${H}">gopfenbilimleri.com</div></div>
 </div>`;
 
 const CSS = `${[600, 700, 800, 900].map(face).join('')}*{margin:0;padding:0;box-sizing:border-box}
@@ -113,7 +114,7 @@ const html = (css, body) => `<!doctype html><html lang="tr"><meta charset="utf-8
   await pg.goto('file://' + f); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(600);
   const s = await pg.evaluate(() => { const mm = 96 / 25.4, r = {};
     for (const e of document.querySelectorAll('[data-s]')) { const b = e.getBoundingClientRect();
-      r[e.id] = { sol: +(b.left / mm - 3).toFixed(1), sag: +(82 - b.right / mm).toFixed(1), ust: +(b.top / mm - 3).toFixed(1), bant_alt: +(17.6 - b.bottom / mm).toFixed(1) }; }
+      r[e.id] = { sol: +(b.left / mm - 3).toFixed(1), sag: +(82 - b.right / mm).toFixed(1), ust: +(b.top / mm - 3).toFixed(1), bant_alt: +(20.6 - b.bottom / mm).toFixed(1) }; }
     return r; });
   console.log('Sayfa — net kesimden mesafe (mm):', JSON.stringify(s));
   await (await pg.$('#sy')).screenshot({ path: path.join(out, 'GOP_kup_blok_sayfa_onizleme.png') });

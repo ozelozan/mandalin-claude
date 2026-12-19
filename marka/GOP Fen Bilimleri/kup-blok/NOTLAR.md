@@ -12,7 +12,8 @@
 - Bıçak: magenta (kesim), yeşil (kırım) — şablondaki renklerle.
 
 ## Bloknot sayfası (85x85 mm, 79x79 net + 3 mm taşma)
-- Üstte kömür bant + hardal çizgi: ters yatay logo, sağda "Hedefe giden yolda / premium eğitim / gopfenbilimleri.com". Yazı alanı beyaz.
+- Üstte kömür bant + hardal çizgi: ters yatay logo, sağda "Hedefe giden yolda / premium eğitim / 0535 103 61 65 / gopfenbilimleri.com". Yazı alanı beyaz.
+- v2 (19 Aralık): telefon eklendi; bant 14,6 → 17,6 mm (görünen) büyütüldü, logo ve sağ blok bantta dikey ortalı (sağ blok üst/alt 3,2 mm).
 
 ## Çıktılar (`cikti/`)
 - `GOP_kup_blok_kutu_baski.pdf` (bıçaklı), `GOP_kup_blok_kutu_baski_bicaksiz.pdf`, `GOP_kup_blok_kutu_bicak.svg`
