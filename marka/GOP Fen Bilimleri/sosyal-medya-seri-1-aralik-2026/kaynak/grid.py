@@ -10,7 +10,7 @@ SETS = {
 }
 w, h, g = 360, 450, 6
 def grid(p4, p2):
-    order = ['referans/bursluluk-hediyeli-v4.png', p4, 'GOP_03_1-5-yillik-kurs_hardal_1080x1350.png',
+    order = ['referans/bursluluk-hediyeli-v4.png', p4, 'GOP_03_1-5-yillik-kurs_krem_1080x1350.png',
              p2, 'GOP_01_maarif-deneme-kulubu_krem_1080x1350.png', PL]
     img = Image.new('RGB', (3*w + 2*g, 2*h + g), 'white')
     for i, f in enumerate(order):

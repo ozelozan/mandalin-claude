@@ -88,3 +88,9 @@ Hedef odaklı LGS programı, deneme ve analiz takibi, birebir koçluk. Son sın�
 - "2028 LGS'ye erkenden hazırlanmak isteyen veliler için" notu en alta eklendi (Ozan istedi); yer açmak için ChatGPT görseli %90,6 ölçeklendi, 40 bandının altı krem uzatıldı. Boşluklar 18 px.
 - Ham: `chatgpt/01-ham-v4-maarif-model.png` (üst etiket ve 40 deneme bandı ChatGPT'de; hap ve maddeler vektör).
 - Açıklama önerisi: "Yeni müfredata uygun Maarif Deneme Kulübü başlıyor! 5, 6 ve 7. sınıflar için toplam 40 deneme, her hafta uygulanır. Seçkin Yayınlar, yeni nesil sorular, analiz karnesi ve koçluk desteğiyle 2028 LGS'ye erkenden hazırlanmak isteyen veliler için. 📞 0535 103 61 65 · Gaziosmanpaşa Meydan"
+
+## v5 (19 Aralık 2026) — 1,5 Yıllık Kurs revize
+- Ozan: zemin hardal yerine krem; basamak görseli basit, hedef tahtası 6 postta tekrar ediyor → kullanılmasın; daha çok ışık/parlama/vurgu.
+- Yeni ChatGPT görseli (`chatgpt/03-ham-v4-krem.png`): altın 3B "1,5", kitap + mezuniyet kepinden kupaya yükselen ışıklı yol, 3 kilometre taşı halkası. Hedef, basamak, insan yok.
+- Dosya adı `GOP_03_1-5-yillik-kurs_krem_1080x1350.png`; eski hardal basamaklı sürüm `alternatif/GOP_03_v3-hardal-basamakli_1080x1350.png`.
+- Renk notu: 1,5 krem olunca ızgarada 2028 LGS (krem) ile yan yana iki krem geliyor. Üç krem post varken hiçbir sıralama komşuluğu çözmüyor; öneri: 2028 LGS hardala çevrilsin.

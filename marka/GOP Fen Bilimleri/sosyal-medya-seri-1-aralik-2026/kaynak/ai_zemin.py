@@ -12,7 +12,7 @@ W, H, FOOT = 1080, 1350, 1190
 JOBS = {
     '01': ('01-ham-v4-maarif-model.png', 1313, 0),   # sanal bant: görsel %90,6; 40 bandının altı krem uzatılır (CUT),
     '02': ('02-ham-a.png', None, 0),   # koyu zemin: ölçek yok, yalnız 4:5 kırpma
-    '03': ('03-ham-ogrencisiz.png', 1280, 0),
+    '03': ('03-ham-v4-krem.png', 1296, 0),
     '04': ('04-ham.png', 1295, 0),
 }
 
