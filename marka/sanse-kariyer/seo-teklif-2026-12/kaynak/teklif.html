@@ -12,17 +12,24 @@
   .sayfa { width:1240px; height:1754px; display:flex; flex-direction:column; }
 
   /* üst bant */
-  .bant { flex:none; background:var(--lacivert); color:#fff; padding:56px 88px 46px; position:relative; overflow:hidden; }
+  .bant { flex:none; background:var(--lacivert); color:#fff; padding:50px 88px 40px; position:relative; overflow:hidden; }
   .bant::after { content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; border:56px solid rgba(170,207,64,.14); }
   .bant .ust { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
   .bant .ust img { width:230px; display:block; }
   .bant .tarih { font-size:16px; font-weight:500; opacity:.8; letter-spacing:.5px; }
-  .bant .etiket { margin-top:42px; display:inline-flex; align-items:center; gap:10px; font-size:15px; letter-spacing:4px; font-weight:700; color:var(--yesil); text-transform:uppercase; position:relative; z-index:1; }
+  .bant .etiket { margin-top:34px; display:inline-flex; align-items:center; gap:10px; font-size:15px; letter-spacing:4px; font-weight:700; color:var(--yesil); text-transform:uppercase; position:relative; z-index:1; }
   .bant .etiket::before { content:""; width:30px; height:3px; background:var(--yesil); border-radius:2px; }
   .bant h1 { font-size:52px; font-weight:800; line-height:1.08; margin-top:16px; letter-spacing:-1px; position:relative; z-index:1; }
-  .bant p { font-size:18.5px; line-height:1.55; margin-top:16px; max-width:880px; opacity:.88; position:relative; z-index:1; }
+  .bant p { font-size:18.5px; line-height:1.5; margin-top:14px; max-width:880px; opacity:.88; position:relative; z-index:1; }
 
-  .icerik { padding:38px 88px 0; flex:1; display:flex; flex-direction:column; }
+  .paket { position:relative; z-index:1; margin-top:28px; background:#fff; color:var(--metin); border-radius:16px; padding:18px 28px; border-left:6px solid var(--yesil); display:flex; align-items:center; gap:34px; }
+  .paket .sol { flex:1; }
+  .paket .k { font-size:13px; letter-spacing:3px; font-weight:700; color:var(--yesilk); text-transform:uppercase; }
+  .paket .ad { font-size:26px; font-weight:800; color:var(--mavi); margin-top:4px; }
+  .paket .ozellik { padding-left:24px; border-left:1.5px solid var(--cizgi); }
+  .paket .ozellik b { display:block; font-size:18px; font-weight:700; color:var(--lacivert); }
+  .paket .ozellik span { display:block; font-size:14.5px; color:var(--gri); margin-top:2px; }
+  .icerik { padding:34px 88px 0; flex:1; display:flex; flex-direction:column; }
   .baslik { font-size:15px; letter-spacing:4px; color:var(--mavi); font-weight:700; text-transform:uppercase; display:flex; align-items:center; gap:14px; }
   .baslik::after { content:""; flex:1; height:1.5px; background:var(--cizgi); }
 
@@ -53,14 +60,16 @@
   .asama p { font-size:15.5px; line-height:1.5; color:var(--gri); margin-top:8px; }
 
   /* notlar */
-  .notlar { margin-top:30px; background:var(--zemin); border-radius:16px; padding:24px 30px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .notlar { margin-top:26px; background:var(--zemin); border-radius:16px; padding:22px 30px; border-left:6px solid var(--mavi); }
+  .notlar h5 { font-size:16px; font-weight:700; color:var(--lacivert); }
+  .notlar p { font-size:15px; line-height:1.55; color:var(--gri); margin-top:8px; }
   .not h5 { font-size:16px; font-weight:700; color:var(--lacivert); }
   .not p { font-size:14.5px; line-height:1.5; color:var(--gri); margin-top:6px; }
 
   .alt { margin-top:auto; padding:22px 0 34px; border-top:1.5px solid var(--cizgi); display:flex; justify-content:space-between; align-items:center; font-size:15px; color:var(--gri); }
   .alt .hz { display:flex; align-items:center; gap:14px; }
   .alt img { height:52px; display:block; }
-  .bosluk { margin-top:32px; }
+  .bosluk { margin-top:28px; }
 </style>
 </head>
 <body>
@@ -72,15 +81,21 @@
     </div>
     <div class="etiket">SEO Hizmet Teklifi</div>
     <h1>Arama Motoru Optimizasyonu<br>6 Aylık Çalışma Planı</h1>
-    <p>Amacımız; öğrencilerin ve velilerin kariyer planlaması, yurt içi ve yurt dışı eğitim konularında Google’da yaptığı aramalarda SANSE’nin bulunabilirliğini artırmak ve bu ilgiyi ücretsiz ön görüşme talebine dönüştürmektir.</p>
+    <p>Öğrenciler ve veliler kariyer planlaması, yurt içi ve yurt dışı eğitim konularında Google’da arama yaptığında SANSE’yi daha kolay bulsun istiyoruz. Hedefimiz bu ilgiyi ücretsiz ön görüşme talebine dönüştürmek.</p>
+    <div class="paket">
+      <div class="sol"><div class="k">Önerilen Paket</div><div class="ad">Standart SEO Paketi</div></div>
+      <div class="ozellik"><b>6 ay</b><span>süreli çalışma</span></div>
+      <div class="ozellik"><b>Ayda 4 içerik</b><span>2 Türkçe, 2 İngilizce</span></div>
+      <div class="ozellik"><b>Aylık rapor</b><span>ve değerlendirme toplantısı</span></div>
+    </div>
   </div>
 
   <div class="icerik">
     <div class="baslik">6 Ay Sonunda Hedefler</div>
     <div class="hedefler">
-      <div class="hedef"><div class="b">Markada 1. sıra</div><div class="a">“SANSE”, “SANSE Kariyer” ve benzeri aramalarda ilk sonuç.</div></div>
-      <div class="hedef"><div class="b">Yerel aramalarda ilk 3</div><div class="a">Üsküdar ve çevresindeki danışmanlık aramalarında harita sonuçları.</div></div>
-      <div class="hedef"><div class="b">15–20 soruda<br>1. sayfa</div><div class="a">Öğrencinin aklındaki somut sorulara cevap veren rehber içerikler.</div></div>
+      <div class="hedef"><div class="b">Markada 1. sıra</div><div class="a">“SANSE” ve benzeri aramalarda ilk sonuç.</div></div>
+      <div class="hedef"><div class="b">Yerel aramalarda ilk 3</div><div class="a">Üsküdar çevresindeki aramalarda harita sonuçları.</div></div>
+      <div class="hedef"><div class="b">15–20 soruda<br>1. sayfa</div><div class="a">Öğrenci sorularına cevap veren rehber içerikler.</div></div>
       <div class="hedef"><div class="b">Ölçülebilir artış</div><div class="a">Aramadan gelen ziyaret ve ön görüşme talebi sayısında.</div></div>
     </div>
 
@@ -104,13 +119,12 @@
     <div class="yol">
       <div class="asama"><div class="cizgi"><i></i></div><div class="ay">1. Ay</div><h4>Temel</h4><p>Teknik denetim, ölçüm kurulumları, anahtar kelime planı ve başlangıç sıralamalarının tespiti.</p></div>
       <div class="asama"><div class="cizgi"><i></i></div><div class="ay">2.–3. Ay</div><h4>Büyüme</h4><p>Sayfa içi düzenlemeler, içerik takviminin başlaması ve İşletme Profili çalışmaları.</p></div>
-      <div class="asama"><div class="cizgi"><i></i></div><div class="ay">4.–6. Ay</div><h4>Güçlendirme</h4><p>İçeriklerin genişletilmesi, bağlantı çalışmaları, sonuç değerlendirmesi ve sonraki dönem planı.</p></div>
+      <div class="asama"><div class="cizgi"><i></i></div><div class="ay">4.–6. Ay</div><h4>Güçlendirme</h4><p>Öne çıkan sayfaların güçlendirilmesi, içeriklerin genişletilmesi, sonuç değerlendirmesi ve sonraki dönem planı.</p></div>
     </div>
 
     <div class="notlar">
-      <div class="not"><h5>Sonuçlar birikerek gelir</h5><p>SEO etkisi ilk aylarda yavaş, sonraki aylarda hızlanarak görünür. İlk ay ölçülen değerler karşılaştırma noktası olur.</p></div>
-      <div class="not"><h5>Genel aramalar uzun vadeli</h5><p>“Yurt dışı eğitim” gibi rekabetli genel aramalar 12–24 aylık bir hedef olarak ayrıca planlanır.</p></div>
-      <div class="not"><h5>Şeffaf takip</h5><p>Google sıralamayı kimseye garanti etmez; ilerleme her ay aynı göstergelerle raporlanır.</p></div>
+      <h5>Süreçle ilgili notumuz</h5>
+      <p>SEO’nun etkisi ilk aylarda sınırlı olur, emek verildikçe artar. Bu yüzden ilk ay mevcut durumu ölçüp sonraki ayları bu tabloyla karşılaştıracağız. “Yurt dışı eğitim” gibi çok rekabetli aramalar daha uzun soluklu bir iş, bunu ayrıca konuşmayı doğru buluyoruz. Google kimseye sıralama garantisi vermiyor; biz de her ay aynı göstergelerle nerede olduğumuzu sizinle açıkça paylaşacağız.</p>
     </div>
 
     <div class="alt">
