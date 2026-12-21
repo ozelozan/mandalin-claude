@@ -1,5 +1,6 @@
 # Yakacık Final — 21 Aralık "Pijama Partisi" hikâyesi (1080x1920)
 # Konsept: 21 Aralık yılın en uzun gecesi -> pijamalarla en uzun geceye hazırız.
+# Üç sınıfın hepsi görünür: foto-3 (halka), foto-5 (minikler), foto-4 (toplu poz).
 # Fotoğraflar okulun gönderdiği orijinaller (foto-N.jpg), logo orijinal dosya: amblem kendi renginde, yazı beyaz, plaka yok.
 import subprocess, pathlib, random
 K = pathlib.Path(__file__).resolve().parent
@@ -59,13 +60,13 @@ body{{position:relative;font-family:'Montserrat',sans-serif;-webkit-font-smoothi
  <div class="not" style="font-size:34px;height:62px;line-height:62px">Oyuncak dostlarımızla bir aradayız</div>
 </div>
 
-<div class="abs pol" style="left:80px;top:1262px;transform:rotate(-3deg)">
- <img src="foto-5.jpg" style="width:400px;height:280px;object-position:50% 62%">
+<div class="abs pol" style="left:46px;top:1276px;transform:rotate(-3deg)">
+ <img src="foto-5.jpg" style="width:300px;height:252px;object-position:50% 64%">
  <div class="not" style="font-size:28px;height:50px;line-height:50px">Minikler sahnede</div>
 </div>
-<div class="abs pol" style="left:560px;top:1262px;transform:rotate(3deg)">
- <img src="foto-1.jpg" style="width:410px;height:280px;object-position:50% 72%">
- <div class="not" style="font-size:28px;height:50px;line-height:50px">Pijamalar hazır</div>
+<div class="abs pol" style="left:410px;top:1270px;transform:rotate(2.5deg)">
+ <img src="foto-4.jpg" style="width:580px;height:252px;object-position:50% 100%">
+ <div class="not" style="font-size:28px;height:50px;line-height:50px">Pijamalar hazır, sınıf hazır!</div>
 </div>
 
 <div class="abs logo"><img class="i" src="logo-isaret.png"><img class="y" src="logo-yazi.png"></div>
