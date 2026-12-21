@@ -5,7 +5,8 @@
 from PIL import Image, ImageFilter, ImageDraw, ImageEnhance
 from tuval import tuval, logo
 
-zem = Image.open("ikra-zemin-kursu.png").convert("RGBA")    # 1092x1440, solda boş 3.lük kürsü
+zem = Image.open("ikra-zemin-v3.png").convert("RGBA")       # 1092x1440, solda boş 3.lük kürsü, eğik başlık silinmiş (baslik_temizle.py)
+zem.alpha_composite(Image.open("baslik.png").convert("RGBA"), (0, 166 - 85))   # düz başlık (baslik.py)
 ogr = Image.open("ikra-dekupe.png").convert("RGBA")          # 251x725
 AYAK_Y, MERKEZ_X = 988, 232                                # kürsü üst yüzeyinin ortası
 H = 730; s = H / ogr.height
