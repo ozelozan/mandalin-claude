@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SANSE — SEO Hizmet Teklifi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --mavi:#0154A1; --lacivert:#0E2D5C; --yesil:#AACF40; --yesilk:#7FA41F; --metin:#1E2A3B; --gri:#5F6B7A; --cizgi:#E3E9F1; --zemin:#F4F7FB; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1240px; height:1754px; background:#fff; }
+  body { font-family:"Inter", "Helvetica Neue", Arial, sans-serif; color:var(--metin); -webkit-font-smoothing:antialiased; }
+  .sayfa { width:1240px; height:1754px; display:flex; flex-direction:column; }
+
+  /* üst bant */
+  .bant { flex:none; background:var(--lacivert); color:#fff; padding:56px 88px 46px; position:relative; overflow:hidden; }
+  .bant::after { content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; border:56px solid rgba(170,207,64,.14); }
+  .bant .ust { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
+  .bant .ust img { width:230px; display:block; }
+  .bant .tarih { font-size:16px; font-weight:500; opacity:.8; letter-spacing:.5px; }
+  .bant .etiket { margin-top:42px; display:inline-flex; align-items:center; gap:10px; font-size:15px; letter-spacing:4px; font-weight:700; color:var(--yesil); text-transform:uppercase; position:relative; z-index:1; }
+  .bant .etiket::before { content:""; width:30px; height:3px; background:var(--yesil); border-radius:2px; }
+  .bant h1 { font-size:52px; font-weight:800; line-height:1.08; margin-top:16px; letter-spacing:-1px; position:relative; z-index:1; }
+  .bant p { font-size:18.5px; line-height:1.55; margin-top:16px; max-width:880px; opacity:.88; position:relative; z-index:1; }
+
+  .icerik { padding:38px 88px 0; flex:1; display:flex; flex-direction:column; }
+  .baslik { font-size:15px; letter-spacing:4px; color:var(--mavi); font-weight:700; text-transform:uppercase; display:flex; align-items:center; gap:14px; }
+  .baslik::after { content:""; flex:1; height:1.5px; background:var(--cizgi); }
+
+  /* hedefler */
+  .hedefler { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:20px; }
+  .hedef { background:var(--zemin); border-radius:16px; padding:20px 20px 20px; border-top:5px solid var(--yesil); }
+  .hedef .b { font-size:22px; font-weight:800; color:var(--mavi); line-height:1.15; }
+  .hedef .a { font-size:15.5px; color:var(--gri); line-height:1.45; margin-top:10px; }
+
+  /* çalışma alanları */
+  .alanlar { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:20px; }
+  .alan { border:1.5px solid var(--cizgi); border-radius:16px; padding:20px 22px 18px; }
+  .alan .bas { display:flex; align-items:center; gap:14px; }
+  .alan .no { width:40px; height:40px; flex:none; border-radius:12px; background:var(--mavi); color:#fff; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .alan h3 { font-size:20px; font-weight:700; color:var(--lacivert); line-height:1.2; }
+  .alan ul { list-style:none; margin-top:10px; }
+  .alan li { font-size:15px; line-height:1.42; color:var(--gri); padding-left:18px; position:relative; margin-top:5px; }
+  .alan li::before { content:""; position:absolute; left:0; top:8px; width:7px; height:7px; border-radius:50%; background:var(--yesil); }
+
+  /* yol haritası */
+  .yol { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:24px; position:relative; }
+  .asama { padding:0 22px 0 0; position:relative; }
+  .asama .cizgi { height:6px; background:var(--cizgi); border-radius:3px; position:relative; margin-right:-22px; }
+  .asama:last-child .cizgi { margin-right:0; }
+  .asama .cizgi i { position:absolute; left:0; top:-9px; width:24px; height:24px; border-radius:50%; background:#fff; border:6px solid var(--mavi); }
+  .asama .ay { margin-top:20px; font-size:14px; letter-spacing:3px; font-weight:700; color:var(--yesilk); text-transform:uppercase; }
+  .asama h4 { font-size:22px; font-weight:800; color:var(--mavi); margin-top:6px; }
+  .asama p { font-size:15.5px; line-height:1.5; color:var(--gri); margin-top:8px; }
+
+  /* notlar */
+  .notlar { margin-top:30px; background:var(--zemin); border-radius:16px; padding:24px 30px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .not h5 { font-size:16px; font-weight:700; color:var(--lacivert); }
+  .not p { font-size:14.5px; line-height:1.5; color:var(--gri); margin-top:6px; }
+
+  .alt { margin-top:auto; padding:22px 0 34px; border-top:1.5px solid var(--cizgi); display:flex; justify-content:space-between; align-items:center; font-size:15px; color:var(--gri); }
+  .alt .hz { display:flex; align-items:center; gap:14px; }
+  .alt img { height:52px; display:block; }
+  .bosluk { margin-top:32px; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <div class="bant">
+    <div class="ust">
+      <img src="sanse-logo-beyaz.svg" alt="SANSE Global Education &amp; Career">
+      <div class="tarih">Aralık 2026 · sansekariyer.com</div>
+    </div>
+    <div class="etiket">SEO Hizmet Teklifi</div>
+    <h1>Arama Motoru Optimizasyonu<br>6 Aylık Çalışma Planı</h1>
+    <p>Amacımız; öğrencilerin ve velilerin kariyer planlaması, yurt içi ve yurt dışı eğitim konularında Google’da yaptığı aramalarda SANSE’nin bulunabilirliğini artırmak ve bu ilgiyi ücretsiz ön görüşme talebine dönüştürmektir.</p>
+  </div>
+
+  <div class="icerik">
+    <div class="baslik">6 Ay Sonunda Hedefler</div>
+    <div class="hedefler">
+      <div class="hedef"><div class="b">Markada 1. sıra</div><div class="a">“SANSE”, “SANSE Kariyer” ve benzeri aramalarda ilk sonuç.</div></div>
+      <div class="hedef"><div class="b">Yerel aramalarda ilk 3</div><div class="a">Üsküdar ve çevresindeki danışmanlık aramalarında harita sonuçları.</div></div>
+      <div class="hedef"><div class="b">15–20 soruda<br>1. sayfa</div><div class="a">Öğrencinin aklındaki somut sorulara cevap veren rehber içerikler.</div></div>
+      <div class="hedef"><div class="b">Ölçülebilir artış</div><div class="a">Aramadan gelen ziyaret ve ön görüşme talebi sayısında.</div></div>
+    </div>
+
+    <div class="baslik bosluk">Çalışma Alanları</div>
+    <div class="alanlar">
+      <div class="alan"><div class="bas"><div class="no">1</div><h3>Teknik SEO ve altyapı</h3></div>
+        <ul><li>Site hızı ve mobil uyum kontrolü</li><li>Dizine eklenme, site haritası ve hata takibi</li><li>Yapısal veri ve iki dilli (TR/EN) sayfa eşleşmesi</li></ul></div>
+      <div class="alan"><div class="bas"><div class="no">2</div><h3>Anahtar kelime stratejisi</h3></div>
+        <ul><li>Marka, yerel, soru ve genel arama grupları</li><li>Başlangıç sıralamalarının ölçülmesi</li><li>Her sayfa için hedef kelime belirleme</li></ul></div>
+      <div class="alan"><div class="bas"><div class="no">3</div><h3>Sayfa içi düzenlemeler</h3></div>
+        <ul><li>Sayfa başlıkları ve arama açıklamaları</li><li>Hizmet ve ülke sayfalarının güçlendirilmesi</li><li>İç bağlantılar ve görsel açıklamaları</li></ul></div>
+      <div class="alan"><div class="bas"><div class="no">4</div><h3>İçerik üretimi</h3></div>
+        <ul><li>Türkçe ve İngilizce düzenli blog yazıları</li><li>Öğrenci ve veli sorularına cevap veren rehberler</li><li>Yayın öncesi SANSE onayı</li></ul></div>
+      <div class="alan"><div class="bas"><div class="no">5</div><h3>Yerel görünürlük</h3></div>
+        <ul><li>Google İşletme Profili düzenlemesi</li><li>Konum, çalışma saatleri ve fotoğraflar</li><li>Öğrenci ve veli yorumlarının takibi</li></ul></div>
+      <div class="alan"><div class="bas"><div class="no">6</div><h3>Ölçüm ve raporlama</h3></div>
+        <ul><li>Search Console ve Google Analytics takibi</li><li>Ön görüşme formu dönüşümlerinin ölçümü</li><li>Aylık rapor ve değerlendirme toplantısı</li></ul></div>
+    </div>
+
+    <div class="baslik bosluk">Yol Haritası</div>
+    <div class="yol">
+      <div class="asama"><div class="cizgi"><i></i></div><div class="ay">1. Ay</div><h4>Temel</h4><p>Teknik denetim, ölçüm kurulumları, anahtar kelime planı ve başlangıç sıralamalarının tespiti.</p></div>
+      <div class="asama"><div class="cizgi"><i></i></div><div class="ay">2.–3. Ay</div><h4>Büyüme</h4><p>Sayfa içi düzenlemeler, içerik takviminin başlaması ve İşletme Profili çalışmaları.</p></div>
+      <div class="asama"><div class="cizgi"><i></i></div><div class="ay">4.–6. Ay</div><h4>Güçlendirme</h4><p>İçeriklerin genişletilmesi, bağlantı çalışmaları, sonuç değerlendirmesi ve sonraki dönem planı.</p></div>
+    </div>
+
+    <div class="notlar">
+      <div class="not"><h5>Sonuçlar birikerek gelir</h5><p>SEO etkisi ilk aylarda yavaş, sonraki aylarda hızlanarak görünür. İlk ay ölçülen değerler karşılaştırma noktası olur.</p></div>
+      <div class="not"><h5>Genel aramalar uzun vadeli</h5><p>“Yurt dışı eğitim” gibi rekabetli genel aramalar 12–24 aylık bir hedef olarak ayrıca planlanır.</p></div>
+      <div class="not"><h5>Şeffaf takip</h5><p>Google sıralamayı kimseye garanti etmez; ilerleme her ay aynı göstergelerle raporlanır.</p></div>
+    </div>
+
+    <div class="alt">
+      <span>Bu belge SANSE Global Education &amp; Career için hazırlanmış kurum içi bir çalışma teklifidir.</span>
+      <span class="hz">Hazırlayan: <b style="color:var(--lacivert);font-weight:700">Mandalin Ajans</b> <img src="mandalin-logo.webp" alt="Mandalin Ajans"></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
