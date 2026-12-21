@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Takip Özel Prime — Hizmet Teklifi</title>
+<style>
+  @font-face { font-family: "RW"; src: local("Rockwell"), local("Rockwell Regular"); }
+  :root { --mor:#5F2179; --tur:#F28C00; --turk:#C46A00; --metin:#2B2433; --gri:#6E6676; --cizgi:#E7E1EC; --zemin:#FBF8FC; --yesil:#0E8A6E; --yesilz:#E6F5F0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1240px; height:1754px; background:#fff; }
+  body { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--metin); -webkit-font-smoothing:antialiased; }
+  .sayfa { width:1240px; height:1754px; padding:80px 88px 0; position:relative; display:flex; flex-direction:column; }
+  .rw { font-family:Rockwell, "RW", "Roboto Slab", serif; }
+
+  /* üst */
+  .ust { display:flex; justify-content:space-between; align-items:flex-start; }
+  .ust img { width:150px; height:auto; display:block; }
+  .belge { text-align:right; }
+  .belge .etiket { font-size:15px; letter-spacing:4px; color:var(--tur); font-weight:700; text-transform:uppercase; }
+  .belge h1 { font-size:52px; color:var(--mor); font-weight:700; margin-top:10px; line-height:1; }
+  .belge .alt { font-size:18px; color:var(--gri); margin-top:14px; }
+  .serit { height:6px; margin-top:40px; background:linear-gradient(90deg,var(--mor) 0 70%, var(--tur) 70% 100%); border-radius:3px; }
+
+  /* kurum */
+  .kurum { display:flex; justify-content:space-between; align-items:center; margin-top:40px; }
+  .kurum .ad { font-size:40px; color:var(--mor); font-weight:700; }
+  .kurum .not { font-size:19px; color:var(--gri); margin-top:10px; }
+  .kurum .not b { color:var(--metin); font-weight:600; }
+  .rozet { background:var(--zemin); border:1.5px solid var(--cizgi); border-radius:14px; padding:18px 26px; text-align:center; }
+  .rozet .k { font-size:14px; letter-spacing:2px; color:var(--gri); text-transform:uppercase; font-weight:600; }
+  .rozet .v { font-size:30px; color:var(--mor); font-weight:700; margin-top:6px; }
+
+  /* kalemler */
+  .baslik { font-size:15px; letter-spacing:4px; color:var(--tur); font-weight:700; text-transform:uppercase; margin-top:40px; }
+  .ana { margin-top:20px; border:2px solid var(--mor); border-radius:20px; overflow:hidden; }
+  .ana .bas { background:var(--mor); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:24px 34px; }
+  .ana .bas h2 { font-size:30px; font-weight:700; }
+  .ana .bas .alt { font-size:17px; opacity:.85; margin-top:6px; }
+  .ana .bas .fiyat { text-align:right; }
+  .ana .bas .fiyat .t { font-size:40px; font-weight:700; color:#fff; }
+  .ana .bas .fiyat .t small { font-size:20px; font-weight:400; opacity:.85; }
+  .ana ul { list-style:none; padding:26px 34px 28px; display:grid; grid-template-columns:1fr 1fr; gap:18px 36px; }
+  .ana li { font-size:19px; line-height:1.4; padding-left:30px; position:relative; }
+  .ana li::before { content:""; position:absolute; left:0; top:7px; width:14px; height:14px; border-radius:50%; background:var(--tur); }
+  .ana li b { color:var(--mor); }
+
+  .kalemler { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:22px; }
+  .kart { border:1.5px solid var(--cizgi); border-radius:18px; padding:26px 26px 24px; background:var(--zemin); display:flex; flex-direction:column; }
+  .kart .no { width:42px; height:42px; border-radius:50%; background:var(--tur); color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .kart h3 { font-size:21px; white-space:nowrap; color:var(--mor); margin-top:18px; line-height:1.15; }
+  .kart p { font-size:16.5px; line-height:1.45; color:var(--gri); margin-top:10px; flex:1; }
+  .kart p b { color:var(--metin); font-weight:600; }
+  .kart .f { font-size:30px; font-weight:700; color:var(--metin); margin-top:18px; padding-top:16px; border-top:1.5px solid var(--cizgi); }
+  .kart .f small { font-size:16px; font-weight:400; color:var(--gri); }
+
+  .sonra { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:var(--yesil); color:#fff; font-size:14.5px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .sonra::before { content:""; width:9px; height:9px; border-radius:50%; background:#fff; }
+  .kart.y { border-color:var(--yesil); background:var(--yesilz); }
+  .kart.y .no { background:var(--yesil); }
+  .kart.y .f { border-top-color:#BFE3D7; }
+  tr.y td { color:var(--yesil); }
+  tr.y td .k { color:var(--yesil); }
+  /* özet */
+  .ozet { margin-top:40px; display:grid; grid-template-columns:1.35fr 1fr; gap:28px; align-items:stretch; }
+  table { width:100%; border-collapse:collapse; font-size:19px; }
+  td { padding:14px 0; border-bottom:1.5px solid var(--cizgi); }
+  td.r { text-align:right; font-weight:600; white-space:nowrap; }
+  td .k { color:var(--gri); font-size:16px; }
+  .toplam { background:var(--mor); border-radius:20px; color:#fff; padding:30px 34px; display:flex; flex-direction:column; justify-content:center; }
+  .toplam .k { font-size:15px; letter-spacing:3px; text-transform:uppercase; opacity:.85; font-weight:600; }
+  .toplam .v { font-size:58px; font-weight:700; margin-top:10px; line-height:1; }
+  .toplam .a { font-size:16px; opacity:.85; margin-top:14px; line-height:1.45; }
+  .toplam .a b { color:var(--tur); font-weight:700; }
+  .toplam .yy { display:inline-block; margin-top:10px; background:var(--yesil); color:#fff; font-weight:700; padding:6px 12px; border-radius:999px; }
+
+  .notlar { margin-top:28px; font-size:15.5px; color:var(--gri); line-height:1.6; }
+  .notlar li { margin-left:20px; }
+
+  /* alt */
+  .alt-bant { margin-top:auto; border-top:1.5px solid var(--cizgi); padding:28px 0 40px; display:flex; justify-content:space-between; align-items:center; font-size:16px; color:var(--gri); }
+  .alt-bant .m { color:var(--mor); font-weight:700; font-size:20px; }
+  .alt-bant .i { text-align:right; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <div class="ust">
+    <img src="mandalin-logo.webp" alt="Mandalin Ajans">
+    <div class="belge">
+      <div class="etiket">Reklam Ajansı Hizmet Teklifi</div>
+      <h1 class="rw">Teklif Dosyası</h1>
+      <div class="alt">Tarih: 21 Aralık 2026 &nbsp;·&nbsp; Geçerlilik: 30 gün</div>
+    </div>
+  </div>
+  <div class="serit"></div>
+
+  <div class="kurum">
+    <div>
+      <div class="ad rw">Takip Özel Prime</div>
+      <div class="not">Eski adı: <b>Takip Özel Öğretim Kursu</b> &nbsp;·&nbsp; Web: <b>takipprime.com</b></div>
+    </div>
+    <div class="rozet">
+      <div class="k">Hizmet Süresi</div>
+      <div class="v rw">2 Ay</div>
+    </div>
+  </div>
+
+  <div class="baslik">Hizmet Kalemleri</div>
+
+  <div class="ana">
+    <div class="bas">
+      <div>
+        <h2 class="rw">Aylık Hizmet Paketi</h2>
+        <div class="alt">Çekim, kurgu, paylaşıma hazır içerik ve sponsorlu reklam yönetimi</div>
+      </div>
+      <div class="fiyat"><div class="t rw">20.000 TL <small>/ ay</small></div></div>
+    </div>
+    <ul>
+      <li><b>Ayda 1 çekim günü</b>; içeriğe göre her çekimde <b>2–3 içerik</b> çekimi</li>
+      <li><b>Kurum içi video çekimi:</b> röportajlar ve kurum mekânı</li>
+      <li>Röportaj ve mekân karelerinden <b>video kurgu (edit)</b></li>
+      <li>Site asansörleri için <b>10–14 sn masaüstü video</b> çalışması</li>
+      <li>Tüm içerikler <b>paylaşıma hazır</b> teslim</li>
+      <li>2 ay boyunca <b>sponsorlu reklam yönetimi</b> Mandalin Ajans'ta</li>
+    </ul>
+  </div>
+
+  <div class="kalemler">
+    <div class="kart">
+      <div class="no">1</div>
+      <h3 class="rw">Logo Çalışması</h3>
+      <p>“Takip Özel Öğretim Kursu” kimliğinden <b>“Takip Özel Prime”</b> adına yeni marka logosu.</p>
+      <div class="f rw">5.000 TL <small>tek seferlik</small></div>
+      <div class="sonra" style="visibility:hidden">.</div>
+    </div>
+    <div class="kart y">
+      <div class="no">2</div>
+      <h3 class="rw">Web Sitesi Tasarımı</h3>
+      <p>Sorun çıkaran WordPress sitesinin yerine <b>yeni, hızlı ve mobil uyumlu</b> web sitesi.</p>
+      <div class="f rw">30.000 TL <small>tek seferlik</small></div>
+      <div class="sonra">Site yayına alındıktan sonra tahsil</div>
+    </div>
+    <div class="kart y">
+      <div class="no">3</div>
+      <h3 class="rw">Domain + Sunucu + SSL</h3>
+      <p><b>takipprime.com</b> alan adı, yıllık sunucu barındırma ve SSL güvenlik sertifikası.</p>
+      <div class="f rw">14.700 TL <small>/ yıl</small></div>
+      <div class="sonra">Site yayına alındıktan sonra tahsil</div>
+    </div>
+  </div>
+
+  <div class="ozet">
+    <table>
+      <tr><td>Aylık Hizmet Paketi <span class="k">(2 ay × 20.000 TL)</span></td><td class="r">40.000 TL</td></tr>
+      <tr><td>Logo Çalışması</td><td class="r">5.000 TL</td></tr>
+      <tr class="y"><td>Web Sitesi Tasarımı <span class="k">(yayın sonrası)</span></td><td class="r">30.000 TL</td></tr>
+      <tr class="y"><td>Domain + Sunucu + SSL <span class="k">(1 yıl · yayın sonrası)</span></td><td class="r">14.700 TL</td></tr>
+    </table>
+    <div class="toplam">
+      <div class="k">2 Aylık Toplam</div>
+      <div class="v rw">89.700 TL</div>
+      <div class="a">Hizmet süresince: <b>45.000 TL</b> <span style="opacity:.8">(2 ay paket + logo)</span><br><span class="yy">Site yayına alındıktan sonra: 44.700 TL</span></div>
+    </div>
+  </div>
+
+  <ul class="notlar">
+    <li><b style="color:var(--yesil)">Web sitesi tasarımı ile domain + sunucu + SSL ücretleri, site yayına alındıktan sonra tahsil edilir.</b></li>
+    <li>Sponsorlu reklamların harcama bütçesi hizmet bedeline dahil değildir; kurumla birlikte belirlenir.</li>
+    <li>Çekim günü ve içerik konuları her ay kurumla birlikte planlanır.</li>
+  </ul>
+
+  <div class="alt-bant">
+    <div><div class="m rw">Mandalin Ajans</div>Kartaltepe Mah. Terakki Cad. No: 47/A Bakırköy, İstanbul</div>
+    <div class="i">ozan.ozel@mandalinajans.com<br>WhatsApp 0535 895 15 76 &nbsp;·&nbsp; mandalinajans.com</div>
+  </div>
+
+</div>
+</body>
+</html>
