@@ -1,0 +1,22 @@
+{
+  "_not": "Word dosyası s.11 dizini. 01-10 videoda görünen kampüsler (dolu mavi), 11-16 diğer örnekler (yeşil halkalı beyaz). Numaralar broşür, sunum ve videoda aynı.",
+  "istanbul": { "sehir": "İstanbul", "lat": 41.015, "lon": 28.979 },
+  "liste": [
+    { "no": "01", "ulke": "Almanya", "sehir": "Münih", "uni": "Technical University of Munich", "lat": 48.149, "lon": 11.568, "video": true, "bolge": "avrupa" },
+    { "no": "02", "ulke": "İtalya", "sehir": "Bologna", "uni": "University of Bologna", "lat": 44.497, "lon": 11.352, "video": true, "bolge": "avrupa" },
+    { "no": "03", "ulke": "Hollanda", "sehir": "Amsterdam", "uni": "University of Amsterdam", "lat": 52.356, "lon": 4.955, "video": true, "bolge": "avrupa" },
+    { "no": "04", "ulke": "Birleşik Krallık", "sehir": "Oxford", "uni": "University of Oxford", "lat": 51.754, "lon": -1.254, "video": true, "bolge": "avrupa" },
+    { "no": "05", "ulke": "ABD", "sehir": "Cambridge, Massachusetts", "kisa": "Cambridge", "uni": "Harvard University", "lat": 42.377, "lon": -71.117, "video": true, "bolge": "dunya" },
+    { "no": "06", "ulke": "Kanada", "sehir": "Toronto", "uni": "University of Toronto", "lat": 43.663, "lon": -79.396, "video": true, "bolge": "dunya" },
+    { "no": "07", "ulke": "Finlandiya", "sehir": "Helsinki", "uni": "University of Helsinki", "lat": 60.172, "lon": 24.950, "video": true, "bolge": "avrupa" },
+    { "no": "08", "ulke": "İsveç", "sehir": "Lund", "uni": "Lund University", "lat": 55.712, "lon": 13.203, "video": true, "bolge": "avrupa" },
+    { "no": "09", "ulke": "Japonya", "sehir": "Tokyo", "uni": "University of Tokyo", "lat": 35.713, "lon": 139.762, "video": true, "bolge": "dunya" },
+    { "no": "10", "ulke": "Avustralya", "sehir": "Melbourne", "uni": "University of Melbourne", "lat": -37.798, "lon": 144.961, "video": true, "bolge": "dunya" },
+    { "no": "11", "ulke": "Avusturya", "sehir": "Viyana", "uni": "University of Vienna", "lat": 48.213, "lon": 16.360, "video": false, "bolge": "avrupa" },
+    { "no": "12", "ulke": "Fransa", "sehir": "Paris", "uni": "Sorbonne University", "lat": 48.847, "lon": 2.357, "video": false, "bolge": "avrupa" },
+    { "no": "13", "ulke": "İspanya", "sehir": "Barselona", "uni": "University of Barcelona", "lat": 41.386, "lon": 2.164, "video": false, "bolge": "avrupa" },
+    { "no": "14", "ulke": "İsviçre", "sehir": "Zürih", "uni": "ETH Zürich", "lat": 47.376, "lon": 8.548, "video": false, "bolge": "avrupa" },
+    { "no": "15", "ulke": "Singapur", "sehir": "Singapur", "uni": "National University of Singapore", "lat": 1.297, "lon": 103.776, "video": false, "bolge": "dunya" },
+    { "no": "16", "ulke": "Güney Kore", "sehir": "Seul", "uni": "Seoul National University", "lat": 37.460, "lon": 126.952, "video": false, "bolge": "dunya" }
+  ]
+}

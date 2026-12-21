@@ -1,0 +1,23 @@
+# ad  pexels-id   (Pexels lisansı: ücretsiz, ticari kullanım serbest, atıf zorunlu değil — https://www.pexels.com/license/)
+s01-kampus-yuruyus 7972659
+s02-sabah-sehir 10157736
+s04-danisman 9159064
+s05a-saha-muhendis 8961146
+s05b-ofis-muhendis 15764116
+s06-yazan-ogrenci 8005643
+s07-dusunen-ogrenci 4144173
+s09-mimarlik-studyo 9618131
+s10-proje-ekibi 7181100
+s11-ogrenci-kulubu 39283962
+s12-acik-defter 9429448
+s13-haftalik-plan 7428859
+s14-takvim-yazan 5124873
+s15-proje-sunumu 4640889
+s19-el-kaldiran 8199166
+s20a-istanbul 18254022
+s20b-amsterdam 39451928
+s21-basvuru-laptop 5940721
+s22a-gorusme 5940716
+s22b-takvim 5124868
+s22c-universite 7713548
+s23-telefon-ogrenci 3885622
