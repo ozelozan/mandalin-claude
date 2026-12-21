@@ -17,3 +17,4 @@ Notlar:
 - Soyadı bilgide yok; tasarımda yalnız "İKRA" yazıldı.
 - v2 (21 Ara): üstteki "YAKACIK FİNAL OKULLARI'NDAN" + "TEBRİKLER İKRA!" anlatım düşüklüğü giderildi; üst satır artık turnuva adı (okul adı logoda). Ortadaki tekrar eden turnuva satırları kaldırıldı. İkra boşlukta değil, solda bronz kenarlı 3.lük kürsünün üstünde (zemin: kaynak/ikra-zemin-kursu.png).
 - v3 (21 Ara): "TEBRİKLER İKRA!" başlığı düz (eğik olmayan), okunaklı Montserrat Black, düz altın olarak yeniden basıldı (kaynak/baslik_temizle.py + baslik.py).
+- v4 (21 Ara): İkra kürsünün üst yüzeyine oturtuldu ve yatayda ortalandı; ayakkabı tabanı maskeden ölçülüyor, altında temas gölgesi var (kaynak/post.py).
