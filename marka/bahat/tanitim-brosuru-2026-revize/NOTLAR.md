@@ -9,4 +9,10 @@
 ## Teyit bekleyenler
 - LGS Pro Lig: kutulardaki seri sayıları toplamı 63, metinde 65.
 - 11. sınıf ders saati: kurum metni yalnız "hafta sonu sabah", eski broşürde hafta içi de var (korundu).
-- PDF RGB; onaydan sonra matbaa için CMYK. İçe kıvrılan panel payı matbaaya sorulacak.
+- 7. ve 8. sınıf için de "Gece 23.00'a kadar açık kütüphane" geçerli mi?
+- İçe kıvrılan panel payı matbaaya sorulacak.
+
+## Kapak ve baskı
+- Ozan 22 Aralık 2026'da **kapak A (lobi)** seçti; B arşivde.
+- Baskı dosyası `cikti/Bahat-Tanitim-Brosuru-BASKI-CMYK.pdf`: önce `uret.py A`, sonra `cmyk.py A` (Coated FOGRA39, koyu metin K100, en yüksek toplam mürekkep %296).
+- Teyitlerde metin değişirse iki betik sırayla yeniden çalıştırılır.
