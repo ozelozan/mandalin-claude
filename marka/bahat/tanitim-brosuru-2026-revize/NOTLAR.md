@@ -16,3 +16,9 @@
 - Ozan 22 Aralık 2026'da **kapak A (lobi)** seçti; B arşivde.
 - Baskı dosyası `cikti/Bahat-Tanitim-Brosuru-BASKI-CMYK.pdf`: önce `uret.py A`, sonra `cmyk.py A` (Coated FOGRA39, koyu metin K100, en yüksek toplam mürekkep %296).
 - Teyitlerde metin değişirse iki betik sırayla yeniden çalıştırılır.
+
+# v2 (22 Aralık 2026) — GEÇERLİ SÜRÜM
+Ozan v1'i beğenmedi: kapak komple ChatGPT tasarımı olsun, iç sayfalarda eğik/dalgalı desen, renk geçişi ve logo olmasın, deneme kulübü sayfası hiç değişmesin ve telefon eklenmesin, iletişim 7. sınıfta logonun yanında küçük ve zarif dursun, kapak logosu küçük olsun. Renkler: açık gri, turuncu, kırmızı, turkuaz.
+- Kapak C (fotoğraf mozaiği) ve D (tek lobi fotoğrafı): promptlar `chatgpt/PROMPTLAR-v2.md`, ham görseller `chatgpt/kapak-C|D-ham.png`. Fotoğraflar ChatGPT'den; blok, başlık ve logo aynı ölçülerle vektör.
+- Deneme kulübü sayfası özgün AI dosyasından vektör ve kendi CMYK'sıyla birebir ("120'DEN" binmesi dahil).
+- Üretim: `kaynak/uret2.py C`, sonra `kaynak/cmyk2.py C` (D için D). v1 çıktıları `cikti/eski-v1/`.

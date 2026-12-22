@@ -20,5 +20,15 @@ for ad,(f,cy,wb,wr,cx) in L.items():
         m=np.percentile(a.reshape(-1,3),92,axis=0);a=a*(1+wb*(m.max()/m-1))
     l=a.mean();g=np.clip(np.log(.52)/np.log(max(l,.05)),.62,1.05);a=np.clip(a,0,1)**g
     Image.fromarray((a*255).astype(np.uint8)).save(out/f'{ad}.jpg',quality=94,subsampling=0)
+# v2 büyük fotoğraflar (86x59 mm, 1,46:1): ad: (dosya, yatay merkez, dikey merkez, genişlik oranı, beyaz dengesi)
+B2=dict(sinif_mor=(S/'k_mor.png',.5,.6,1,.3),sinif_mavi=(T/'bahat sultangazi-4.jpg',.5,.6,1,0),kut_arka=(S/'m_kut_arka3.png',.5,.44,1,.4),kut_cikmaz=(S/'m_kut_cikmaz.png',.5,.44,1,.4))
+for ad,(f,cx,cy,wr,wb) in B2.items():
+    im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');W,H=im.size;w=W*wr;h=w/1.46
+    if h>H: h=H;w=h*1.46
+    x=min(max(cx*W-w/2,0),W-w);y=min(max(cy*H-h/2,0),H-h)
+    a=np.asarray(im.crop([round(q) for q in (x,y,x+w,y+h)]).resize((1460,1000),Image.LANCZOS)).astype(np.float32)/255
+    if wb: m=np.percentile(a.reshape(-1,3),92,axis=0);a=a*(1+wb*(m.max()/m-1))
+    l=a.mean();g=np.clip(np.log(.52)/np.log(max(l,.05)),.62,1.05);a=np.clip(a,0,1)**g
+    Image.fromarray((a*255).astype(np.uint8)).save(out/f'b_{ad}.jpg',quality=94,subsampling=0)
 v=Image.open('/Volumes/Mini_MAN/mandalin-claude/marka/kurum_logolar/bahat logo.png').convert('RGBA');v=v.crop((1697,80,v.width,365))
 a=np.array(v);a[...,3]=np.where(a[...,3]<200,0,a[...,3]);Image.fromarray(a).save('gorsel/vip.png')
