@@ -1,6 +1,6 @@
 # SANSE · "Dünya senin elinde" seminer paketi
 
-Okul seminerleri için üç bağlantılı iş: **sunum** (hazır), **60 sn video** ve **A4→A5 broşür** (sırada).
+Okul seminerleri için üç bağlantılı iş: **sunum** (v1), **A4→A5 broşür** (taslak v1) ve **60 sn video** (sırada).
 İçerik kaynağı: `girdi/SANSE dünya senin elinde tasarım ekibine notlar.docx`.
 
 ## Ortak parçalar (`ortak/`)
@@ -15,6 +15,11 @@ Okul seminerleri için üç bağlantılı iş: **sunum** (hazır), **60 sn video
 - Slayt içeriği `kaynak/slaytlar.js`, fotoğraflar `gorseller/` (Pexels, ticari kullanım serbest; kimlikler `kaynak/gorsel-listesi.txt`).
 - 11–14. slaytlar (sınıf sınıf) süre kısaysa PowerPoint'te "Slaydı gizle" ile atlanabilir.
 - Her okul için 1. slayttaki "Okul adı • Tarih" etiketi güncellenir.
+
+## Broşür (`brosur/`)
+- `cikti/sanse-seminer-brosur-taslak-v1.pdf`: 1. sayfa dış yüz (sol arka kapak, sağ ön kapak), 2. sayfa iç yüz. 303×216 mm, 3 mm taşma, TrimBox 297×210; harita vektör, kat 148,5 mm'de.
+- Yeniden üretmek: `cd brosur/kaynak && npm install && node uret.js` (kat payı ve işaret çakışmasını da denetler).
+- PDF RGB; baskı öncesi matbaanın profiline çevrilecek. QR adresi `uret.js` içindeki `QR_ADRES`.
 
 ## Geçici olanlar
 - 3. slayt portresi videodan alınmış geçici kare (`s03-melisa-gecici.jpg`) → onaylı portre gelince aynı adla değiştir.
