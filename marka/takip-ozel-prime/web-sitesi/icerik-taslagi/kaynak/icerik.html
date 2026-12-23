@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Takip Prime – Web Sitesi Yapısı ve İçerik Taslağı</title>
+<style>
+@page{size:A4;margin:20mm 19mm 19mm;@bottom-left{content:"Takip Prime · Site yapısı ve içerik taslağı · v1";font:9pt "Helvetica Neue";color:#6b7480}@bottom-right{content:counter(page) " / " counter(pages);font:9pt "Helvetica Neue";color:#6b7480}}
+:root{--l:#152E4C;--a:#D4AC3A;--g:#5b6673;--c:#dfe4ea}
+*{box-sizing:border-box}body{margin:0;font:11pt/1.5 "Helvetica Neue",Arial,sans-serif;color:#1f2933}
+h1{font-size:25pt;line-height:1.15;color:var(--l);margin:0 0 4mm}
+h2{font-size:17pt;line-height:1.2;color:var(--l);margin:0 0 3mm;padding-bottom:2mm;border-bottom:2px solid var(--a);break-after:avoid}
+h3{font-size:12.5pt;color:var(--l);margin:6mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.5mm}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin-bottom:1.2mm}
+section{margin-top:11mm}.y{break-before:page;margin-top:0}
+.kap{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin-bottom:6mm}.kap img{width:38mm}
+.g{color:var(--g)}.yol{font-size:9.5pt;color:var(--g);margin-bottom:3mm}
+.t{background:#FFF1CC;color:#6b4e00;border-radius:3px;padding:0 1.6mm;font-size:9.5pt;font-weight:600;white-space:nowrap}
+.m{border-left:3px solid var(--c);padding-left:5mm;margin:0 0 3mm;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:10.3pt}th{text-align:left;color:var(--l);border-bottom:1.5px solid var(--l);padding:1.6mm 3mm 1.6mm 0}td{border-bottom:1px solid var(--c);padding:1.8mm 3mm 1.8mm 0;vertical-align:top}tr{break-inside:avoid}
+.har{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 0;padding-right:1mm}
+.har>div{border:1px solid var(--c);border-top:3px solid var(--l);padding:3mm 3.5mm;break-inside:avoid}.har>.b{border-top-color:var(--a)}
+.har b{color:var(--l);display:block;margin-bottom:1mm}.har ul{list-style:none;padding:0;margin:0;font-size:10pt}
+.k{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid var(--l);vertical-align:-.4mm}
+</style></head><body>
+<div class="kap"><div><h1>Web sitesi yapısı<br>ve içerik taslağı</h1>
+<p class="g">takipprime.com · 23 Aralık 2026 · Hazırlayan: Mandalin Ajans</p></div><img src="takip-prime-logo.svg" alt="Takip Prime"></div>
+<p>Bu doküman yeni sitede hangi sayfaların olacağını ve bu sayfalarda ne yazacağını gösterir. Tasarım içermez. Tasarıma, içerik onaylandıktan sonra başlanacak.</p>
+<p><span class="t">Teyit</span> işareti, kurumun doğrulaması veya tamamlaması gereken bilgiyi gösterir. Hepsi son sayfada tek listede toplandı.</p>
+
+<section style="margin-top:7mm"><h2>Menü haritası</h2>
+<div class="har">
+<div><b>Ana Sayfa</b><ul><li>Tüm bölümlerin özeti</li></ul></div>
+<div><b>Hakkımızda</b><ul><li>Biz kimiz</li><li>Eğitim kadromuz</li></ul></div>
+<div><b>Eğitim Modelimiz</b><ul><li>Koçluk</li><li>Özel ders</li><li>8 kişilik sınıflar</li><li>Haftalık takip sistemi</li></ul></div>
+<div><b>Başarılarımız</b><ul><li>Derecelerimiz</li><li>Sayılarla Takip</li></ul></div>
+<div><b>Blog</b><ul><li>Bilgilendirici yazılar</li></ul></div>
+<div><b>Galeri</b><ul><li>Fotoğraflar</li><li>Videolar</li></ul></div>
+<div><b>İletişim</b><ul><li>Adres ve harita</li><li>Telefon, WhatsApp</li></ul></div>
+<div class="b"><b>Öne çıkan düğmeler</b><ul><li>Ön kayıt formu</li><li>Bursluluk formu</li></ul></div>
+</div>
+<p>Ön kayıt ve bursluluk, menünün sağında düğme olarak her sayfada görünür. Bursluluk düğmesi yalnızca başvuru döneminde açılır. Telefonda ekranın altında “Ara” ve “WhatsApp” düğmeleri sabit kalır.</p>
+<p>Sayfaların en altında adres, telefon, sosyal medya bağlantıları, KVKK aydınlatma metni ve çerez politikası yer alır.</p></section>
+
+<section class="y"><h2>1. Ana Sayfa</h2>
+<p>Ziyaretçi bu sayfada kurumu tanır ve forma ya da ilgili sayfaya geçer. Bölümler yukarıdan aşağıya şu sırada:</p>
+<h3>Açılış</h3><div class="m"><p><b>Takip bizim işimiz.</b></p><p>Koçluk, özel ders ve 8 kişilik sınıflarla her öğrencinin çalışmasını hafta hafta izliyoruz.</p><p class="g">Düğmeler: Ön Kayıt · Eğitim Modelimiz</p></div>
+<h3>Üç temel hizmet</h3>
+<table><tr><th style="width:32%">Başlık</th><th>Kısa metin</th></tr>
+<tr><td>Koçluk</td><td>Hedef, haftalık plan ve düzenli görüşme. Öğrenci ne çalışacağını her hafta bilir.</td></tr>
+<tr><td>Özel ders</td><td>Eksik olduğu konuda, kendi hızında, birebir ders.</td></tr>
+<tr><td>8 kişilik sınıflar</td><td>Her öğrencinin soru sorabildiği, öğretmenin herkesi tanıdığı sınıflar.</td></tr></table>
+<h3>Değişmeyen kadro</h3><div class="m"><p><b>12 yıldır değişmeyen eğitim kadrosu.</b> <span class="t">Teyit: yıl sayısı</span></p><p>Öğrenci bir yıl boyunca aynı öğretmenlerle ilerler. Öğretmenlerimiz de birbirini ve öğrenciyi tanıyarak çalışır.</p></div>
+<h3>Diğer bölümler</h3>
+<ul><li>Başarılarımız: en yüksek üç derece ve “Tüm derecelerimiz” bağlantısı</li><li>Bursluluk sınavı duyurusu (yalnızca başvuru döneminde)</li><li>Kurumdan video ve fotoğraflar</li><li>Son üç blog yazısı</li><li>Adres, telefon ve kısa ön kayıt çağrısı</li></ul></section>
+
+<section class="y"><h2>2. Hakkımızda</h2>
+<h3>Biz kimiz</h3><div class="m"><p>Takip Prime, Bakırköy’de Takip Özel Öğretim Kursu adıyla başlayan eğitim çalışmasının yeni adıdır. Adımız yenilendi; kadromuz ve çalışma biçimimiz aynı kaldı. <span class="t">Teyit: kuruluş yılı, yeni semt, kadronun aynı kaldığı</span></p>
+<p>Sınava hazırlıkta en çok zorlanılan şey konu eksiği kadar düzendir. Bu yüzden ders anlatmakla yetinmiyoruz: Öğrencinin ne çalıştığını, denemede nerede takıldığını ve sıradaki adımını birlikte takip ediyoruz.</p></div>
+<h3>Eğitim kadromuz</h3><div class="m"><p>12 yıldır aynı ekiple çalışıyoruz. Bu süreklilik sayesinde öğrenci her dönem yeni bir düzene alışmak zorunda kalmaz.</p></div>
+<p>Altında öğretmen kartları olur: fotoğraf, ad soyad, branş ve kurumda kaçıncı yılı olduğu. <span class="t">Teyit: öğretmen listesi</span></p></section>
+
+<section><h2>3. Eğitim Modelimiz</h2>
+<p>Sitenin en önemli bölümü. Bir tanıtım sayfası ve altında dört ayrı sayfa bulunur. Her sayfa “Ön Kayıt” düğmesiyle biter.</p>
+<div class="m"><p><b>Her öğrenci için doğru yol aynı değildir.</b> Kimi düzenli bir plana, kimi birebir desteğe, kimi de küçük bir sınıfın temposuna ihtiyaç duyar. Önce öğrenciyi tanır, sonra birlikte karar veririz.</p></div>
+<h3>3.1 Koçluk</h3><div class="m"><p><b>Ne çalışacağını bilen öğrenci, daha rahat çalışır.</b></p><p>Koçumuz öğrenciyle hedefini belirler, haftalık programını hazırlar ve hafta sonunda sonucu birlikte değerlendirir. Program öğrencinin okul saatine, seviyesine ve deneme sonuçlarına göre değişir.</p></div>
+<ul><li>Hedef bölüm ve puan çalışması</li><li>Kişiye özel haftalık program</li><li>Deneme sonrası net ve konu analizi</li><li>Veliye düzenli bilgilendirme</li></ul>
+<p><span class="t">Teyit: görüşme sıklığı, veli bilgilendirme yöntemi</span></p>
+<h3>3.2 Özel ders</h3><div class="m"><p><b>Eksik neredeyse, ders oradan başlar.</b></p><p>Birebir derste konu sırasını öğrencinin ihtiyacı belirler. Anlaşılmayan yerde durulur, bilinen konuda zaman kaybedilmez. Tek bir ders için de sınav sürecinin tamamı için de alınabilir.</p></div>
+<ul><li>Öğrencinin seviyesine göre konu planı</li><li>Okul derslerine destek ve sınav hazırlığı</li><li>Uygun gün ve saate göre program</li></ul>
+<p><span class="t">Teyit: branşlar, ders süresi, yüz yüze / çevrim içi</span></p>
+<h3>3.3 8 kişilik sınıflar</h3><div class="m"><p><b>Arka sırası olmayan sınıflar.</b></p><p>Sınıflarımız en fazla 8 kişidir. Öğretmen her öğrencinin defterini görür, sorusunu duyar, eksiğini fark eder. Öğrenci hem birlikte çalışmanın temposunu hem de kendisine ayrılan ilgiyi bulur.</p></div>
+<ul><li>Benzer seviyede öğrencilerden oluşan gruplar</li><li>Ders içinde soru çözümü ve anında geri bildirim</li><li>Dersin ardından birebir etüt imkânı</li></ul>
+<p><span class="t">Teyit: açılacak sınıf düzeyleri (9, 10, 11, 12, mezun, LGS)</span></p>
+<h3>3.4 Haftalık takip sistemi</h3>
+<p>Eski sitedeki “Öğrenci Takip ve Destek Sistemi” başlığı bu sayfada açıklanır.</p>
+<table><tr><th style="width:32%">Haftanın adımı</th><th>Açıklama</th></tr>
+<tr><td>Haftalık hedef</td><td>Koçla birlikte belirlenen konu ve soru hedefi</td></tr>
+<tr><td>Haftalık tekrar</td><td>Önceki haftanın konularının pekiştirilmesi</td></tr>
+<tr><td>Haftalık deneme</td><td>Gelişimin düzenli ölçülmesi</td></tr>
+<tr><td>Birebir etüt</td><td>Denemede çıkan eksiklerin öğretmenle kapatılması</td></tr>
+<tr><td>Koçluk görüşmesi</td><td>Haftanın değerlendirilmesi ve yeni plan</td></tr></table>
+<p><b>Takip’te Gece Modu:</b> Akşam saatlerinde kurumda, öğretmen gözetiminde çalışma. <span class="t">Teyit: sürüyor mu, günleri ve saatleri</span></p></section>
+
+<section class="y"><h2>4. Başarılarımız</h2>
+<div class="m"><p><b>Geleceği şekillendiren başarı hikâyeleri yazıyoruz.</b></p></div>
+<h3>Sayılarla Takip</h3>
+<table><tr><th style="width:30%">Eski sitede yazan</th><th>Yeni siteye almadan önce</th></tr>
+<tr><td>2023 yılında 40 öğrencide 11 Tıp</td><td><span class="t">Teyit</span> 2024, 2025 ve 2026 sonuçları da eklenmeli.</td></tr>
+<tr><td>%95 üniversite kazanma oranı</td><td><span class="t">Teyit</span> Hangi yıla ait olduğu yazılmalı.</td></tr>
+<tr><td>7 yılda ilk 1000’de 12 öğrenci</td><td><span class="t">Teyit</span> Eski sitedeki listede 11 isim var. 12. öğrenci kim?</td></tr></table>
+<h3>Derecelerimiz</h3>
+<table><tr><th>Öğrenci</th><th style="width:22%">Yıl</th><th style="width:30%">Türkiye derecesi</th></tr>
+<tr><td>Abdülkadir Kotil</td><td>2018</td><td>30.</td></tr><tr><td>Berkay Uslu</td><td>2016</td><td>37.</td></tr><tr><td>Elif Karakütük</td><td>2017</td><td>52.</td></tr><tr><td>Sanberk Serbest</td><td>2017</td><td>61.</td></tr><tr><td>Ali Koç</td><td>2018</td><td>97.</td></tr><tr><td>Beste Acar</td><td>2020</td><td>397.</td></tr><tr><td>Bahar Altaş</td><td>2021</td><td>818.</td></tr><tr><td>Aleyna Oyman</td><td>2017</td><td>919.</td></tr><tr><td>Sinem Ayer</td><td>2019</td><td>919.</td></tr><tr><td>Doğanay Turhan</td><td>2022</td><td>926.</td></tr><tr><td>Armin Ekberi</td><td>2022</td><td>959.</td></tr></table>
+<p>Liste eski sitedeki görsellerden aktarıldı. Her öğrencinin puan türü ve yerleştiği bölüm eklenirse sayfa daha inandırıcı olur. <span class="t">Teyit: 2023–2026 dereceleri</span></p>
+<p><b>İzin:</b> Öğrenci adı ve fotoğrafı kişisel veridir. Yayından önce her öğrenciden yazılı izin alınmalı. İzni olmayan öğrenci listeye konmaz.</p></section>
+
+<section class="y"><h2>5. Blog</h2>
+<p>Öğrenci ve velinin sık sorduğu konularda kısa, bilgilendirici yazılar. Site altı yazıyla açılabilir:</p>
+<table><tr><th style="width:47%">Yazı başlığı</th><th>Ne anlatır</th></tr>
+<tr><td>Öğrenci koçluğu nedir, kimler için uygundur?</td><td>Koçun görevi, dersten farkı, bir haftanın nasıl geçtiği</td></tr>
+<tr><td>Özel ders mi, küçük sınıf mı?</td><td>İki seçeneğin hangi öğrenciye uyduğu</td></tr>
+<tr><td>Deneme sınavı sonucu nasıl okunur?</td><td>Net sayısının ötesinde konu ve hata analizi</td></tr>
+<tr><td>TYT ve AYT çalışması nasıl dengelenir?</td><td>Haftalık programda iki sınava yer ayırma</td></tr>
+<tr><td>Sınav yılında velinin rolü</td><td>Destek ile baskı arasındaki fark</td></tr>
+<tr><td>Verimli tekrar nasıl yapılır?</td><td>Haftalık tekrar düzeni ve not tutma</td></tr></table></section>
+
+<section><h2>6. Galeri</h2>
+<ul><li><b>Fotoğraflar:</b> sınıflar, etüt alanı, öğretmenler, etkinlikler</li><li><b>Videolar:</b> kurum tanıtımı ve röportajlar</li></ul>
+<p>İlk görseller 26 Aralık Cumartesi 13.00’teki çekimden seçilir. Öğrencilerin göründüğü karelerde öğrenci, 18 yaşından küçükse veli izni gerekir.</p></section>
+
+<section><h2>7. İletişim</h2>
+<table><tr><td style="width:32%">Adres</td><td><span class="t">Teyit: yeni adres</span></td></tr><tr><td>Telefon</td><td>0532 367 39 93 <span class="g">(eski sitedeki numara)</span> <span class="t">Teyit</span></td></tr><tr><td>WhatsApp</td><td><span class="t">Teyit: numara</span></td></tr><tr><td>E-posta</td><td><span class="t">Teyit</span> <span class="g">Öneri: bilgi@takipprime.com</span></td></tr><tr><td>Çalışma saatleri</td><td><span class="t">Teyit</span></td></tr><tr><td>Sosyal medya</td><td>Instagram ve Facebook: takipozelogretim <span class="t">Teyit: hesap adı değişecek mi</span></td></tr></table>
+<p>Sayfada yeni adresin haritası ve “Yol tarifi al” düğmesi bulunur.</p></section>
+
+<section class="y"><h2>8. Ön kayıt formu</h2>
+<div class="m"><p><b>Tanışmak için formu doldurun.</b> Sizi arayalım, öğrencinin ihtiyacını birlikte konuşalım.</p></div>
+<table><tr><th style="width:42%">Alan</th><th>Seçenekler</th></tr>
+<tr><td>Öğrenci adı soyadı *</td><td></td></tr><tr><td>Veli adı soyadı *</td><td></td></tr><tr><td>Veli telefonu *</td><td></td></tr>
+<tr><td>Sınıf *</td><td>9, 10, 11, 12, mezun <span class="t">Teyit</span></td></tr>
+<tr><td>İlgilendiği hizmet *</td><td>Koçluk, özel ders, 8 kişilik sınıf, kararsızım</td></tr>
+<tr><td>Eklemek istedikleri</td><td>Serbest metin</td></tr>
+<tr><td>KVKK aydınlatma metnini okudum *</td><td>Onay kutusu</td></tr></table>
+<p><b>Gönderim sonrası:</b> “Başvurunuz bize ulaştı. En kısa sürede sizi arayacağız.”</p></section>
+
+<section><h2>9. Bursluluk formu</h2>
+<p>Eski sitedeki form temel alındı, okul alanı eklendi.</p>
+<table><tr><th style="width:42%">Alan</th><th>Seçenekler</th></tr>
+<tr><td>Öğrenci adı soyadı *</td><td></td></tr><tr><td>Veli adı soyadı *</td><td></td></tr><tr><td>Veli telefonu *</td><td></td></tr><tr><td>Okulu</td><td></td></tr>
+<tr><td>Sınıf *</td><td>Eskisi: 9, 10, 11 <span class="t">Teyit</span></td></tr>
+<tr><td>Sınav günü *</td><td><span class="t">Teyit: yeni tarihler</span></td></tr>
+<tr><td>Seans *</td><td>Eskisi: 10.00, 12.00, 14.00, 16.00 <span class="t">Teyit</span></td></tr>
+<tr><td>KVKK aydınlatma metnini okudum *</td><td>Onay kutusu</td></tr></table>
+<p>Formun üstünde sınavın tarihi, yeri, kapsamı ve burs oranları yazar. <span class="t">Teyit: burs oranları, varsa hediye</span></p>
+<p><b>Gönderim sonrası:</b> “Bursluluk başvurunuz alındı. Sınav gününüz ve seansınız: …”</p></section>
+
+<section class="y"><h2>Eski siteden alınan sözler</h2>
+<table><tr><th style="width:44%">Eski sitede / görsellerde</th><th>Yeni sitede</th></tr>
+<tr><td>Takip bizim işimiz</td><td>Ana sayfa açılış cümlesi</td></tr>
+<tr><td>12 yıldır değişmeyen eğitim kadrosu</td><td>Ana sayfa ve Hakkımızda</td></tr>
+<tr><td>Öğrenci Takip ve Destek Sistemi</td><td>Haftalık takip sistemi sayfası</td></tr>
+<tr><td>Geleceği şekillendiren başarı hikâyeleri yazıyoruz</td><td>Başarılarımız sayfası</td></tr>
+<tr><td>Takip’te Gece Modu</td><td>Haftalık takip sistemi sayfası, sürüyorsa</td></tr>
+<tr><td>Onlarca Türkiye derecesi</td><td>Kullanmayalım. Listede 11 isim var; isimler daha inandırıcı.</td></tr>
+<tr><td>Dershanecilikte bir rekor!</td><td>Kullanmayalım. Yeni marka koçluk ve özel ders diyor, “dershane” sözü bununla çelişiyor.</td></tr></table></section>
+
+<section><h2>Kurumdan beklenenler</h2>
+<table><tr><th style="width:7mm"></th><th>Bilgi veya belge</th></tr>
+<tr><td><span class="k"></span></td><td><b>Marka adı:</b> Logoda “Takip Prime” yazıyor, bu dokümanda da öyle kullanıldı. Resmî kurum adı ve MEB izin bilgisi ayrıca gerekli.</td></tr>
+<tr><td><span class="k"></span></td><td><b>İletişim:</b> yeni adres, telefon, WhatsApp, e-posta, çalışma saatleri, sosyal medya hesap adları</td></tr>
+<tr><td><span class="k"></span></td><td><b>Kurum:</b> kuruluş yılı ve “12 yıl” sözünün güncel karşılığı</td></tr>
+<tr><td><span class="k"></span></td><td><b>Kadro:</b> öğretmenlerin adı, branşı, kurumdaki yılı, fotoğrafı</td></tr>
+<tr><td><span class="k"></span></td><td><b>Eğitim:</b> sınıf düzeyleri, özel ders branşları, koçluk görüşme sıklığı, veli bilgilendirme yöntemi, Gece Modu</td></tr>
+<tr><td><span class="k"></span></td><td><b>Başarılar:</b> 2023–2026 dereceleri, sayıların doğrulanması, öğrenci izinleri</td></tr>
+<tr><td><span class="k"></span></td><td><b>Bursluluk:</b> sınav tarihi, seanslar, sınıflar, burs oranları</td></tr>
+<tr><td><span class="k"></span></td><td><b>Formlar:</b> başvuruların kime ve nereye düşeceği (e-posta, WhatsApp)</td></tr></table>
+<h3>İçerik onayı</h3>
+<p><span class="k"></span> İçerik bu haliyle uygundur &nbsp;&nbsp;&nbsp;&nbsp; <span class="k"></span> Düzeltmelerle uygundur</p>
+<p style="margin-top:7mm">Ad soyad: ______________________________ &nbsp;&nbsp;&nbsp; Tarih: ____ / ____ / ________</p></section>
+</body></html>
