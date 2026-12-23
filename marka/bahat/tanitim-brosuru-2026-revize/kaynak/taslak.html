@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;700;800&display=swap" rel=stylesheet>
+<style>*{box-sizing:border-box}body{margin:0;width:1500px;height:1062px;background:#e9e9ec;font-family:Rubik;position:relative}
+.p{position:absolute;top:75px;width:667px;height:942px;overflow:hidden;box-shadow:0 8px 30px #0004;background-size:2000px 942px}
+.h{position:absolute;top:24px;font-weight:700;font-size:24px;color:#333}
+.bg{position:absolute;inset:0;background:linear-gradient(#fff,#fff)}
+.k{position:absolute;width:182px;background:#fff;border-radius:12px;border:1px solid #cfd6da;box-shadow:0 3px 8px #0002;text-align:center;font-size:17px;line-height:23px;font-weight:300;color:#1d1d1b;overflow:hidden;display:flex;flex-direction:column}
+.k i{display:block;height:108px;background-size:cover;flex:none}.k div{margin:auto;padding:4px}
+.o{position:absolute;width:50px;height:50px;border-radius:50%;background-image:url(gorsel/sayfa-1.jpg);background-size:2000px 942px;background-origin:border-box;box-shadow:0 0 0 3px #fff}
+</style>
+<div class=h style="left:66px">KAPAK</div><div class=h style="left:767px">LGS SAYFASI (3 kutu fotoğraflı)</div>
+<div class=p style="left:66px;background-image:url(gorsel/sayfa-2.jpg);background-position:-1333px 0">
+<div style="position:absolute;left:0;right:0;top:354px;height:438px;background:#fff;clip-path:polygon(0 10%,100% 0,100% 86%,0 100%)"></div>
+<div style="position:absolute;left:0;right:0;top:362px;height:422px;background:url(gorsel/kapak.jpg) 62% 50%/cover;clip-path:polygon(0 10%,100% 0,100% 86%,0 100%);filter:brightness(1.12)"></div></div>
+<div class=p id=l style="left:767px;background-image:url(gorsel/sayfa-1.jpg);background-position:-667px 0"><div style="position:absolute;left:30px;right:30px;top:236px;height:560px;background:#fff"></div></div>
+<script>
+const T=[["Haftasonu Sabah<br>ve Haftaiçi <b>okuldan<br>sonra eğitim</b>","sinif2","50% 62%"],["<b>12 ve 16<br>Kişilik Sınıflar</b>","sinif","50% 55%"],["Kurumsal<br><b>Kitap<br>Seti</b>"],["Her Hafta<br><b>Bireysel Koçluk</b><br>Desteği"],["Her Hafta<br><b>Birebir Özel Ders</b><br>hakkı (40 Adet)"],["Gece 23.00’a kadar<br>açık <b>Kütüphane alanı</b>","kutuphane","50% 78%"],["<b>Soru<br>Çözüm</b><br>destekleri"],["Yıl içerisinde<br>yapılan <b>etkinlik<br>ve eğlenceler</b>"],["Deneme Kulübü<br>ile <b>yılda 60+<br>Deneme Sınavı</b>"]];
+const X=[46,239,432],Y=[250,442,634],IY=[265,455,647],IX=[804,997,1190];let h='';
+T.forEach((t,i)=>{const c=i%3,r=i/3|0,x=X[c],y=Y[r];
+h+=`<div class=k style="left:${x}px;top:${y}px;height:176px">${t[1]?`<i style="background-image:url(gorsel/${t[1]}.jpg);background-position:${t[2]}"></i>`:'<span style="height:26px"></span>'}<div style="${t[1]&&i!=1?'font-size:15px;line-height:19px':''}">${t[0]}</div></div>`;
+const ox=IX[c]-25,oy=IY[r]-25;h+=`<div class=o style="left:${x+ (t[1]?8:66)}px;top:${y+(t[1]?8:-14)}px;background-position:-${ox}px -${oy}px"></div>`});
+l.insertAdjacentHTML('beforeend',h)</script>

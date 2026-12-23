@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shumi Atelier | Kendini daha çok sev</title>
+<meta name="description" content="Shumi Atelier: kendini daha çok sev. Çok yakında buradayız.">
+<meta name="theme-color" content="#F05324">
+<link rel="canonical" href="https://shumiatelier.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Shumi Atelier">
+<meta property="og:title" content="Shumi Atelier">
+<meta property="og:description" content="Kendini daha çok sev. Çok yakında buradayız.">
+<meta property="og:url" content="https://shumiatelier.com/">
+<meta property="og:image" content="https://shumiatelier.com/paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shumi logosu: kendini daha çok sev">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Open Sans";src:url(data:font/woff;base64,<!--YAZI-->) format("woff");font-weight:600;font-display:swap}
+:root{
+  --turuncu:#F05324;
+  /* logo genişliği; daire ve panel ölçüleri kimlik PDF'inin 3. sayfasındaki etiketten */
+  --w:min(80vw,860px,120vh);
+  --w:min(80vw,860px,120svh);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#fff;font:600 1rem/1.35 "Open Sans",system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;min-height:100vh;min-height:100svh;display:grid;place-content:center;overflow:hidden}
+/* panelin sağ kenarı dairenin merkezinden geçer */
+main::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(50% + var(--w)*.3439);background:var(--turuncu)}
+.blok{position:relative;width:var(--w)}
+.logo{position:relative;font-size:inherit}
+.daire{position:absolute;left:84.39%;top:51.53%;width:36.86%;aspect-ratio:1;border-radius:50%;background:var(--turuncu);transform:translate(-50%,-50%)}
+.logo svg{position:relative;display:block;width:100%;height:auto;fill:#fff;overflow:visible}
+p{margin-top:calc(var(--w)*.1 + 8px);font-size:clamp(1rem,max(var(--w)*.036,min(5.07vw,1.1875rem)),1.9rem);letter-spacing:-.005em}
+
+@media (prefers-reduced-motion:no-preference){
+  .h{animation:yuksel .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*70ms + 150ms)}
+  .daire{animation:buyu .7s cubic-bezier(.3,1.25,.5,1) .55s backwards}
+  .iz{stroke-dasharray:1 2;animation:ciz .85s cubic-bezier(.55,.05,.25,1) .85s backwards}
+  .nokta{animation:dus .75s 1.35s backwards}
+  .t{animation:belir .3s ease-out backwards;animation-delay:calc(var(--n)*32ms + 1.75s)}
+  p{animation:yuksel .7s cubic-bezier(.2,.8,.2,1) 2.3s backwards}
+  .zipla .nokta{animation:zipla .6s}
+}
+@keyframes yuksel{from{opacity:0;transform:translateY(12px)}}
+@keyframes belir{from{opacity:0}}
+@keyframes buyu{from{transform:translate(-50%,-50%) scale(0)}}
+@keyframes ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dus{
+  0%{opacity:0;transform:translateY(-19px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  25%{opacity:1}
+  50%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  70%{transform:translateY(-7px);animation-timing-function:cubic-bezier(.6,0,.8,.5)}
+  100%{transform:none}
+}
+@keyframes zipla{
+  0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  45%{transform:translateY(-12px);animation-timing-function:cubic-bezier(.6,0,.8,.5)}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="blok">
+    <h1 class="logo">
+      <span class="daire"></span>
+      <!--LOGO-->
+    </h1>
+    <p>Çok yakında buradayız.</p>
+  </div>
+</main>
+<script>
+(function(){
+  var l=document.querySelector('.logo'),g=l.querySelector('.gulus'),i=l.querySelector('.iz'),hazir=false;
+  // çizim bitince maske kalkar: logo birebir orijinal vektör olarak kalır
+  function bitir(){g.removeAttribute('mask');}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)bitir();
+  else i.addEventListener('animationend',bitir);
+  l.querySelector('.nokta').addEventListener('animationend',function(){hazir=true;l.classList.remove('zipla');});
+  function zipla(){if(hazir)l.classList.add('zipla');}
+  l.addEventListener('pointerenter',zipla);
+  l.addEventListener('click',zipla);
+})();
+</script>
+</body>
+</html>
