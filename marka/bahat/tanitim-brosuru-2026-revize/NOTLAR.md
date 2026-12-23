@@ -22,3 +22,5 @@ Ozan v1'i beğenmedi: kapak komple ChatGPT tasarımı olsun, iç sayfalarda eği
 - Kapak C (fotoğraf mozaiği) ve D (tek lobi fotoğrafı): promptlar `chatgpt/PROMPTLAR-v2.md`, ham görseller `chatgpt/kapak-C|D-ham.png`. Fotoğraflar ChatGPT'den; blok, başlık ve logo aynı ölçülerle vektör.
 - Deneme kulübü sayfası özgün AI dosyasından vektör ve kendi CMYK'sıyla birebir ("120'DEN" binmesi dahil).
 - Üretim: `kaynak/uret2.py C`, sonra `kaynak/cmyk2.py C` (D için D). v1 çıktıları `cikti/eski-v1/`.
+
+**23 Aralık 2026:** Ozan kapak C'yi (mozaik) seçti, D silindi (git geçmişinde duruyor). 7. sınıf deneme sayısı 60+ yerine 40 oldu.

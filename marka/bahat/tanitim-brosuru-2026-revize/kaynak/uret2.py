@@ -34,7 +34,7 @@ s11=sayfa(T+2*P,TU,'11. SINIF','Maarif Model','11. sınıf, YKS temellerinin at�
  +'<div class="ser"><b>9–10. Sınıf<br>Maarif Deneme Kulübü</b><span>Sınav haftalarında Okula Destek çalışmaları<br>Deneme Sınavları<br>Sınav Notları</span></div>',sag=1)
 il=f'''<div class="alt"><div class="lg">{svg("logo-beyaz")}<img src="gorsel/vip.png"></div><i></i><div class="ad"><div class="tel">0535 339 75 02<u></u>0533 095 10 81</div><div class="iki"><div><b>Sultangazi</b><br>Cebeci Mah. Eski Edirne Asfaltı<br>No: 682 Kat: 3</div><div><b>Gaziosmanpaşa</b><br>Merkez Mah. Salih Paşa Cad.<br>No: 15 Novi Baazar AVM</div></div></div></div>'''
 s7=sayfa(T,KI,'7. SINIF','Okul Sınavlarına Hazırlık','7. sınıfta okul başarılarını doruğa çıkarırken, ortaokulun en önemli yılı olan LGS’ye güçlü bir altyapı hazırlıyoruz. Eğlenceli etkinlikler, kesintisiz soru çözümleri ve rehberlik desteğiyle her an yanınızdayız.',
- f('turuncu','grid-column:span 2')+SN()+t('<b>Haftasonu Sabah</b><br>Eğitim','i-saat')+MK()+BI()+KU()+f('alacati','')+KO()+t('Maarif ve 7. Sınıf Denemesi ile yılda <b>60+ Deneme</b>','i-deneme')+SO()+ET()+il,sol=1)
+ f('turuncu','grid-column:span 2')+SN()+t('<b>Haftasonu Sabah</b><br>Eğitim','i-saat')+MK()+BI()+KU()+f('alacati','')+KO()+t('Maarif ve 7. Sınıf Denemesi ile yılda<br><b>40 Deneme</b>','i-deneme')+SO()+ET()+il,sol=1)
 # Kapak: ChatGPT tasarımının ölçüleri (1024x1536 px) korunur; fotoğraf ondan, blok + başlık + logo vektör
 o_=130.5/937
 def kut(x0,y0,x1,y1,ek='',ic=''): return f'<div style="position:absolute;left:{9+(x0-44)*o_:.2f}mm;top:{206-(1484-y0)*o_:.2f}mm;width:{(x1-x0)*o_:.2f}mm;height:{(y1-y0)*o_:.2f}mm;{ek}">{ic}</div>'
