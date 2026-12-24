@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takip Prime ana sayfa tasarımı</title>
+<meta name="claude:search" content="Takip Prime eğitim kurumunun ana sayfa tasarım önerisi. Koçluk, özel ders, 8 kişilik sınıflar ve haftalık takip bölümleri, tıklanabilir haftalık plan ve ön kayıt formu içerir. Beyaz zemin, lacivert ve altın renkler, büyük öğrenci fotoğrafları.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--l:#152E4C;--l2:#1F4168;--a:#D4AC3A;--a2:#F3C94F;--k:#F6F3EA;--g:#51606F;--c:#E3E6EA}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--l);font:17px/1.6 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,5.7vw,80px);font-weight:800;line-height:1.02}h2{font-size:clamp(31px,3.9vw,52px);font-weight:800}h3{font-size:24px;font-weight:700}
+p{margin:0}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}section{padding-block:clamp(72px,8.5vw,124px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--a2);color:var(--l);font-weight:700;text-decoration:none;border:0;font-size:17px;font-family:inherit;cursor:pointer;transition:.2s}
+.b:hover{background:var(--l);color:#fff}.b.i{background:none;box-shadow:inset 0 0 0 2px var(--l)}.b.i:hover{background:var(--l)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+/* ust */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--c)}
+header .w{display:flex;align-items:center;gap:28px;height:84px}
+.logo{display:block;flex:none;width:214px}.logo svg{display:block;width:100%;height:auto}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600}
+nav>a,nav>div>button{display:flex;align-items:center;gap:7px;height:46px;padding:0 13px;border-radius:10px;text-decoration:none;background:none;border:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+nav>a:not(.b):hover,nav>div>button:hover,.ac>button{background:var(--k)}
+nav .b{min-height:48px;height:48px;padding:0 22px;border-radius:12px;margin-left:10px}nav>a.b:hover{background:var(--l)}
+nav>div>button svg{width:11px;transition:.2s}.ac>button svg{transform:rotate(180deg)}
+.pan{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--c);box-shadow:0 30px 40px -24px #152e4c40;visibility:hidden;opacity:0;transform:translateY(-8px);transition:.2s}
+.ac .pan{visibility:visible;opacity:1;transform:none}
+.pan .w{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;height:auto;padding-block:26px 32px}
+.pan a{text-decoration:none;display:block}.pan span{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:13px}.pan img{transition:.5s}.pan a:hover img{transform:scale(1.06)}
+.pan b{display:block;font:700 18px Montserrat,Arial,sans-serif}.pan small{font-size:15px;color:var(--g);font-weight:500}
+.ham{display:none}
+/* acilis */
+.acilis{padding:46px 0 0;overflow:clip}.acilis .w{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.acilis p{font-size:20px;color:var(--g);max-width:31em;margin:24px 0 34px}.dg{display:flex;gap:12px;flex-wrap:wrap}
+.vaad{display:flex;gap:30px;margin-top:46px;padding-top:26px;border-top:1px solid var(--c);flex-wrap:wrap}.vaad div{font-size:16px;color:var(--g);line-height:1.35}.vaad b{display:block;font:800 30px Montserrat,Arial,sans-serif;color:var(--l);letter-spacing:-.02em}
+.sah{position:relative;height:640px}
+.sah i{position:absolute;inset:88px 0 0 0;background:var(--l);border-radius:32px 32px 0 0;overflow:hidden}
+.sah i svg{position:absolute;width:560px;right:-120px;top:-60px;opacity:.13}
+.sah>img{position:absolute;bottom:0;left:49%;transform:translateX(-50%);height:100%;width:auto;max-width:none}
+.krt{position:absolute;background:#fff;border-radius:18px;box-shadow:0 18px 44px -12px #0b1b2f66;padding:17px 19px;font-size:15px;line-height:1.35}
+.k1{left:-34px;bottom:44px;width:252px}.k1 b{font:700 16px Montserrat,Arial,sans-serif;display:flex;justify-content:space-between;margin-bottom:9px}.k1 b small{font:500 13px Figtree,Arial,sans-serif;color:var(--g)}
+.k1 div{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--c)}.k1 u{flex:none;width:19px;height:19px;border-radius:6px;box-shadow:inset 0 0 0 2px #c3cad2}.k1 .ok{background:var(--a2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19' fill='none' stroke='%23152E4C' stroke-width='2.4'%3E%3Cpath d='M5 9.8l3 3 6-6.4'/%3E%3C/svg%3E");box-shadow:none}
+/* serit */
+.serit{background:var(--a2);overflow:hidden;font:700 21px Montserrat,Arial,sans-serif;padding:19px 0;white-space:nowrap}
+.serit div{display:inline-flex;animation:k 36s linear infinite}.serit span{padding-right:54px;position:relative}.serit span::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;background:var(--l);transform:translateY(-50%) rotate(45deg)}
+@keyframes k{to{transform:translateX(-50%)}}
+/* hizmet */
+.bas{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 60px;align-items:end;margin-bottom:48px}.bas p{color:var(--g);font-size:19px}
+.hiz{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.hiz a{position:relative;grid-column:span 7;height:430px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;display:flex;align-items:flex-end}.hiz a.d{grid-column:span 5}
+.hiz img{position:absolute;inset:0;transition:.7s}.hiz a:hover img{transform:scale(1.04)}.hiz a::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#152e4c00,#0f2440f2 72%)}
+.hiz div{position:relative;z-index:1;padding:32px;width:100%}.hiz h3{font-size:30px;font-weight:800}.hiz p{margin:9px 0 16px;max-width:33em;line-height:1.5}.hiz span{font-weight:700;color:var(--a2);display:inline-flex;gap:9px;align-items:center}.hiz span svg{width:18px;transition:.2s}.hiz a:hover span svg{transform:translateX(5px)}
+/* hafta */
+.hafta{background:var(--l);color:#fff}.hafta .bas p{color:#c9d3df}
+.hf{display:grid;grid-template-columns:1fr 1.12fr;gap:56px}
+.hf button{display:flex;gap:20px;align-items:center;width:100%;min-height:88px;text-align:left;background:none;border:0;border-top:1px solid #ffffff2b;color:#c9d3df;font:600 21px Montserrat,Arial,sans-serif;cursor:pointer;padding:0 20px;transition:.2s}
+.hf button:last-child{border-bottom:1px solid #ffffff2b}.hf button small{font:500 16px Figtree,Arial,sans-serif;width:70px;flex:none}.hf button:hover{color:#fff}
+.hf button[aria-selected=true]{background:var(--a2);color:var(--l);border-color:var(--a2);border-radius:14px}
+.gor{position:relative;border-radius:26px;overflow:hidden;min-height:440px}.gor img{position:absolute;inset:0;opacity:0;transition:opacity .4s}.gor img.v{opacity:1}
+.gor div{position:absolute;left:22px;right:22px;bottom:22px;background:#fff;color:var(--l);border-radius:18px;padding:22px 24px}.gor h3{font-size:21px;margin-bottom:6px}.gor p{color:var(--g)}
+/* kadro */
+.kad .w{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+.res{position:relative;padding:0 0 74px 0}.res>span{display:block;border-radius:26px;overflow:hidden}.res>span:first-child{width:84%;aspect-ratio:1.12}.res>span:nth-child(2){position:absolute;right:0;bottom:0;width:43%;aspect-ratio:.82;border:10px solid #fff;border-radius:34px}
+.res>b{position:absolute;right:0;top:0;width:31%;aspect-ratio:1;background:var(--a2);border-radius:26px;display:grid;place-content:center;text-align:center;font:800 clamp(38px,5vw,66px)/1 Montserrat,Arial,sans-serif;margin-right:-1px}.res>b small{display:block;font:700 17px Figtree,Arial,sans-serif;margin-top:5px}
+.kad p{color:var(--g);font-size:19px;margin:22px 0}.kad ul{list-style:none;margin:0 0 32px;padding:0}.kad li{padding:15px 0;border-top:1px solid var(--c);font-weight:600}
+/* derece */
+.der{background:var(--k)}.dz{display:grid;grid-template-columns:repeat(5,1fr);gap:0}.dz div{padding:6px 0 6px 26px;border-left:2px solid var(--a)}.dz b{display:block;font:800 clamp(50px,6.4vw,92px)/1 Montserrat,Arial,sans-serif;letter-spacing:-.05em}.dz span{font-weight:600}.dz small{display:block;color:var(--g);font-size:16px}
+/* form */
+.kyt{padding-bottom:0}.kt{background:var(--a2);border-radius:34px;display:grid;grid-template-columns:.86fr 1.14fr;position:relative;margin-top:60px}
+.kt .o{position:relative}.kt .o img{position:absolute;bottom:0;left:50%;transform:translateX(-47%);height:calc(100% + 60px);width:auto;max-width:none}
+.kt form{padding:60px 60px 60px 20px}.kt p{font-size:19px;margin:14px 0 28px}.al{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600;font-size:16px;display:block}input,select{display:block;width:100%;height:54px;margin-top:6px;border:0;border-radius:12px;background:#fff;padding:0 16px;font:500 17px Figtree,Arial,sans-serif;color:var(--l)}select{appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23152E4C' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 18px center/12px no-repeat}
+.kt .b{background:var(--l);color:#fff;margin-top:22px}.kt .b:hover{background:#0c1d33}.kt output{display:block;font-weight:600;margin-top:14px;min-height:1.6em}
+/* blog */
+.bl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.bl span{display:block;aspect-ratio:1.45;border-radius:22px;overflow:hidden;margin-bottom:20px}.bl p{color:var(--g);margin-top:9px}
+footer{background:var(--l);color:#c9d3df;padding:72px 0 34px}footer .w{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}footer b{display:block;color:#fff;font:700 18px Montserrat,Arial,sans-serif;margin-bottom:12px}footer a{display:block;text-decoration:none;padding:5px 0}footer a:hover{color:#fff}
+footer .son{grid-column:1/-1;border-top:1px solid #ffffff2b;padding-top:24px;font-size:15px}
+.mb{display:none}
+@media(min-width:1021px){.jh .gz{opacity:0;transform:translateY(26px)}.jh .gz.g{opacity:1;transform:none;transition:.7s cubic-bezier(.2,.7,.2,1)}}
+@media(max-width:1020px){
+header .w{height:70px}.logo{width:176px}.ham{display:flex;align-items:center;justify-content:center;margin-left:auto;width:48px;height:48px;border:0;border-radius:12px;background:var(--k);cursor:pointer}.ham svg{width:24px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 20px 26px;max-height:calc(100dvh - 70px);overflow:auto;border-bottom:1px solid var(--c)}nav.g{display:flex}
+nav>a,nav>div>button{width:100%;height:54px;padding:0 6px;font-size:18px;border-bottom:1px solid var(--c)!important;border-radius:0;justify-content:space-between}nav .b{margin:16px 0 0;height:54px;justify-content:center;border:0!important;border-radius:14px}
+.pan{position:static;display:none;box-shadow:none;border:0;visibility:visible;opacity:1;transform:none}.ac .pan{display:block}.pan .w{width:100%;grid-template-columns:1fr 1fr;gap:16px;padding-block:16px 20px}.pan b{font-size:16px}.pan small{display:none}.pan span{margin-bottom:8px}
+.acilis{padding-top:34px}.acilis .w,.bas,.hf,.kad .w{grid-template-columns:1fr}.bas{gap:16px;margin-bottom:32px}.acilis p{font-size:18px;margin:18px 0 26px}.vaad{margin-top:30px;gap:20px}.vaad div{flex:1;font-size:14px}.vaad b{font-size:24px}
+.sah{height:min(520px,118vw)}.sah i{inset:60px 0 0}.k1{left:10px;bottom:16px;width:214px;padding:13px 15px;font-size:14px}.k1 b{font-size:14.5px}
+.hiz{gap:16px}.hiz a,.hiz a.d{grid-column:1/-1;height:370px}.hiz div{padding:24px}.hiz h3{font-size:26px}
+.hf{gap:24px}.hf button{min-height:66px;font-size:17px;padding:0 14px;gap:10px}.hf button small{width:62px;font-size:15px}.gor{min-height:430px}
+.kad .w{gap:36px}.dz{grid-template-columns:1fr 1fr;gap:30px 0}
+.kt{grid-template-columns:1fr;width:100%;border-radius:0}.kt form{padding:44px 20px 0}.kt .o{order:2;height:330px;margin-top:26px;overflow:hidden}.kt .o img{height:480px;bottom:auto;top:0}
+.bl{grid-template-columns:1fr}footer{padding-bottom:104px}footer .w{grid-template-columns:1fr 1fr}footer .w>div:first-child{grid-column:1/-1}
+.mb{position:fixed;z-index:19;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:9px 12px;background:#fff;box-shadow:0 -8px 26px #152e4c26}.mb a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;background:var(--k)}.mb a:last-child{background:var(--a2)}
+}
+@media(max-width:520px){.al{grid-template-columns:1fr}.dg .b{flex:1;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.jh .gz{opacity:1!important;transform:none!important}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#ust" aria-label="Takip Prime">@@LOGO@@</a>
+<button class="ham" id="ham" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="nav"><a href="#kadro">Hakkımızda</a>
+<div id="em"><button aria-expanded="false">Eğitim Modelimiz <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 1.5l5 5 5-5"/></svg></button>
+<div class="pan"><div class="w">
+<a href="#kocluk"><span><img data-f="kocluk" alt=""></span><b>Koçluk</b><small>Hedef, plan ve düzenli görüşme</small></a>
+<a href="#ozel-ders"><span><img data-f="ozel-ders" alt=""></span><b>Özel ders</b><small>Eksik neredeyse oradan başlar</small></a>
+<a href="#sinif"><span><img data-f="sinif" alt=""></span><b>8 kişilik sınıflar</b><small>Arka sırası olmayan sınıf</small></a>
+<a href="#hafta"><span><img data-f="calisma" alt=""></span><b>Haftalık takip</b><small>Beş adımda bir hafta</small></a>
+</div></div></div>
+<a href="#basari">Başarılarımız</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a><a class="b" href="#on-kayit">Ön Kayıt</a></nav></div></header>
+<main id="ust">
+<section class="acilis"><div class="w"><div><h1>Takip bizim işimiz.</h1><p>Koçluk, özel ders ve 8 kişilik sınıflarla her öğrencinin çalışmasını hafta hafta izliyoruz.</p>
+<div class="dg"><a class="b" href="#on-kayit">Ön Kayıt</a><a class="b i" href="#model">Eğitim modelimiz</a></div>
+<div class="vaad"><div><b>8 kişi</b>en kalabalık sınıfımız</div><div><b>1 plan</b>her öğrenciye özel</div><div><b>Her hafta</b>deneme ve değerlendirme</div></div></div>
+<div class="sah"><i>@@AMBLEM@@</i><img data-f="ogrenci-1" alt="Sarı sırt çantalı, defterlerini tutan gülümseyen öğrenci">
+<div class="krt k1"><b>Bu hafta <small>örnek plan</small></b><div><u class="ok"></u>Matematik tekrarı</div><div><u class="ok"></u>Fizik özel ders</div><div><u></u>Haftalık deneme</div></div></div></div></section>
+<div class="serit" aria-hidden="true"><div id="srt"></div></div>
+<section id="model"><div class="w"><div class="bas gz"><h2>Her öğrencinin yolu aynı değil.</h2><p>Kimi düzenli bir plana, kimi birebir desteğe, kimi küçük bir sınıfın temposuna ihtiyaç duyar. Önce tanır, sonra birlikte karar veririz.</p></div>
+<div class="hiz">
+<a class="gz" id="kocluk" href="#on-kayit" data-h="Koçluk"><img data-f="kocluk" alt="Koçuyla görüşen öğrenci"><div><h3>Koçluk</h3><p>Hedef, haftalık program ve düzenli görüşme. Öğrenci ne çalışacağını her hafta bilir.</p><span>Koçluk için başvur <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></div></a>
+<a class="gz d" id="ozel-ders" href="#on-kayit" data-h="Özel ders"><img data-f="ozel-ders" alt="Birebir ders çalışan öğretmen ve öğrenci" style="object-position:62% 50%"><div><h3>Özel ders</h3><p>Eksik olduğu konuda, kendi hızında, birebir ders.</p><span>Özel ders için başvur <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></div></a>
+<a class="gz d" id="sinif" href="#on-kayit" data-h="8 kişilik sınıf"><img data-f="sinif" alt="Öğrencisinin yanında duran öğretmen" style="object-position:45% 50%"><div><h3>8 kişilik sınıflar</h3><p>Arka sırası olmayan, herkesin soru sorabildiği sınıflar.</p><span>Sınıflar için başvur <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></div></a>
+<a class="gz" href="#hafta"><img data-f="calisma" alt="Masasında çalışan öğrenci"><div><h3>Haftalık takip</h3><p>Hedef, tekrar, deneme, etüt ve görüşme. Hiçbir hafta boş geçmez.</p><span>Bir haftayı gör <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 7h15M10 1l6 6-6 6"/></svg></span></div></a></div></div></section>
+<section class="hafta" id="hafta"><div class="w"><div class="bas gz"><h2>Takip’te bir hafta</h2><p>Beş adım, her hafta yeniden. Adımlara dokunun, haftanın nasıl geçtiğini görün.</p></div>
+<div class="hf gz"><div role="tablist" aria-label="Haftanın adımları" id="tab"></div><div class="gor" role="tabpanel" aria-live="polite">
+<img class="v" data-f="kocluk" alt=""><img data-f="odak" alt=""><img data-f="sinif" alt=""><img data-f="ozel-ders" alt=""><img data-f="plan" alt=""><div><h3 id="gb"></h3><p id="gm"></p></div></div></div></div></section>
+<section class="kad" id="kadro"><div class="w"><div class="res gz"><span><img data-f="kadro" alt="Öğrencileriyle ders işleyen öğretmen"></span><span><img data-f="ogretmen" alt="Gülümseyen öğretmen"></span><b>12<small>yıldır aynı kadro</small></b></div>
+<div class="gz"><h2>Her yıl yeni bir öğretmene alışmak yok.</h2><p>Öğrenci bir yıl boyunca aynı öğretmenlerle ilerler. Öğretmenlerimiz de birbirini ve öğrenciyi tanıyarak çalışır.</p><ul><li>Öğrencinin ne çalıştığını görürüz</li><li>Denemede nerede takıldığını buluruz</li><li>Sıradaki adımını birlikte belirleriz</li></ul><a class="b" href="#on-kayit">Bizimle tanışın</a></div></div></section>
+<section class="der" id="basari"><div class="w"><div class="bas gz"><h2>Türkiye derecelerimiz</h2><p>Geleceği şekillendiren başarı hikâyeleri yazıyoruz. İşte ilk 100’e giren öğrencilerimiz.</p></div>
+<div class="dz gz"><div><b>30.</b><span>Türkiye derecesi</span><small>2018</small></div><div><b>37.</b><span>Türkiye derecesi</span><small>2016</small></div><div><b>52.</b><span>Türkiye derecesi</span><small>2017</small></div><div><b>61.</b><span>Türkiye derecesi</span><small>2017</small></div><div><b>97.</b><span>Türkiye derecesi</span><small>2018</small></div></div></div></section>
+<section class="kyt" id="on-kayit"><div class="w kt"><div class="o"><img data-f="ogrenci-2" alt="Elinde telefon ve kitaplarla gülümseyen öğrenci"></div>
+<form id="form"><h2>Tanışalım.</h2><p>Bilgilerinizi bırakın, sizi arayalım. Öğrencinin ihtiyacını birlikte konuşalım.</p>
+<div class="al"><label>Öğrenci adı soyadı<input id="f-ogr" required></label><label>Veli telefonu<input id="f-tel" type="tel" inputmode="tel" required></label><label>Sınıf<select id="f-sin"><option>9. sınıf<option>10. sınıf<option>11. sınıf<option>12. sınıf<option>Mezun</select></label><label>İlgilendiği hizmet<select id="f-hiz"><option>Kararsızım<option>Koçluk<option>Özel ders<option>8 kişilik sınıf</select></label></div>
+<button class="b">Beni arayın</button><output id="snc"></output></form></div></section>
+<section id="blog"><div class="w"><div class="bas gz"><h2>Öğrenci ve veliye kısa yazılar</h2><p>En çok sorulan konularda, birkaç dakikada okunan yazılar.</p></div>
+<div class="bl gz"><article><span><img data-f="ozel-ders" alt="" style="object-position:50% 40%"></span><h3>Özel ders mi, küçük sınıf mı?</h3><p>İki seçeneğin hangi öğrenciye uyduğunu nasıl anlarsınız?</p></article><article><span><img data-f="plan" alt=""></span><h3>Deneme sonucu nasıl okunur?</h3><p>Net sayısının ötesinde konu ve hata analizi.</p></article><article><span><img data-f="odak" alt=""></span><h3>Verimli tekrar nasıl yapılır?</h3><p>Haftalık tekrar düzeni ve not tutma.</p></article></div></div></section></main>
+<footer id="iletisim"><div class="w"><div><div class="logo" style="margin-bottom:18px">@@LOGOK@@</div>Koçluk, özel ders ve 8 kişilik sınıflar.</div><div><b>Eğitim modelimiz</b><a href="#kocluk">Koçluk</a><a href="#ozel-ders">Özel ders</a><a href="#sinif">8 kişilik sınıflar</a><a href="#hafta">Haftalık takip</a></div><div><b>Kurum</b><a href="#kadro">Hakkımızda</a><a href="#basari">Başarılarımız</a><a href="#blog">Blog</a><a href="#on-kayit">Ön Kayıt</a></div><div><b>İletişim</b>Yeni adres ve telefon<br>yakında burada.<br>takipprime.com</div>
+<div class="son">Tasarım önerisi. Fotoğraflar geçicidir; kadro yılı, dereceler ve iletişim bilgileri kurum onayından sonra kesinleşir.</div></div></footer>
+<div class="mb"><a href="#iletisim">Ara</a><a href="#iletisim">WhatsApp</a><a href="#on-kayit">Ön Kayıt</a></div>
+<script>{
+const $=i=>document.getElementById(i),H=[['1. adım','Haftalık hedef','Koçla birlikte haftanın konu ve soru hedefi belirlenir.'],['2. adım','Haftalık tekrar','Önceki haftanın konuları kısa tekrarlarla pekiştirilir.'],['3. adım','Haftalık deneme','Gelişim her hafta aynı düzenle ölçülür.'],['4. adım','Birebir etüt','Denemede çıkan eksikler öğretmenle kapatılır.'],['5. adım','Koçluk görüşmesi','Hafta değerlendirilir, yeni plan hazırlanır.']];
+$('srt').innerHTML=Array(6).fill(['Koçluk','Özel ders','8 kişilik sınıflar','Haftalık deneme','Birebir etüt']).flat().map(x=>`<span>${x}</span>`).join('');
+$('tab').innerHTML=H.map((h,i)=>`<button role="tab" id="t${i}"><small>${h[0]}</small>${h[1]}</button>`).join('');
+const G=document.querySelectorAll('.gor img'),sec=n=>{H.forEach((h,i)=>{$('t'+i).setAttribute('aria-selected',i===n);G[i].classList.toggle('v',i===n)});$('gb').textContent=H[n][1];$('gm').textContent=H[n][2]};
+H.forEach((h,i)=>$('t'+i).onclick=()=>sec(i));sec(0);
+const em=$('em'),eb=em.querySelector('button'),nav=$('nav'),ham=$('ham'),gen=matchMedia('(min-width:1021px)'),ac=v=>{em.classList.toggle('ac',v);eb.setAttribute('aria-expanded',v)},men=v=>{nav.classList.toggle('g',v);ham.setAttribute('aria-expanded',v)};
+eb.onclick=e=>ac(gen.matches&&e.detail?true:!em.classList.contains('ac'));em.onmouseenter=()=>gen.matches&&ac(true);em.onmouseleave=()=>gen.matches&&ac(false);
+ham.onclick=()=>men(!nav.classList.contains('g'));nav.addEventListener('click',e=>{if(e.target.closest('a')){ac(false);men(false)}});addEventListener('keydown',e=>{if(e.key==='Escape'){ac(false);men(false)}});
+document.querySelectorAll('[data-h]').forEach(a=>a.addEventListener('click',()=>$('f-hiz').value=a.dataset.h));
+$('form').onsubmit=e=>{e.preventDefault();$('snc').textContent='Bu bir tasarım örneği, bilgiler gönderilmedi.'};
+document.documentElement.classList.add('jh');const go=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){x.target.classList.add('g');go.unobserve(x.target)}}),{rootMargin:'0px 0px -8%'});document.querySelectorAll('.gz').forEach(x=>go.observe(x));
+}</script></body></html>
