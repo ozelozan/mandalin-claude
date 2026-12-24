@@ -1,0 +1,12 @@
+{
+  "_not": "Her yıl yalnızca bu dosya değişir; manşet, bursluluk sayfası, form ve geri sayım buradan beslenir. bitis tarihinde duyuru kendiliğinden kapanır.",
+  "yil": 2027,
+  "tarih": "9-10 Ocak",
+  "gunler": [["9 Ocak", "Cumartesi"], ["10 Ocak", "Pazar"]],
+  "seanslar": ["10.00", "14.00", "17.00"],
+  "siniflar": ["9. sınıf", "10. sınıf", "11. sınıf"],
+  "kontenjan": 50,
+  "burs": "%100’e varan",
+  "baslangic": "2027-01-09T10:00:00+03:00",
+  "bitis": "2027-01-11T00:00:00+03:00"
+}
