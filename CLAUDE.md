@@ -22,6 +22,7 @@
 - `marka/GOP Fen Bilimleri/sosyal-medya-seri-1-aralik-2026/` — bursluluk öncesi 4 post (Maarif Deneme Kulübü, 5-6-7 kayıt, 1,5 yıllık kurs, 2028 LGS), hardal-krem-kömür sırası, `kaynak/build.js`.
 - `marka/GOP Fen Bilimleri/bursluluk-2027-ocak/brosur-a5/` — bursluluk A5 önlü arkalı broşür (2 mm taşma), arka yüzde şube fotoğrafları + online başvuru karekodu, `kaynak/brosur.js`.
 - `marka/GOP Fen Bilimleri/bursluluk-2027-ocak/odul-postu/` — bursluluk ödül postu (kulaklık / karaoke hediye), ChatGPT zemin hardal-krem-kömür seçenekleri + vektör logo bandı, `kaynak/zemin.py` + `kaynak/build.js`.
+- `marka/GOP Fen Bilimleri/bursluluk-2027-ocak/branda-afis/` — bursluluk 160×90 cm yatay branda + 70×90 cm karekodlu afiş (2 mm taşma), gerçek ölçü vektör yazılı PDF; `kaynak/zemin.py` + `build.js` + `bitir.py`.
 - `marka/yds academy/bursluluk-2027-ocak/brosur-a5/` — YDS Academy Gaziosmanpaşa bursluluk A5 broşürü, GOP broşürüyle aynı düzen (sarı-siyah); ön yüz Ozan'ın görselinden `kaynak/on_a5.py`, arka `kaynak/brosur.js`.
 - `marka/GOP Fen Bilimleri/maarif-premium-lig-brosur-a5/` — Maarif Deneme Kulübü (ön, posttan A5 uyarlama `kaynak/on.js`) + LGS Premium Lig (arka, Ozan'ın AI dosyası vektör, `kaynak/brosur.py`) A5 broşür, 2 mm taşma.
 - `marka/GOP Fen Bilimleri/karton-dosya/` — cepli karton dosya dış yüz baskısı (örnek şablonun bıçağı birebir, 463×395 mm, vektör), Instagram karekodlu, `kaynak/karton.js`.
