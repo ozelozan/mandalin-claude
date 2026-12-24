@@ -34,11 +34,11 @@ const W1 = 73, W2 = 31.5;
 const odul = (ic, w, g, pad, st = '') => `<div class="b" id="odul" style="background:#140B09;border:${ic * .035}cm solid ${H};border-radius:${ic * .16}cm;padding:${pad}cm ${pad * 1.1}cm;display:flex;align-items:center;justify-content:space-between;${st}">${hediye(ic)}<div style="display:flex;flex-direction:column;gap:${g}cm">${fit(w, 'SINAVA KATILAN HERKESE HEDİYE', `color:${H}`)}${fit(w, 'BLUETOOTH KULAKLIK')}${fit(w, '<span style="font-weight:800">veya</span> KARAOKE MÜZİK SİSTEMİ')}</div></div>`;
 const J = {
   branda: { w: 160, h: 90, cut: 0, html: `<img id="bg" src="${F('girdi/zemin-branda.jpg')}">
-${kol(79, 7, W1, 59.4, `${LOGO(34)}
+${kol(79, 7, W1, 59.4, `${LOGO(47)}
 <div class="b">${fit(W1, 'TANIŞMA VE BURSLULUK SINAVI')}</div>
-<div class="b kut" style="padding:1.9cm 0">${fit(W1 * .93, '5, 6, 7. SINIFLAR')}</div>
+<div class="b kut" style="padding:1.5cm 0">${fit(W1 * .93, '5, 6, 7. SINIFLAR')}</div>
 <div class="b">${fit(W1, `16-17 <span style="color:${H}">OCAK</span>`)}</div>
-${odul(10, 55, 1.4, 1.7)}`)}
+${odul(10, 55, 1.4, 1.4)}`)}
 ${iletisim({ h: 21, x: 8, alt: 2.4, i: 9.5, g: 1.6, w1: 48, w2: 66 })}` },
   afis: { w: 70.4, h: 90.4, cut: .2, html: `<img id="bg" src="${F('girdi/zemin-afis.jpg')}">
 <div style="position:absolute;left:0;width:70.4cm;top:4.6cm">${LOGO(33)}</div>

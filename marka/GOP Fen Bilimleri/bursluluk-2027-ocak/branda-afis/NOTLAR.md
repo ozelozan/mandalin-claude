@@ -12,3 +12,6 @@
 
 ## v2 (24 Aralık)
 Ozan: "Sınıf seviyeleri, ödüller, tarih ön planda olsun". Sınıflar hardal kutuda, tarih en büyük yazı, ödüller çerçeveli kutuda büyük; "Tanışma ve Bursluluk Sınavı" tek satır üst başlık. Afişte karekod kutusu 9,8 cm. v1 önizlemeleri `cikti/alternatif/`.
+
+## v3 (24 Aralık)
+Brandada logo ~%40 büyütüldü (32 → 44 cm); yazı boyutları aynı, satır araları ve kutu içleri daraltıldı.
