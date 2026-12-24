@@ -17,3 +17,6 @@ $('yb').innerHTML=YB.map(y=>`<button>${y[0]}</button>`).join('');Q('button',$('y
 Q('#flt button').forEach(b=>b.onclick=()=>{Q('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));Q('#glr figure').forEach(f=>f.hidden=b.textContent!=='Tümü'&&f.dataset.g!==b.textContent)});
 // sınava kalan gün; bitince başvuru kapanır (tarihler sinav.json'dan)
 {const g=Math.ceil((new Date('@@BAS@@')-Date.now())/864e5),bit=new Date()>=new Date('@@BITIS@@');$('say').innerHTML=bit?'':g>0?`<div><b>${g} gün</b>sınava kaldı</div>`:'<div><b>Bugün</b>sınav günü</div>';if(bit){Q('.acik').forEach(x=>x.hidden=true);Q('.bitti').forEach(x=>x.hidden=false)}}
+// Google haritası; yüklenemeyen yerde alttaki kendi haritamız görünür
+{const G='https://maps.google.com/maps?hl=tr&z=16&output=embed&q='+encodeURIComponent('Karat Bakırköy, General Kani Elitez Sokak No:1, Bakırköy');document.addEventListener('securitypolicyviolation',e=>{if(/frame|child|default/.test(e.effectiveDirective))Q('[data-gm] iframe').forEach(x=>x.remove())});
+if(navigator.onLine)Q('[data-gm]').forEach(k=>{const f=document.createElement('iframe');f.title='Takip Prime konumu, Google Haritalar';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;f.src=G;k.append(f)})}
