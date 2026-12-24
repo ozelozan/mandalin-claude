@@ -20,7 +20,7 @@
 - [ ] Çerez izin penceresi; ölçüm ve harita çerezleri izne bağlanacak
 - [ ] Google İşletme profili ("Takip Özel Öğretim Kursu", Ozan yönetici):
   - [x] 24 Aralık: adres ve birincil telefon (0543 608 57 37) yenilendi, Google incelemesine girdi; yayına yansıdı mı bak
-  - [ ] Ad: Takip Prime (yeni tabela asılınca, tabelayla aynı olmalı)
+  - [ ] **Ad değişecek (Ozan kararı, 24 Aralık):** "Takip Özel Öğretim Kursu" → "Takip Prime". Yeni tabela asılınca yapılır, ad tabelayla aynı olmalı; Google yeniden doğrulama isteyebilir, 26 Aralık'ta tabela varsa fotoğrafı çekilsin. Kaydetmeden önce Ozan'a sor
   - [ ] Site: takipprime.com (site yayına alınınca)
   - [ ] Ek numaralar 0532 657 49 96 ve (0212) 570 48 68 kalsın mı, kurumdan sor. Google'ın eklediği sohbet bağlantısı eski numaraya (0532 367 39 93) gidiyor
   - [ ] Saatler, fotoğraflar, açıklamadaki "11 yıl" ifadesi (site 12 yıl diyor), ilgisiz görünen LinkedIn bağlantısı
