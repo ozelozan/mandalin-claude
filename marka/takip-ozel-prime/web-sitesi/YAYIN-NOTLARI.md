@@ -35,3 +35,9 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 - [ ] Yeni site açıldıktan SONRA `kaynak/eski-site-yonlendirme.htaccess` eski siteye konacak
 - [ ] Kadro ve galeri gerçek içerikle dolunca `index:false` satırları silinecek
 - Mandalin imzası standardı: `marka/mandalin-ajans/site-imzasi/`
+
+## Sıradaki adımlar (24 Aralık akşamı, Ozan)
+- Önce her şey tamamlanacak, 25 Aralık'ta birlikte incelenecek; kuruma sunum için test yayını **mandalinajans.com/takipprime** adresinde açılacak (yüklemeden önce Ozan'ın onayı).
+- Test yayını için site alt klasörde çalışacak biçimde üretilmeli (şu an bağlantılar `/assets/` gibi kökten başlıyor) ve Google'a kapalı kalmalı.
+- [ ] Form bildirimi: başvuru panele kaydolur, kuruma anında haber gider. Öneri Telegram + e-posta (kanal kararı bekliyor). Turhost'ta PHP mail() iletileri sessizce düşürüyor, e-posta SMTP ile gönderilmeli. Bildirime öğrencinin kişisel bilgisi yazılmasın, panel bağlantısı yeterli.
+- [ ] Alan adı bağlanırken PHP 8.3 veya üstü seçilecek.
