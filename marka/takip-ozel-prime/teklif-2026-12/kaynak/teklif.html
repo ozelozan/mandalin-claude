@@ -12,6 +12,7 @@
   .sayfa { width:1240px; height:1754px; padding:80px 88px 0; position:relative; display:flex; flex-direction:column; }
   .rw { font-family:Rockwell, "RW", "Roboto Slab", serif; }
 
+  .sayfa > * { flex-shrink:0; }
   /* üst */
   .ust { display:flex; justify-content:space-between; align-items:flex-start; }
   .ust img { width:150px; height:auto; display:block; }
@@ -30,6 +31,10 @@
   .rozet .k { font-size:14px; letter-spacing:2px; color:var(--gri); text-transform:uppercase; font-weight:600; }
   .rozet .v { font-size:30px; color:var(--mor); font-weight:700; margin-top:6px; }
 
+  .cekim { margin-top:40px; border:2px solid var(--tur); background:#FFF6E8; border-radius:18px; padding:24px 34px; display:flex; align-items:center; gap:28px; }
+  .cekim .ck { background:var(--tur); color:#fff; font-size:16px; font-weight:700; padding:9px 16px; border-radius:999px; white-space:nowrap; }
+  .cekim .ct { font-size:30px; font-weight:700; color:var(--mor); white-space:nowrap; }
+  .cekim .ca { font-size:19px; margin-left:auto; white-space:nowrap; }
   /* kalemler */
   .baslik { font-size:15px; letter-spacing:4px; color:var(--tur); font-weight:700; text-transform:uppercase; margin-top:40px; }
   .ana { margin-top:20px; border:2px solid var(--mor); border-radius:20px; overflow:hidden; }
@@ -39,21 +44,21 @@
   .ana .bas .fiyat { text-align:right; }
   .ana .bas .fiyat .t { font-size:40px; font-weight:700; color:#fff; }
   .ana .bas .fiyat .t small { font-size:20px; font-weight:400; opacity:.85; }
-  .ana ul { list-style:none; padding:26px 34px 28px; display:grid; grid-template-columns:1fr 1fr; gap:18px 36px; }
-  .ana li { font-size:19px; line-height:1.4; padding-left:30px; position:relative; }
+  .ana ul { list-style:none; padding:26px 34px 28px; display:grid; grid-template-columns:.88fr 1.12fr; gap:18px 24px; }
+  .ana li { font-size:18.5px; white-space:nowrap; line-height:1.4; padding-left:30px; position:relative; }
   .ana li::before { content:""; position:absolute; left:0; top:7px; width:14px; height:14px; border-radius:50%; background:var(--tur); }
   .ana li b { color:var(--mor); }
 
-  .kalemler { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:22px; }
+  .kalemler { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:22px; }
   .kart { border:1.5px solid var(--cizgi); border-radius:18px; padding:26px 26px 24px; background:var(--zemin); display:flex; flex-direction:column; }
   .kart .no { width:42px; height:42px; border-radius:50%; background:var(--tur); color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; }
-  .kart h3 { font-size:21px; white-space:nowrap; color:var(--mor); margin-top:18px; line-height:1.15; }
+  .kart h3 { font-size:24px; white-space:nowrap; color:var(--mor); line-height:1.15; }
   .kart p { font-size:16.5px; line-height:1.45; color:var(--gri); margin-top:10px; flex:1; }
   .kart p b { color:var(--metin); font-weight:600; }
   .kart .f { font-size:30px; font-weight:700; color:var(--metin); margin-top:18px; padding-top:16px; border-top:1.5px solid var(--cizgi); }
   .kart .f small { font-size:16px; font-weight:400; color:var(--gri); }
 
-  .sonra { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:var(--yesil); color:#fff; font-size:14.5px; font-weight:700; padding:8px 14px; border-radius:999px; }
+  .sonra { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin-top:14px; background:var(--yesil); color:#fff; font-size:14.5px; font-weight:700; padding:8px 14px; border-radius:999px; }
   .sonra::before { content:""; width:9px; height:9px; border-radius:50%; background:#fff; }
   .kart.y { border-color:var(--yesil); background:var(--yesilz); }
   .kart.y .no { background:var(--yesil); }
@@ -90,7 +95,7 @@
     <div class="belge">
       <div class="etiket">Reklam Ajansı Hizmet Teklifi</div>
       <h1 class="rw">Teklif Dosyası</h1>
-      <div class="alt">Tarih: 21 Aralık 2026 &nbsp;·&nbsp; Geçerlilik: 30 gün</div>
+      <div class="alt">Tarih: 23 Aralık 2026 &nbsp;·&nbsp; Geçerlilik: 30 gün</div>
     </div>
   </div>
   <div class="serit"></div>
@@ -102,8 +107,14 @@
     </div>
     <div class="rozet">
       <div class="k">Hizmet Süresi</div>
-      <div class="v rw">2 Ay</div>
+      <div class="v rw">1 Ay</div>
     </div>
+  </div>
+
+  <div class="cekim">
+    <div class="ck">Çekim Günü</div>
+    <div class="ct rw">26 Aralık Cumartesi, 13.00</div>
+    <div class="ca">Çekim için şubenizde olacağız.</div>
   </div>
 
   <div class="baslik">Hizmet Kalemleri</div>
@@ -117,32 +128,23 @@
       <div class="fiyat"><div class="t rw">20.000 TL <small>/ ay</small></div></div>
     </div>
     <ul>
-      <li><b>Ayda 1 çekim günü</b>; içeriğe göre her çekimde <b>2–3 içerik</b> çekimi</li>
+      <li><b>1 çekim günü</b>; içeriğe göre <b>2–3 içerik</b> çekimi</li>
       <li><b>Kurum içi video çekimi:</b> röportajlar ve kurum mekânı</li>
       <li>Röportaj ve mekân karelerinden <b>video kurgu (edit)</b></li>
       <li>Site asansörleri için <b>10–14 sn masaüstü video</b> çalışması</li>
       <li>Tüm içerikler <b>paylaşıma hazır</b> teslim</li>
-      <li>2 ay boyunca <b>sponsorlu reklam yönetimi</b> Mandalin Ajans'ta</li>
+      <li>1 ay boyunca <b>sponsorlu reklam yönetimi</b></li>
     </ul>
   </div>
 
   <div class="kalemler">
-    <div class="kart">
-      <div class="no">1</div>
-      <h3 class="rw">Logo Çalışması</h3>
-      <p>“Takip Özel Öğretim Kursu” kimliğinden <b>“Takip Özel Prime”</b> adına yeni marka logosu.</p>
-      <div class="f rw">5.000 TL <small>tek seferlik</small></div>
-      <div class="sonra" style="visibility:hidden">.</div>
-    </div>
     <div class="kart y">
-      <div class="no">2</div>
       <h3 class="rw">Web Sitesi Tasarımı</h3>
       <p>Sorun çıkaran WordPress sitesinin yerine <b>yeni, hızlı ve mobil uyumlu</b> web sitesi.</p>
       <div class="f rw">30.000 TL <small>tek seferlik</small></div>
       <div class="sonra">Site yayına alındıktan sonra tahsil</div>
     </div>
     <div class="kart y">
-      <div class="no">3</div>
       <h3 class="rw">Domain + Sunucu + SSL</h3>
       <p><b>takipprime.com</b> alan adı, yıllık sunucu barındırma ve SSL güvenlik sertifikası.</p>
       <div class="f rw">14.700 TL <small>/ yıl</small></div>
@@ -152,22 +154,21 @@
 
   <div class="ozet">
     <table>
-      <tr><td>Aylık Hizmet Paketi <span class="k">(2 ay × 20.000 TL)</span></td><td class="r">40.000 TL</td></tr>
-      <tr><td>Logo Çalışması</td><td class="r">5.000 TL</td></tr>
+      <tr><td>Aylık Hizmet Paketi <span class="k">(1 ay)</span></td><td class="r">20.000 TL</td></tr>
       <tr class="y"><td>Web Sitesi Tasarımı <span class="k">(yayın sonrası)</span></td><td class="r">30.000 TL</td></tr>
       <tr class="y"><td>Domain + Sunucu + SSL <span class="k">(1 yıl · yayın sonrası)</span></td><td class="r">14.700 TL</td></tr>
     </table>
     <div class="toplam">
-      <div class="k">2 Aylık Toplam</div>
-      <div class="v rw">89.700 TL</div>
-      <div class="a">Hizmet süresince: <b>45.000 TL</b> <span style="opacity:.8">(2 ay paket + logo)</span><br><span class="yy">Site yayına alındıktan sonra: 44.700 TL</span></div>
+      <div class="k">Genel Toplam</div>
+      <div class="v rw">64.700 TL</div>
+      <div class="a">Hizmet süresince: <b>20.000 TL</b> <span style="opacity:.8">(1 aylık paket)</span><br><span class="yy">Site yayına alındıktan sonra: 44.700 TL</span></div>
     </div>
   </div>
 
   <ul class="notlar">
     <li><b style="color:var(--yesil)">Web sitesi tasarımı ile domain + sunucu + SSL ücretleri, site yayına alındıktan sonra tahsil edilir.</b></li>
     <li>Sponsorlu reklamların harcama bütçesi hizmet bedeline dahil değildir; kurumla birlikte belirlenir.</li>
-    <li>Çekim günü ve içerik konuları her ay kurumla birlikte planlanır.</li>
+    <li>Çekilecek içeriklerin konuları kurumla birlikte planlanır.</li>
   </ul>
 
   <div class="alt-bant">
