@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Takip Prime ana sayfa tasarımı</title>
-<meta name="claude:search" content="Takip Prime eğitim kurumunun ana sayfa tasarım önerisi. Koçluk, özel ders, 8 kişilik sınıflar ve haftalık takip bölümleri, tıklanabilir haftalık plan ve ön kayıt formu içerir. Beyaz zemin, lacivert ve altın renkler, büyük öğrenci fotoğrafları.">
+<meta name="claude:search" content="Takip Prime eğitim kurumunun ana sayfa tasarım önerisi. Koçluk, özel ders, 8 kişilik sınıflar ve haftalık takip bölümleri, tıklanabilir haftalık plan ve bursluluk sınavı manşeti, konum haritası ve ön kayıt formu içerir. Beyaz zemin, lacivert ve altın renkler, büyük öğrenci fotoğrafları.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--l:#152E4C;--l2:#1F4168;--a:#D4AC3A;--a2:#F3C94F;--k:#F6F3EA;--g:#51606F;--c:#E3E6EA}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#fff;color:var(--l);font:17px/1.6 Figtree,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(42px,5.7vw,80px);font-weight:800;line-height:1.02}h2{font-size:clamp(31px,3.9vw,52px);font-weight:800}h3{font-size:24px;font-weight:700}
+h1,.h1{font-weight:800;line-height:1.02;font-size:clamp(42px,5.7vw,80px)}h2{font-size:clamp(31px,3.9vw,52px);font-weight:800}h3{font-size:24px;font-weight:700}
 p{margin:0}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
 .w{width:min(1240px,100% - 40px);margin-inline:auto}section{padding-block:clamp(72px,8.5vw,124px)}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--a2);color:var(--l);font-weight:700;text-decoration:none;border:0;font-size:17px;font-family:inherit;cursor:pointer;transition:.2s}
@@ -31,6 +31,11 @@ nav>div>button svg{width:11px;transition:.2s}.ac>button svg{transform:rotate(180
 .ham{display:none}
 /* acilis */
 .acilis{padding:46px 0 0;overflow:clip}.acilis .w{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.sly{display:grid;position:relative}.sl{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}.sl.v{visibility:visible;opacity:1}.sl .w>div:first-child{padding-bottom:56px}
+.sl .sah>img{transition:transform .7s cubic-bezier(.2,.7,.2,1);transform:translateX(-46%)}.sl.v .sah>img{transform:translateX(-50%)}
+.sec{position:absolute;left:max(20px,calc((100% - 1240px)/2));bottom:26px;display:flex;gap:22px}.sec button{background:none;border:0;border-top:4px solid var(--c);padding:10px 0 4px;width:150px;text-align:left;font:600 16px Figtree,Arial,sans-serif;color:var(--g);cursor:pointer;transition:.2s}.sec button:hover{color:var(--l)}.sec button[aria-pressed=true]{border-color:var(--a);color:var(--l)}
+.sah.alt>img{height:93%;left:44%}.sah.alt i{background:var(--a2)}.sah.alt i svg{opacity:.5}
+.k2{left:-34px;bottom:44px;padding:20px 24px;font-size:17px;font-weight:600}.k2 b{display:block;font:800 46px/1 Montserrat,Arial,sans-serif;letter-spacing:-.03em;margin-bottom:6px}
 .acilis p{font-size:20px;color:var(--g);max-width:31em;margin:24px 0 34px}.dg{display:flex;gap:12px;flex-wrap:wrap}
 .vaad{display:flex;gap:30px;margin-top:46px;padding-top:26px;border-top:1px solid var(--c);flex-wrap:wrap}.vaad div{font-size:16px;color:var(--g);line-height:1.35}.vaad b{display:block;font:800 30px Montserrat,Arial,sans-serif;color:var(--l);letter-spacing:-.02em}
 .sah{position:relative;height:640px}
@@ -71,32 +76,36 @@ nav>div>button svg{width:11px;transition:.2s}.ac>button svg{transform:rotate(180
 .kt form{padding:60px 60px 60px 20px}.kt p{font-size:19px;margin:14px 0 28px}.al{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{font-weight:600;font-size:16px;display:block}input,select{display:block;width:100%;height:54px;margin-top:6px;border:0;border-radius:12px;background:#fff;padding:0 16px;font:500 17px Figtree,Arial,sans-serif;color:var(--l)}select{appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23152E4C' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 18px center/12px no-repeat}
 .kt .b{background:var(--l);color:#fff;margin-top:22px}.kt .b:hover{background:#0c1d33}.kt output{display:block;font-weight:600;margin-top:14px;min-height:1.6em}
+/* iletisim */
+.ilt{background:var(--k)}.ilt .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}.ilt dl{margin:30px 0 32px}.ilt dl div{padding:18px 0;border-top:1px solid #dcd7c6}.ilt dt{color:var(--g);font-size:16px}.ilt dd{margin:3px 0 0;font-weight:600;font-size:19px;line-height:1.45}.ilt dd a{text-decoration:none}.ilt dd a:hover{text-decoration:underline}
+.hrt{position:relative;border-radius:26px;overflow:hidden;height:520px}.hrt svg{display:block;width:100%;height:100%}.hrt small{position:absolute;right:0;bottom:0;background:#ffffffd9;padding:3px 10px;border-radius:10px 0 0;font-size:12px;color:var(--g)}
 /* blog */
 .bl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.bl span{display:block;aspect-ratio:1.45;border-radius:22px;overflow:hidden;margin-bottom:20px}.bl p{color:var(--g);margin-top:9px}
 footer{background:var(--l);color:#c9d3df;padding:72px 0 34px}footer .w{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}footer b{display:block;color:#fff;font:700 18px Montserrat,Arial,sans-serif;margin-bottom:12px}footer a{display:block;text-decoration:none;padding:5px 0}footer a:hover{color:#fff}
 footer .son{grid-column:1/-1;border-top:1px solid #ffffff2b;padding-top:24px;font-size:15px}
 .mb{display:none}
 @media(min-width:1021px){.jh .gz{opacity:0;transform:translateY(26px)}.jh .gz.g{opacity:1;transform:none;transition:.7s cubic-bezier(.2,.7,.2,1)}}
+@media(min-width:1021px) and (max-width:1200px){nav>a,nav>div>button{padding:0 8px;font-size:16px}header .w{gap:14px}.logo{width:190px}}
 @media(max-width:1020px){
 header .w{height:70px}.logo{width:176px}.ham{display:flex;align-items:center;justify-content:center;margin-left:auto;width:48px;height:48px;border:0;border-radius:12px;background:var(--k);cursor:pointer}.ham svg{width:24px}
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 20px 26px;max-height:calc(100dvh - 70px);overflow:auto;border-bottom:1px solid var(--c)}nav.g{display:flex}
 nav>a,nav>div>button{width:100%;height:54px;padding:0 6px;font-size:18px;border-bottom:1px solid var(--c)!important;border-radius:0;justify-content:space-between}nav .b{margin:16px 0 0;height:54px;justify-content:center;border:0!important;border-radius:14px}
 .pan{position:static;display:none;box-shadow:none;border:0;visibility:visible;opacity:1;transform:none}.ac .pan{display:block}.pan .w{width:100%;grid-template-columns:1fr 1fr;gap:16px;padding-block:16px 20px}.pan b{font-size:16px}.pan small{display:none}.pan span{margin-bottom:8px}
-.acilis{padding-top:34px}.acilis .w,.bas,.hf,.kad .w{grid-template-columns:1fr}.bas{gap:16px;margin-bottom:32px}.acilis p{font-size:18px;margin:18px 0 26px}.vaad{margin-top:30px;gap:20px}.vaad div{flex:1;font-size:14px}.vaad b{font-size:24px}
+.acilis{padding-top:22px}.sl{grid-row:2}.sah.alt>img{height:84%;left:43%}.sec{position:static;grid-row:1;width:min(1240px,100% - 40px);margin:0 auto 28px;gap:12px}.sec button{flex:1;width:auto;font-size:15px}.sl .w>div:first-child{padding-bottom:0}.sl .w{align-content:space-between;height:100%}.k2{left:10px;bottom:16px;padding:14px 18px;font-size:15px}.k2 b{font-size:34px}.hrt{height:400px}.hrt svg{position:absolute;inset:-10%;width:120%;height:120%}.acilis .w,.bas,.hf,.kad .w,.ilt .w{grid-template-columns:1fr}.bas{gap:16px;margin-bottom:32px}.acilis p{font-size:18px;margin:18px 0 26px}.vaad{margin-top:30px;gap:20px}.vaad div{flex:1;font-size:14px}.vaad b{font-size:24px}
 .sah{height:min(520px,118vw)}.sah i{inset:60px 0 0}.k1{left:10px;bottom:16px;width:214px;padding:13px 15px;font-size:14px}.k1 b{font-size:14.5px}
 .hiz{gap:16px}.hiz a,.hiz a.d{grid-column:1/-1;height:370px}.hiz div{padding:24px}.hiz h3{font-size:26px}
 .hf{gap:24px}.hf button{min-height:66px;font-size:17px;padding:0 14px;gap:10px}.hf button small{width:62px;font-size:15px}.gor{min-height:430px}
-.kad .w{gap:36px}.dz{grid-template-columns:1fr 1fr;gap:30px 0}
+.kad .w,.ilt .w{gap:36px}.dz{grid-template-columns:1fr 1fr;gap:30px 0}
 .kt{grid-template-columns:1fr;width:100%;border-radius:0}.kt form{padding:44px 20px 0}.kt .o{order:2;height:330px;margin-top:26px;overflow:hidden}.kt .o img{height:480px;bottom:auto;top:0}
 .bl{grid-template-columns:1fr}footer{padding-bottom:104px}footer .w{grid-template-columns:1fr 1fr}footer .w>div:first-child{grid-column:1/-1}
 .mb{position:fixed;z-index:19;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:9px 12px;background:#fff;box-shadow:0 -8px 26px #152e4c26}.mb a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;background:var(--k)}.mb a:last-child{background:var(--a2)}
 }
-@media(max-width:520px){.al{grid-template-columns:1fr}.dg .b{flex:1;padding:0 14px}}
+@media(max-width:520px){.al{grid-template-columns:1fr}.dg .b{flex:1 0 auto;padding:0 16px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.jh .gz{opacity:1!important;transform:none!important}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#ust" aria-label="Takip Prime">@@LOGO@@</a>
 <button class="ham" id="ham" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<nav id="nav"><a href="#kadro">Hakkımızda</a>
+<nav id="nav"><a href="#ust" data-s="0">Bursluluk</a><a href="#kadro">Hakkımızda</a>
 <div id="em"><button aria-expanded="false">Eğitim Modelimiz <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 1.5l5 5 5-5"/></svg></button>
 <div class="pan"><div class="w">
 <a href="#kocluk"><span><img data-f="kocluk" alt=""></span><b>Koçluk</b><small>Hedef, plan ve düzenli görüşme</small></a>
@@ -106,11 +115,16 @@ nav>a,nav>div>button{width:100%;height:54px;padding:0 6px;font-size:18px;border-
 </div></div></div>
 <a href="#basari">Başarılarımız</a><a href="#blog">Blog</a><a href="#iletisim">İletişim</a><a class="b" href="#on-kayit">Ön Kayıt</a></nav></div></header>
 <main id="ust">
-<section class="acilis"><div class="w"><div><h1>Takip bizim işimiz.</h1><p>Koçluk, özel ders ve 8 kişilik sınıflarla her öğrencinin çalışmasını hafta hafta izliyoruz.</p>
+<section class="acilis"><div class="sly" id="sly" aria-roledescription="slayt" aria-label="Öne çıkanlar"><div class="sl v" data-bitis="2027-01-11"><div class="w"><div><h1>Bursunu sınavla kazan.</h1><p>Bursluluk ve Kabul Sınavı 9-10 Ocak’ta Karat Bakırköy’de. 9, 10 ve 11. sınıf öğrencileri katılabilir.</p>
+<div class="dg"><a class="b" href="https://docs.google.com/forms/d/e/1FAIpQLScn9GxUEOwIDrfWFi1xVoH4AIMmE36IhFSzLp3sruyQbXM2xQ/viewform" target="_blank" rel="noopener">Ücretsiz sınav kaydı</a><a class="b i" href="#iletisim">Sınav yeri</a></div>
+<div class="vaad"><div><b>9-10 Ocak</b>Cumartesi ve Pazar</div><div><b>3 seans</b>10.00, 14.00 ve 17.00</div></div></div>
+<div class="sah alt"><i>@@AMBLEM@@</i><img data-f="ogrenci-3" alt="Turuncu defterini tutan, sırt çantalı gülümseyen öğrenci"><div class="krt k2"><b>%100’e</b>varan eğitim bursu</div></div></div></div>
+<div class="sl"><div class="w"><div><h2 class="h1">Takip bizim işimiz.</h2><p>Koçluk, özel ders ve 8 kişilik sınıflarla her öğrencinin çalışmasını hafta hafta izliyoruz.</p>
 <div class="dg"><a class="b" href="#on-kayit">Ön Kayıt</a><a class="b i" href="#model">Eğitim modelimiz</a></div>
 <div class="vaad"><div><b>8 kişi</b>en kalabalık sınıfımız</div><div><b>1 plan</b>her öğrenciye özel</div><div><b>Her hafta</b>deneme ve değerlendirme</div></div></div>
 <div class="sah"><i>@@AMBLEM@@</i><img data-f="ogrenci-1" alt="Sarı sırt çantalı, defterlerini tutan gülümseyen öğrenci">
-<div class="krt k1"><b>Bu hafta <small>örnek plan</small></b><div><u class="ok"></u>Matematik tekrarı</div><div><u class="ok"></u>Fizik özel ders</div><div><u></u>Haftalık deneme</div></div></div></div></section>
+<div class="krt k1"><b>Bu hafta <small>örnek plan</small></b><div><u class="ok"></u>Matematik tekrarı</div><div><u class="ok"></u>Fizik özel ders</div><div><u></u>Haftalık deneme</div></div></div></div></div>
+<div class="sec" id="sec"><button aria-pressed="true">Bursluluk sınavı</button><button aria-pressed="false">Takip Prime</button></div></div></section>
 <div class="serit" aria-hidden="true"><div id="srt"></div></div>
 <section id="model"><div class="w"><div class="bas gz"><h2>Her öğrencinin yolu aynı değil.</h2><p>Kimi düzenli bir plana, kimi birebir desteğe, kimi küçük bir sınıfın temposuna ihtiyaç duyar. Önce tanır, sonra birlikte karar veririz.</p></div>
 <div class="hiz">
@@ -130,10 +144,14 @@ nav>a,nav>div>button{width:100%;height:54px;padding:0 6px;font-size:18px;border-
 <div class="al"><label>Öğrenci adı soyadı<input id="f-ogr" required></label><label>Veli telefonu<input id="f-tel" type="tel" inputmode="tel" required></label><label>Sınıf<select id="f-sin"><option>9. sınıf<option>10. sınıf<option>11. sınıf<option>12. sınıf<option>Mezun</select></label><label>İlgilendiği hizmet<select id="f-hiz"><option>Kararsızım<option>Koçluk<option>Özel ders<option>8 kişilik sınıf</select></label></div>
 <button class="b">Beni arayın</button><output id="snc"></output></form></div></section>
 <section id="blog"><div class="w"><div class="bas gz"><h2>Öğrenci ve veliye kısa yazılar</h2><p>En çok sorulan konularda, birkaç dakikada okunan yazılar.</p></div>
-<div class="bl gz"><article><span><img data-f="ozel-ders" alt="" style="object-position:50% 40%"></span><h3>Özel ders mi, küçük sınıf mı?</h3><p>İki seçeneğin hangi öğrenciye uyduğunu nasıl anlarsınız?</p></article><article><span><img data-f="plan" alt=""></span><h3>Deneme sonucu nasıl okunur?</h3><p>Net sayısının ötesinde konu ve hata analizi.</p></article><article><span><img data-f="odak" alt=""></span><h3>Verimli tekrar nasıl yapılır?</h3><p>Haftalık tekrar düzeni ve not tutma.</p></article></div></div></section></main>
-<footer id="iletisim"><div class="w"><div><div class="logo" style="margin-bottom:18px">@@LOGOK@@</div>Koçluk, özel ders ve 8 kişilik sınıflar.</div><div><b>Eğitim modelimiz</b><a href="#kocluk">Koçluk</a><a href="#ozel-ders">Özel ders</a><a href="#sinif">8 kişilik sınıflar</a><a href="#hafta">Haftalık takip</a></div><div><b>Kurum</b><a href="#kadro">Hakkımızda</a><a href="#basari">Başarılarımız</a><a href="#blog">Blog</a><a href="#on-kayit">Ön Kayıt</a></div><div><b>İletişim</b>Yeni adres ve telefon<br>yakında burada.<br>takipprime.com</div>
-<div class="son">Tasarım önerisi. Fotoğraflar geçicidir; kadro yılı, dereceler ve iletişim bilgileri kurum onayından sonra kesinleşir.</div></div></footer>
-<div class="mb"><a href="#iletisim">Ara</a><a href="#iletisim">WhatsApp</a><a href="#on-kayit">Ön Kayıt</a></div>
+<div class="bl gz"><article><span><img data-f="ozel-ders" alt="" style="object-position:50% 40%"></span><h3>Özel ders mi, küçük sınıf mı?</h3><p>İki seçeneğin hangi öğrenciye uyduğunu nasıl anlarsınız?</p></article><article><span><img data-f="plan" alt=""></span><h3>Deneme sonucu nasıl okunur?</h3><p>Net sayısının ötesinde konu ve hata analizi.</p></article><article><span><img data-f="odak" alt=""></span><h3>Verimli tekrar nasıl yapılır?</h3><p>Haftalık tekrar düzeni ve not tutma.</p></article></div></div></section>
+<section class="ilt" id="iletisim"><div class="w"><div class="gz"><h2>Karat Bakırköy’deyiz.</h2>
+<dl><div><dt>Adres</dt><dd>Yenimahalle Mah. İstanbul Cad.<br>General Kani Elitez Sok. No:1 Kat:5 Ofis:83<br>Bakırköy, İstanbul</dd></div><div><dt>Telefon</dt><dd><a href="tel:+905436085737">0543 608 57 37</a></dd></div></dl>
+<div class="dg"><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=Ofis+Karat+Bak%C4%B1rk%C3%B6y%2C+General+Kani+Elitez+Sokak+No%3A1%2C+Bak%C4%B1rk%C3%B6y" target="_blank" rel="noopener">Yol tarifi al</a><a class="b i" href="https://wa.me/905436085737" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<div class="hrt gz">@@HARITA@@<small>© OpenStreetMap katkıcıları</small></div></div></section></main>
+<footer><div class="w"><div><div class="logo" style="margin-bottom:18px">@@LOGOK@@</div>Koçluk, özel ders ve 8 kişilik sınıflar.</div><div><b>Eğitim modelimiz</b><a href="#kocluk">Koçluk</a><a href="#ozel-ders">Özel ders</a><a href="#sinif">8 kişilik sınıflar</a><a href="#hafta">Haftalık takip</a></div><div><b>Kurum</b><a href="#kadro">Hakkımızda</a><a href="#basari">Başarılarımız</a><a href="#blog">Blog</a><a href="#on-kayit">Ön Kayıt</a></div><div><b>İletişim</b><a href="tel:+905436085737">0543 608 57 37</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Ofis+Karat+Bak%C4%B1rk%C3%B6y%2C+General+Kani+Elitez+Sokak+No%3A1%2C+Bak%C4%B1rk%C3%B6y" target="_blank" rel="noopener">Yenimahalle Mah. İstanbul Cad. General Kani Elitez Sok. No:1 Kat:5 Ofis:83, Bakırköy</a>takipprime.com</div>
+<div class="son">Tasarım önerisi. Fotoğraflar geçicidir; kadro yılı ve dereceler kurum onayından sonra kesinleşir.</div></div></footer>
+<div class="mb"><a href="tel:+905436085737">Ara</a><a href="https://wa.me/905436085737" target="_blank" rel="noopener">WhatsApp</a><a href="#on-kayit">Ön Kayıt</a></div>
 <script>{
 const $=i=>document.getElementById(i),H=[['1. adım','Haftalık hedef','Koçla birlikte haftanın konu ve soru hedefi belirlenir.'],['2. adım','Haftalık tekrar','Önceki haftanın konuları kısa tekrarlarla pekiştirilir.'],['3. adım','Haftalık deneme','Gelişim her hafta aynı düzenle ölçülür.'],['4. adım','Birebir etüt','Denemede çıkan eksikler öğretmenle kapatılır.'],['5. adım','Koçluk görüşmesi','Hafta değerlendirilir, yeni plan hazırlanır.']];
 $('srt').innerHTML=Array(6).fill(['Koçluk','Özel ders','8 kişilik sınıflar','Haftalık deneme','Birebir etüt']).flat().map(x=>`<span>${x}</span>`).join('');
@@ -143,6 +161,12 @@ H.forEach((h,i)=>$('t'+i).onclick=()=>sec(i));sec(0);
 const em=$('em'),eb=em.querySelector('button'),nav=$('nav'),ham=$('ham'),gen=matchMedia('(min-width:1021px)'),ac=v=>{em.classList.toggle('ac',v);eb.setAttribute('aria-expanded',v)},men=v=>{nav.classList.toggle('g',v);ham.setAttribute('aria-expanded',v)};
 eb.onclick=e=>ac(gen.matches&&e.detail?true:!em.classList.contains('ac'));em.onmouseenter=()=>gen.matches&&ac(true);em.onmouseleave=()=>gen.matches&&ac(false);
 ham.onclick=()=>men(!nav.classList.contains('g'));nav.addEventListener('click',e=>{if(e.target.closest('a')){ac(false);men(false)}});addEventListener('keydown',e=>{if(e.key==='Escape'){ac(false);men(false)}});
+// manşet: 8 sn'de bir döner, dokununca durur; sınav bitince (data-bitis) bursluluk slaytı kendiliğinden kalkar
+const sly=$('sly'),SL=[...sly.querySelectorAll('.sl')],SB=[...$('sec').children];let sn=0,dur=matchMedia('(prefers-reduced-motion:reduce)').matches,ust=false;
+const git=n=>{sn=n;SL.forEach((x,i)=>{x.classList.toggle('v',i===n);x.inert=i!==n});SB.forEach((x,i)=>x.setAttribute('aria-pressed',i===n))};
+if(new Date()>=new Date(SL[0].dataset.bitis+'T00:00:00+03:00')){git(1);dur=true;$('sec').hidden=true;$('sec').style.display='none';document.querySelectorAll('[data-s]').forEach(a=>a.remove())}else git(location.hash==='#tanitim'?1:0);
+SB.forEach((x,i)=>x.onclick=()=>{dur=true;git(i)});document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{dur=true;git(+a.dataset.s)}));
+sly.onmouseenter=sly.onfocusin=()=>ust=true;sly.onmouseleave=sly.onfocusout=()=>ust=false;setInterval(()=>{if(!dur&&!ust&&!document.hidden)git(1-sn)},8000);
 document.querySelectorAll('[data-h]').forEach(a=>a.addEventListener('click',()=>$('f-hiz').value=a.dataset.h));
 $('form').onsubmit=e=>{e.preventDefault();$('snc').textContent='Bu bir tasarım örneği, bilgiler gönderilmedi.'};
 document.documentElement.classList.add('jh');const go=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){x.target.classList.add('g');go.unobserve(x.target)}}),{rootMargin:'0px 0px -8%'});document.querySelectorAll('.gz').forEach(x=>go.observe(x));
