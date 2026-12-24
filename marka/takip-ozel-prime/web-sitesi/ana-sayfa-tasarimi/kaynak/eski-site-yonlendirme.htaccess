@@ -1,0 +1,5 @@
+# takipozelogretim.com kök klasörüne konur; takipprime.com yayına alındıktan SONRA.
+# Kalıcı yönlendirme (301): Google eski sitenin birikimini yeni siteye aktarır. Alan adı ve SSL en az 1 yıl açık kalmalı.
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^ https://takipprime.com/ [R=301,L]

@@ -17,13 +17,21 @@
 - [ ] Meta Pikseli ve dönüşüm olayları (ön kayıt, bursluluk, telefon, WhatsApp)
 - [ ] Google Analytics 4, Google etiketi, Search Console
 - [ ] Çerez izin penceresi; ölçüm ve harita çerezleri izne bağlanacak
-- [ ] Google İşletme profili ("Takip Özel Öğretim Kursu"): Ozan yönetici, yetki var. Yeni değerler:
-  - Ad: Takip Prime (tabeladaki adla aynı olmalı)
-  - Adres: Yenimahalle Mah. İstanbul Cad. General Kani Elitez Sok. No:1 Kat:5 Ofis:83, Bakırköy
-  - Telefon: 0543 608 57 37
-  - Site: takipprime.com (site yayına alınınca)
-  - Çalışma saatleri ve fotoğraflar: kurumdan ve 26 Aralık çekiminden
-  - Kaydetmeden önce Ozan'a göster; Google ad ve adres değişikliğinde yeniden doğrulama isteyebilir
+- [ ] Google İşletme profili ("Takip Özel Öğretim Kursu", Ozan yönetici):
+  - [x] 24 Aralık: adres ve birincil telefon (0543 608 57 37) yenilendi, Google incelemesine girdi; yayına yansıdı mı bak
+  - [ ] Ad: Takip Prime (yeni tabela asılınca, tabelayla aynı olmalı)
+  - [ ] Site: takipprime.com (site yayına alınınca)
+  - [ ] Ek numaralar 0532 657 49 96 ve (0212) 570 48 68 kalsın mı, kurumdan sor. Google'ın eklediği sohbet bağlantısı eski numaraya (0532 367 39 93) gidiyor
+  - [ ] Saatler, fotoğraflar, açıklamadaki "11 yıl" ifadesi (site 12 yıl diyor), ilgisiz görünen LinkedIn bağlantısı
 - [ ] Instagram ve Facebook: şu an eski sitedeki `takipozelogretim` hesapları bağlı, ad değişirse güncelle
 - [ ] 26 Aralık çekiminin fotoğraflarını yerleştir
 - [ ] Eski site takipozelogretim.com'dan yönlendirme
+
+## Google altyapısı (SEO)
+Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, `ana-sayfa-tasarimi/kaynak/site-kur.py` üretir. Sayfa başlıkları, açıklamaları ve adresleri `kaynak/seo.json` içindedir.
+- Şu an bütün sayfalar Google'a kapalı (bilinçli). Yayın günü `seo.json` içinde `yayinda: true` yapılır; betik form adresi, taslak yasal metin ve boş kadro gibi eksikleri bulursa durup listeler.
+- [ ] `google_dogrulama` (Search Console kodu) ve `blog_yayin_tarihi` doldurulacak
+- [ ] Yayından sonra Search Console'a `sitemap.xml` gönder, zengin sonuç testini yap
+- [ ] Yeni site açıldıktan SONRA `kaynak/eski-site-yonlendirme.htaccess` eski siteye konacak
+- [ ] Kadro ve galeri gerçek içerikle dolunca `index:false` satırları silinecek
+- Mandalin imzası standardı: `marka/mandalin-ajans/site-imzasi/`

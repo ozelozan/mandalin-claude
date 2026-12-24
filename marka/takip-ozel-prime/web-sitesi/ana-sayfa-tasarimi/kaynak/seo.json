@@ -1,0 +1,40 @@
+{
+  "_not": "Google ayarları. yayinda=false iken her sayfa noindex olur. true yapınca site-kur.py eksik kalan işleri denetler, eksik varsa durur. index:false olan sayfa hazır olunca satırdaki index silinir.",
+  "adres": "https://takipprime.com",
+  "yayinda": false,
+  "form_adresi": "",
+  "google_dogrulama": "",
+  "blog_yayin_tarihi": "",
+  "sayfalar": {
+    "": {"url": "", "baslik": "Bakırköy Koçluk, Özel Ders ve Sınav Kursu | Takip Prime", "aciklama": "Takip Prime, Bakırköy’de öğrenci koçluğu, birebir özel ders ve 8 kişilik sınıflarla öğrencinizin sınava hazırlığını her hafta yakından takip eder."},
+    "model": {"url": "egitim-modelimiz", "ust": "Eğitim modelimiz", "baslik": "Eğitim Modelimiz: Koçluk, Özel Ders, Sınıf | Takip Prime", "aciklama": "Öğrencinize koçluk mu, özel ders mi, yoksa 8 kişilik sınıf mı daha uygun? Takip Prime’ın eğitim modelini inceleyin, ihtiyacınıza uygun desteği kolayca bulun."},
+    "kocluk": {"url": "ogrenci-koclugu", "ust": "Bakırköy’de öğrenci koçluğu", "baslik": "Bakırköy Öğrenci Koçluğu | Takip Prime", "aciklama": "Koçumuz öğrencinizin hedefini belirler, haftalık programını hazırlar ve denemelerini değerlendirir. Bakırköy’deki öğrenci koçluğu sistemimizi yakından tanıyın.", "hizmet": "Öğrenci koçluğu"},
+    "ozel-ders": {"url": "ozel-ders", "ust": "Bakırköy’de birebir özel ders", "baslik": "Bakırköy Özel Ders: Birebir Ders Desteği | Takip Prime", "aciklama": "Bakırköy’de birebir özel derslerle öğrenciniz zorlandığı konuları kendi hızında tamamlar. Okul yazılılarına ve üniversite sınavına hazırlık için bize ulaşın.", "hizmet": "Birebir özel ders"},
+    "sinif": {"url": "8-kisilik-siniflar", "ust": "Bakırköy’de 8 kişilik sınıflar", "baslik": "8 Kişilik Sınıflar, Bakırköy Sınav Kursu | Takip Prime", "aciklama": "En fazla 8 öğrencinin bulunduğu sınıflarımızda öğretmen herkesle tek tek ilgilenir. Bakırköy’de küçük sınıflarla sınava nasıl hazırlandığımızı inceleyin.", "hizmet": "8 kişilik sınıflarda ders"},
+    "hafta": {"url": "haftalik-takip", "ust": "Öğrenci takip sistemi", "baslik": "Haftalık Öğrenci Takip Sistemi | Takip Prime", "aciklama": "Takip Prime’da öğrencinin haftası hedefle başlar, tekrar, deneme ve etütle sürer, koçluk görüşmesiyle tamamlanır. Beş adımlık takip sistemimizi inceleyin.", "hizmet": "Haftalık öğrenci takibi"},
+    "hakkimizda": {"url": "hakkimizda", "ust": "Takip Prime, Bakırköy", "baslik": "Hakkımızda: Takip Özel Öğretim’den Takip Prime’a", "aciklama": "Takip Özel Öğretim Kursu, Bakırköy’de yoluna Takip Prime adıyla devam ediyor. Kurumumuzu ve öğrencilerimizle nasıl çalıştığımızı yakından tanıyın."},
+    "kadro": {"url": "egitim-kadromuz", "ust": "Eğitim kadromuz", "index": false, "baslik": "Eğitim Kadromuz ve Öğretmenlerimiz | Takip Prime", "aciklama": "Takip Prime’ın Bakırköy’deki öğretmen kadrosuyla tanışın. Öğrencinizle yıl boyunca çalışacak öğretmenlerimizi ve branşlarını bu sayfada bulabilirsiniz."},
+    "basari": {"url": "basarilarimiz", "ust": "Türkiye derecelerimiz", "baslik": "Başarılarımız ve Türkiye Derecelerimiz | Takip Prime", "aciklama": "Takip Özel Öğretim Kursu’ndan Takip Prime’a, ilk 1000’e giren öğrencilerimizin Türkiye derecelerini yıllara göre inceleyebilirsiniz."},
+    "blog": {"url": "blog", "ust": "Takip Prime blog", "baslik": "Blog: Sınava Hazırlık Yazıları | Takip Prime", "aciklama": "Öğrenci koçluğu, deneme analizi, TYT ve AYT dengesi, verimli tekrar ve sınav yılında velinin rolü üzerine öğrenci ve veliler için kısa, anlaşılır yazılar."},
+    "blog/kocluk-nedir": {"url": "blog/ogrenci-koclugu-nedir", "baslik": "Öğrenci Koçluğu Nedir, Kimler İçin? | Takip Prime", "aciklama": "Öğrenci koçluğu nedir, dersten farkı ne, kimler için uygun? Koçun görevini ve koçlukla geçen bir haftanın nasıl planlandığını kısa bir yazıda anlattık."},
+    "blog/ozel-ders-mi-sinif-mi": {"url": "blog/ozel-ders-mi-kucuk-sinif-mi", "baslik": "Özel Ders mi, Küçük Sınıf mı? | Takip Prime", "aciklama": "Özel ders hangi öğrenciye, küçük sınıf hangi öğrenciye uyar? Eksiğin tek derste mi, genel tempoda mı olduğunu anlayıp doğru seçimi yapmanın yollarını okuyun."},
+    "blog/deneme-sonucu": {"url": "blog/deneme-sonucu-nasil-okunur", "baslik": "Deneme Sınavı Sonucu Nasıl Okunur? | Takip Prime", "aciklama": "Deneme sınavında yalnızca nete bakmak yetmez. Yanlışları üçe ayırmayı, boşları yorumlamayı ve sonuca göre program yapmayı adım adım anlattık."},
+    "blog/tyt-ayt": {"url": "blog/tyt-ayt-calisma-dengesi", "baslik": "TYT ve AYT Çalışması Nasıl Dengelenir? | Takip Prime", "aciklama": "TYT ve AYT’ye aynı haftada nasıl yer açılır? Temel eksikse nereden başlanacağını ve dengenin deneme sonuçlarına göre nasıl ayarlanacağını okuyun."},
+    "blog/velinin-rolu": {"url": "blog/sinav-yilinda-velinin-rolu", "baslik": "Sınav Yılında Velinin Rolü | Takip Prime", "aciklama": "Sınav yılında veli nasıl destek olur, destek ne zaman baskıya döner? Evde sorulacak doğru sorular ve kıyaslamadan konuşmak üzerine kısa öneriler."},
+    "blog/verimli-tekrar": {"url": "blog/verimli-tekrar-nasil-yapilir", "baslik": "Verimli Tekrar Nasıl Yapılır? | Takip Prime", "aciklama": "Notları baştan okumak tekrar değildir. Hatırlayarak çalışma, aralıklı tekrar ve yanlış defteriyle öğrendiklerinizi kalıcı hale getirmenin yollarını okuyun."},
+    "galeri": {"url": "galeri", "ust": "Takip Prime galeri", "index": false, "baslik": "Galeri: Sınıflar ve Etüt Alanı | Takip Prime", "aciklama": "Takip Prime’ın Karat Bakırköy’deki sınıflarını, etüt alanını ve öğretmenlerini fotoğraflarla tanıyın. Dilerseniz kurumumuzu yerinde de gezebilirsiniz."},
+    "iletisim": {"url": "iletisim", "ust": "Adres ve telefon", "baslik": "İletişim, Adres ve Yol Tarifi | Takip Prime Bakırköy", "aciklama": "Takip Prime, Karat Bakırköy’de General Kani Elitez Sok. No:1 Kat:5 Ofis:83 adresinde. Bize 0543 608 57 37’den ulaşabilir, yol tarifi alabilirsiniz."},
+    "bursluluk": {"url": "bursluluk-sinavi", "baslik": "Bakırköy Bursluluk Sınavı @YIL@ | Takip Prime", "aciklama": "@SNF@ öğrencilerini @TARIH@ @YIL@ tarihlerindeki ücretsiz bursluluk sınavımıza bekliyoruz. @BURS@ burs için size uygun günü seçip başvurun."},
+    "on-kayit": {"url": "on-kayit", "baslik": "Ön Kayıt Formu | Takip Prime Bakırköy", "aciklama": "Koçluk, özel ders ya da 8 kişilik sınıflarımız için ön kayıt formunu doldurun. Sizi arayalım ve öğrencinize en uygun desteği birlikte belirleyelim."},
+    "sss": {"url": "sikca-sorulan-sorular", "baslik": "Sıkça Sorulan Sorular | Takip Prime", "aciklama": "Ön kayıt kesin kayıt mı, sınıflar kaç kişilik, özel ders ile sınıf birlikte alınır mı? Kayıt olmadan önce merak ettiğiniz soruların cevaplarını okuyun."},
+    "kvkk": {"url": "kvkk-aydinlatma-metni", "index": false, "baslik": "KVKK Aydınlatma Metni | Takip Prime", "aciklama": "Takip Prime formlarıyla paylaştığınız kişisel bilgilerin neden alındığını, nasıl kullanıldığını, ne kadar saklandığını ve haklarınızı bu metinde okuyun."},
+    "acik-riza": {"url": "acik-riza-metni", "index": false, "baslik": "Açık Rıza Metni | Takip Prime", "aciklama": "Fotoğraf, video, başarı duyurusu ve tanıtım mesajları için Takip Prime’ın istediği isteğe bağlı izinler ve bu izinlerin nasıl geri alınacağı."},
+    "cerez": {"url": "cerez-politikasi", "index": false, "baslik": "Çerez Politikası | Takip Prime", "aciklama": "Takip Prime internet sitesinde hangi çerezlerin hangi amaçla kullanıldığını, Google Haritalar çerezlerini ve tercihlerinizi nasıl değiştireceğinizi okuyun."},
+    "kullanim": {"url": "kullanim-kosullari", "index": false, "baslik": "Kullanım Koşulları | Takip Prime", "aciklama": "Takip Prime internet sitesini kullanırken geçerli olan koşullar: ön kayıt başvurusunun anlamı, içerik hakları ve bilgilerde yapılabilecek değişiklikler."}
+  },
+  "foto": {
+    "calisma": "Masasında ders çalışan öğrenci", "kadro": "Öğrencileriyle ders işleyen öğretmen", "kocluk": "Koçuyla görüşen öğrenci",
+    "odak": "Masa başında not alan öğrenci", "ogretmen": "Gülümseyen öğretmen", "ozel-ders": "Birebir ders çalışan öğretmen ve öğrenci",
+    "plan": "Haftalık çalışma planı yapan öğrenci", "sinif": "Öğrencisinin yanında duran öğretmen"
+  }
+}
