@@ -30,4 +30,4 @@ def kur(ad, Wcm, Hcm, gen, x0, y0, alt=None):
     Image.fromarray(pg.clip(0, 255).astype(np.uint8)).save(R / f'girdi/zemin-{ad}.jpg', quality=93, subsampling=0, dpi=(p * 2.54, p * 2.54))
     print(ad, W, H, 'dpi', round(p * 2.54))
 kur('branda', 160, 90, 120, 0, 1.5)
-kur('afis', 70.4, 90.4, 74, -3.6, 15.6, (53.5, 59))
+kur('afis', 70.4, 90.4, 66, -2.6, 17, (54, 59))

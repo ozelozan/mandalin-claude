@@ -29,25 +29,26 @@ const iletisim = (o) => `<div class="band" style="height:${o.h}cm"><div id="ilet
 <div style="display:flex;align-items:center;gap:${o.g}cm">${pin(o.i)}${fit(o.w1, 'GAZİOSMANPAŞA<br>MEYDAN', 'line-height:1.02')}</div><i style="width:${o.i * .05}cm;height:${o.i * 1.25}cm;background:${K}"></i><div style="display:flex;align-items:center;gap:${o.g}cm">${tel(o.i)}${fit(o.w2, '0535 103 61 65')}</div></div></div>`;
 const LOGO = (w) => `<img class="b" id="logo" src="${F('girdi/GOP-FBP_G-yatay_ters.svg')}" style="width:${w}cm;margin:${-w * .0275}cm auto;display:block">`;
 
+// v2: öncelik sırası sınıflar > tarih > ödüller; sınav adı tek satır üst başlık.
 const W1 = 73, W2 = 31.5;
+const odul = (ic, w, g, pad, st = '') => `<div class="b" id="odul" style="background:#140B09;border:${ic * .035}cm solid ${H};border-radius:${ic * .16}cm;padding:${pad}cm ${pad * 1.1}cm;display:flex;align-items:center;justify-content:space-between;${st}">${hediye(ic)}<div style="display:flex;flex-direction:column;gap:${g}cm">${fit(w, 'SINAVA KATILAN HERKESE HEDİYE', `color:${H}`)}${fit(w, 'BLUETOOTH KULAKLIK')}${fit(w, '<span style="font-weight:800">veya</span> KARAOKE MÜZİK SİSTEMİ')}</div></div>`;
 const J = {
   branda: { w: 160, h: 90, cut: 0, html: `<img id="bg" src="${F('girdi/zemin-branda.jpg')}">
-${kol(79, 7, W1, 58.8, `${LOGO(38)}${cizgi(W1, .6)}
-<div class="b" style="margin-bottom:.9cm">${fit(W1, 'TANIŞMA VE')}</div>
-<div class="b kut" style="padding:1.9cm 0">${fit(W1 * .94, 'BURSLULUK SINAVI')}</div>
-<div class="b" style="display:flex;align-items:center;justify-content:space-between">${takvim(8.4)}${fit(W1 - 11.4, `16-17 <span style="color:${H}">OCAK</span> 2027`)}</div>
-<div class="b" style="display:flex;align-items:center;justify-content:space-between">${hediye(8.4)}<div style="display:flex;flex-direction:column;gap:1.7cm">${fit(W1 - 11.4, 'SINAVA KATILAN HERKESE HEDİYE', `color:${H}`)}${fit(W1 - 11.4, 'BLUETOOTH KULAKLIK veya KARAOKE MÜZİK SİSTEMİ', `font-weight:800`)}</div></div>`)}
+${kol(79, 7, W1, 59.4, `${LOGO(34)}
+<div class="b">${fit(W1, 'TANIŞMA VE BURSLULUK SINAVI')}</div>
+<div class="b kut" style="padding:1.9cm 0">${fit(W1 * .93, '5, 6, 7. SINIFLAR')}</div>
+<div class="b">${fit(W1, `16-17 <span style="color:${H}">OCAK</span>`)}</div>
+${odul(10, 55, 1.4, 1.7)}`)}
 ${iletisim({ h: 21, x: 8, alt: 2.4, i: 9.5, g: 1.6, w1: 48, w2: 66 })}` },
   afis: { w: 70.4, h: 90.4, cut: .2, html: `<img id="bg" src="${F('girdi/zemin-afis.jpg')}">
-<div style="position:absolute;left:0;width:70.4cm;top:4.6cm">${LOGO(39)}</div>
-${kol(34, 19.4, W2, 35.4, `${cizgi(W2, .76)}
-<div class="b" style="margin-bottom:.5cm">${fit(W2, 'TANIŞMA VE')}</div>
-<div class="b kut" style="padding:1.1cm 0">${fit(W2 * .93, 'BURSLULUK')}</div>
-<div class="b" style="display:flex;align-items:center;justify-content:space-between">${fit(W2 * .44, 'SINAVI')}<div style="display:flex;align-items:center;gap:.8cm">${takvim(4.6)}<div>${fit(W2 * .33, '16-17')}${fit(W2 * .33, 'OCAK', `color:${H};margin-top:1cm`)}</div></div></div>
-<div class="b" style="border:.22cm solid ${H};border-radius:1.1cm;padding:1.2cm 1cm;display:flex;align-items:center;justify-content:space-between">${hediye(5.6)}<div style="display:flex;flex-direction:column;gap:.85cm">${fit(22, 'SINAVA KATILAN HERKESE', `color:${H}`)}${fit(22, 'BLUETOOTH KULAKLIK veya', 'font-weight:800')}${fit(22, 'KARAOKE MÜZİK SİSTEMİ HEDİYE', 'font-weight:800')}</div></div>`)}
-<div id="qrs" style="position:absolute;left:5.2cm;width:60cm;top:59.4cm;height:14.4cm;display:flex;align-items:center;justify-content:space-between"><div id="qr" style="flex:none;width:14.4cm;height:14.4cm;background:#fff;border-radius:1cm;padding:1.4cm">${QR}</div>
-<div style="display:flex;flex-direction:column;gap:1.9cm">${fit(43, 'SINAVA HEMEN BAŞVUR', `color:${H}`)}${fit(43, 'Karekodu telefonunla okut,<br>online formu doldur.', `font-weight:800;line-height:1.15`)}</div></div>
-${iletisim({ h: 13.2, x: 5.2, alt: .8, i: 4.6, g: .7, w1: 20, w2: 26.4 })}` },
+<div style="position:absolute;left:0;width:70.4cm;top:4.6cm">${LOGO(33)}</div>
+<div style="position:absolute;left:5.2cm;top:14.3cm">${fit(60, 'TANIŞMA VE BURSLULUK SINAVI')}</div>
+${kol(33.7, 20.3, W2, 31.6, `<div class="b kut" style="flex-direction:column;gap:1.6cm;padding:1.8cm 0">${fit(W2 * .84, '5, 6, 7.')}${fit(W2 * .84, 'SINIFLAR')}</div>
+<div class="b" style="display:flex;align-items:center;justify-content:space-between">${takvim(9.4)}<div style="display:flex;flex-direction:column;gap:1.4cm">${fit(20, '16-17')}${fit(20, 'OCAK', `color:${H}`)}</div></div>`)}
+${odul(7.6, 43.5, .9, 1.1, 'position:absolute;left:5.2cm;width:60cm;top:53.9cm')}
+<div id="qrs" style="position:absolute;left:5.2cm;width:60cm;top:66.9cm;height:9.8cm;display:flex;align-items:center;justify-content:space-between"><div id="qr" style="flex:none;width:9.8cm;height:9.8cm;background:#fff;border-radius:.7cm;padding:.9cm">${QR}</div>
+<div style="display:flex;flex-direction:column;gap:1.5cm">${fit(47, 'SINAVA HEMEN BAŞVUR', `color:${H}`)}${fit(47, 'Karekodu telefonunla okut, formu doldur.', `font-weight:800`)}</div></div>
+${iletisim({ h: 11.8, x: 5.2, alt: .8, i: 4.6, g: .7, w1: 20, w2: 26.4 })}` },
 };
 
 (async () => {
@@ -63,7 +64,7 @@ ${iletisim({ h: 13.2, x: 5.2, alt: .8, i: 4.6, g: .7, w1: 20, w2: 26.4 })}` },
       const P = document.getElementById('pg').getBoundingClientRect(); let mn = 1e9, who;
       for (const e of [...document.querySelectorAll('[data-w]'), ...document.querySelectorAll('#qr,#logo')]) { const b = e.getBoundingClientRect(); const v = Math.min(b.left - P.left, P.right - b.right, b.top - P.top, P.bottom - b.bottom) / cm - cut; if (v < mn) { mn = v; who = e.textContent.slice(0, 20) || e.id; } }
       out.enYakinYazi = [+mn.toFixed(1), who];
-      const bs = [...document.querySelectorAll('.blok .b')].map(e => e.getBoundingClientRect()); out.bosluk = bs.slice(1).map((b, i) => +((b.top - bs[i].bottom) / cm).toFixed(1)); return out; }, { cut: j.cut });
+      const bs = [...document.querySelectorAll('.blok .b')].map(e => e.getBoundingClientRect()); out.bosluk = bs.slice(1).map((b, i) => +((b.top - bs[i].bottom) / cm).toFixed(1)); out.odul = ['#odul','#qr','.band'].map(q => document.querySelector(q)).filter(Boolean).map(e => { const b = e.getBoundingClientRect(); return [+(b.top / cm).toFixed(1), +(b.bottom / cm).toFixed(1)]; }); return out; }, { cut: j.cut });
     console.log(k, JSON.stringify(m));
     await pg.pdf({ path: path.join(R, `cikti/_${k}.pdf`), width: j.w + .2 + 'cm', height: j.h + .2 + 'cm', printBackground: true, preferCSSPageSize: true });
     await pg.close(); fs.unlinkSync(f);
