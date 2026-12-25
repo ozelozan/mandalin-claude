@@ -42,7 +42,7 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 - Test yayını için site alt klasörde çalışacak biçimde üretilmeli (şu an bağlantılar `/assets/` gibi kökten başlıyor) ve Google'a kapalı kalmalı.
 - [ ] Form bildirimi: başvuru panele kaydolur, kuruma anında haber gider. Öneri Telegram + e-posta (kanal kararı bekliyor). Turhost'ta PHP mail() iletileri sessizce düşürüyor, e-posta SMTP ile gönderilmeli. Bildirime öğrencinin kişisel bilgisi yazılmasın, panel bağlantısı yeterli.
 - [ ] Alan adı bağlanırken PHP 8.3 veya üstü seçilecek.
-- [ ] Panelde "Bursluluk sınavı" bölümü yazıldı; canlıda denenecek (ayrıntı `PANEL-PLANI.md`).
+- [x] Panelde "Bursluluk sınavı" bölümü yapıldı ve onay adresinde denendi (ayrıntı `PANEL-PLANI.md`).
 
 ## 25 Aralık kararları (Ozan)
 - Ana hatlar beğenildi. Koçluk bölümünün düz mavisi yakın tonlu gradyana çevrildi, altındaki lacivert bölüm kalıyor.

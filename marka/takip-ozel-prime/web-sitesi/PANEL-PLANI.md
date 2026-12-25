@@ -48,7 +48,7 @@ Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Esk
 - [x] Yönetici hesabı kuruldu; liste, durum, not, arama, Excel, silme ve dolan seans canlı ön izlemede denendi (telefon düzeni 375 px genişlikte ölçüldü)
 - [ ] Gerçek telefonda deneme; kurum kullanıcısı ve şifre değiştirme denemesi
 - [x] İletişim, adres ve sosyal medya ("Site bilgileri"): kaydedince sayfalar `yonetim/sablon/` içindeki şablonlardan yeniden yazılır; ilk değerler ve alanlar `kaynak/panel-alanlari.json`, yer tutucular `yertutucu.py` = `icerik.php`. İlçe (Bakırköy) SEO metinlerinde sabit
-- [ ] Bursluluk (gün, seans, sınıf, kontenjan, burs, aç/kapat) ve duyuru şeridi yazıldı, sayfalar Mac'te üç ayrı durumla denendi. **PHP tarafı henüz çalıştırılmadı**, onay adresine yüklenmedi: Turhost ofis IP'sini engelledi (25 Aralık). Engel kalkınca yükle, panelde kaydetmeyi ve formu dene
+- [x] Bursluluk (gün, seans, sınıf, kontenjan, burs, aç/kapat) ve duyuru şeridi: 25 Aralık 14.20’de onay adresine yüklendi; hatalı giriş, yeni tarih ve seansla başvuru, kapatma, duyuru ve bağlantısı canlıda denendi, gerçek değerler geri kaydedildi
 - [ ] Sıradaki modül: manşet
 - [ ] Not: yeni sürüm yüklenince panel bilgileri ilk form isteğinde ya da panel açılınca sayfalara geri işlenir; yüklemeden sonra `basvuru.php?form=on-kayit` bir kez açılmalı
 - [ ] En son: yeni başvuru bildirimi (Ozan sona bıraktı, 25 Aralık; kanal o zaman seçilecek, öneri Telegram + e-posta). Bildirim gelene kadar panel elle kontrol edilir
