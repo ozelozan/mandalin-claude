@@ -153,7 +153,9 @@ footer .w{grid-template-columns:1.9fr 1fr 1fr;gap:44px 72px}.mrk{width:auto;max-
 footer{padding:52px 0 20px}footer .w{row-gap:26px}footer .alt{border:0;padding-top:0;margin-top:-14px}footer .w>div:not(.mrk)>a{padding:4px 0}
 @media(max-width:1020px){footer{padding-bottom:92px}footer .alt{flex-direction:row;align-items:center;margin-top:-8px}}
 @media(max-width:640px){footer .w{gap:24px}.sos{margin:0 0 0 -11px}footer .tek .yas{gap:0 22px}}
-/* menüler adresle aynı hizada biter, satırlar sağ kenara kadar uzanır */
-footer .w{grid-template-columns:1.3fr 1fr 1fr;column-gap:56px}footer .lst{display:flex;flex-direction:column}footer .w>.lst>a{flex:1;display:flex;align-items:center;min-height:38px;padding:0;border-top:1px solid #ffffff17;transition:.2s}footer .w>.lst>a:hover{padding-left:8px;border-color:#f3c94f80}footer .tek{border-color:#ffffff17}
-@media(min-width:1021px){footer .lst{margin-bottom:-6px}}
-@media(max-width:1020px){footer .w{grid-template-columns:1fr 1fr;column-gap:32px}}@media(max-width:640px){footer .w{column-gap:24px}footer .w>.lst>a{min-height:44px}footer .lst b{font-size:17px;white-space:nowrap}}
+/* menüler adresle aynı hizada biter, sütunların arasında dikey ince çizgi */
+footer .w{grid-template-columns:1.35fr 1fr .78fr;column-gap:0}footer .mrk{max-width:none;padding-right:72px}footer .mrk p,footer address{max-width:370px}
+footer .lst{display:flex;flex-direction:column;border-left:1px solid #ffffff1f;padding-left:56px}footer .w>.lst>a{flex:1;display:flex;align-items:center;min-height:34px;padding:0;transition:.2s}footer .w>.lst>a:hover{padding-left:6px}footer .tek{border-color:#ffffff1f}
+@media(min-width:1021px){footer .lst{justify-content:space-between}footer .w>.lst>a{flex:none;min-height:0;line-height:1.5}footer .lst b{margin-bottom:4px}}
+@media(max-width:1020px){footer .w{grid-template-columns:1fr 1fr}footer .mrk{padding-right:0}footer .mrk p,footer address{max-width:470px}footer .lst{padding-left:32px}footer .mrk+.lst{border-left:0;padding-left:0}}
+@media(max-width:640px){footer .lst{padding-left:22px}footer .w>.lst>a{min-height:44px}footer .lst b{font-size:17px;white-space:nowrap}}
