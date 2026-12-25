@@ -47,3 +47,4 @@
 - `marka/takip-ozel-prime/web-sitesi/yapim-asamasinda/` — takipprime.com geçici "yapım aşamasında" sayfası (logo, telefon, adres) ve eski sitenin yönlendirme dosyası; `kaynak/kur.py` → `site/`.
 - `marka/mandalin-ajans/yonetim-paneli/` — müşteri siteleri için ortak yönetim paneli çekirdeği (PHP; başvuru formları, giriş, liste, Excel); siteye özel ayarı site betiği üretir (Takip Prime: `panel-kur.py`), `OKU.md`.
 - `marka/mandalin-ajans/site-imzasi/` — yaptığımız sitelerin alt satırına konan standart Mandalin Ajans imzası (logo + mandalinajans.com); `imza.html`, kullanım `OKU.md`.
+- `marka/cagdas bilgi koleji/katalog-2027-2028/` — Çağdaş Bilgi Koleji katalog metni (tasarımcıya giden Word): 4 kademe ders saatleri (haftalık/aylık, gruplu), tanıtım metinleri ve yemek sayfası; sarı yerler okul onayı bekliyor; `kaynak/uret.py`. Excel'ler ve teyit listesi git dışı (`marka/cagdas bilgi koleji/katalog-kurum-ici/`).
