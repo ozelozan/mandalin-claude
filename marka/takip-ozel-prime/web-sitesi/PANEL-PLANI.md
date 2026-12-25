@@ -1,6 +1,12 @@
-# Takip Prime yönetim paneli planı (v1, 25 Aralık 2026)
+# Mandalin yönetim paneli planı (v2, 25 Aralık 2026) — ilk kullanım: Takip Prime
 
 Adres: takipprime.com/yonetim (Google'a kapalı). Kurum telefondan da rahat kullanabilmeli.
+
+## Temel ilkeler (Ozan, 25 Aralık)
+- **Kolay kullanım:** Teknik terim yok, her ekranda tek ana iş. Aç/kapat düğmeleri büyük, kaydetmeden önce sitede nasıl görüneceği gösterilir, yanlış kayıt geri alınır.
+- **Telefon ve bilgisayar:** Telefonda alt menü ve başvuru kartları (tek dokunuşla ara / WhatsApp / durum değiştir), bilgisayarda yan menü ve tablo. Telefonun ana ekranına eklenebilir. Her ekran iki boyutta denenir.
+- **Ortak çekirdek:** Kod `marka/mandalin-ajans/yonetim-paneli/` altında durur, müşteriye özel hiçbir şey içermez. Her sitenin tek ayar dosyası olur: ad, logo, renkler, açık bölümler, form alanları. Her site kendi klasöründe, kendi verisi ve kullanıcılarıyla ayrı çalışır; müşteriler birbirinin verisini göremez.
+- **Gelişime açık:** Her bölüm ayrı bir modüldür (başvuru, manşet, duyuru, sınav, iletişim, sosyal medya). Yeni bölüm çekirdeğe dokunmadan eklenir. Sürüm numarası tutulur, güncelleme verileri silmeden yüklenir.
 
 ## 1. sürüm
 
@@ -29,7 +35,7 @@ Kadro, başarılar, galeri, blog, sık sorulan sorular; bursluluk sonuç sorgula
 - Reklam kaynağı (utm) başvuruyla kaydedilir. Günlük yedek, 30 gün saklanır.
 
 ## Yapım sırası
-1. Giriş + veri yapısı
+1. Ortak çekirdek: giriş, veri yapısı, modül ve ayar düzeni, telefon/bilgisayar arayüzü
 2. Formlar ve başvuru listesi + bildirim
 3. İletişim, sosyal medya, duyuru
 4. Bursluluk, manşet
