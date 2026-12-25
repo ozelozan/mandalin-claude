@@ -43,3 +43,10 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 - [ ] Form bildirimi: başvuru panele kaydolur, kuruma anında haber gider. Öneri Telegram + e-posta (kanal kararı bekliyor). Turhost'ta PHP mail() iletileri sessizce düşürüyor, e-posta SMTP ile gönderilmeli. Bildirime öğrencinin kişisel bilgisi yazılmasın, panel bağlantısı yeterli.
 - [ ] Alan adı bağlanırken PHP 8.3 veya üstü seçilecek.
 - [ ] Panelde "Bursluluk sınavı" bölümü: `sinav.json` alanları (tarih, gün, seans, sınıf, kontenjan, burs oranı, bitiş) ve "Manşette göster" aç/kapat anahtarı. Bitiş tarihi geçince kapanma otomatik kalsın. Kayıt; manşeti, menüyü, bursluluk sayfasını, sayfa başlığını/açıklamasını ve Google sınav etiketini birlikte güncellemeli. Eski yılın başvuruları silinmeden yıl olarak ayrılsın.
+
+## 25 Aralık kararları (Ozan)
+- Ana hatlar beğenildi. Koçluk bölümünün düz mavisi yakın tonlu gradyana çevrildi, altındaki lacivert bölüm kalıyor.
+- Başarılarımız: 11 öğrencinin adı ve fotoğrafı yayımlanıyor; Ozan izin konusunda sorun olmadığını söyledi. Portreler eski sitedeki görsellerden (110 px) `kaynak/dereceler.py` ile ayrıldı.
+- [ ] Mümkünse öğrencilerin büyük boy fotoğraflarını, yerleştikleri bölümü ve 2023 sonrası dereceleri iste
+- Site denetimi: `kaynak/denetim.js` (kırık bağlantı, taşma, kod hatası; ekran görüntüsü de alır)
+- Çağdaş konusu bu işte takip edilmiyor.
