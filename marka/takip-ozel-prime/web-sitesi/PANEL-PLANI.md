@@ -47,7 +47,8 @@ Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Esk
 - [x] Bursluluk ve iki ön kayıt formu bağlı; ön izleme adresinde deneme başvurularıyla sınandı (veri: `/home/ajansman/takip-veri-onizleme`)
 - [x] Yönetici hesabı kuruldu; liste, durum, not, arama, Excel, silme ve dolan seans canlı ön izlemede denendi (telefon düzeni 375 px genişlikte ölçüldü)
 - [ ] Gerçek telefonda deneme; kurum kullanıcısı ve şifre değiştirme denemesi
-- [ ] Bildirim, iletişim, sosyal medya, duyuru, bursluluk ayarı, manşet modülleri
+- [ ] Sıradaki modüller: iletişim, sosyal medya, duyuru, bursluluk ayarı, manşet
+- [ ] En son: yeni başvuru bildirimi (Ozan sona bıraktı, 25 Aralık; kanal o zaman seçilecek, öneri Telegram + e-posta). Bildirim gelene kadar panel elle kontrol edilir
 - [ ] takipprime.com'da formu açmadan önce: KVKK metninin eksikleri, Google formunun kapatılması ve oradaki başvuruların aktarılması
 
 ## Karar bekleyenler
