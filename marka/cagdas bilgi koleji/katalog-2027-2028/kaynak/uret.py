@@ -117,7 +117,7 @@ table(d,[['','Anaokulu','İlkokul','Ortaokul','Anadolu Lisesi'],
  ['İngilizce (haftalık)','12 saat','10–12 saat','5–12 saat','1–8 saat, dil alanında 18 saat'],
  ['Almanca (haftalık)','–','3. sınıftan itibaren 2 saat','5, 6 ve 7. sınıfta 2 saat','9 ve 10. sınıfta 2 saat, sonrasında alana göre'],
  ['Öne çıkan','Oyunla öğrenme, yüzme, sanat','Güçlü temel, satranç, robotik','LGS yılında artan ders saatleri','Alana göre YKS programı'],
- ['Yemek','[[3 öğün, ücretsiz]]','[[3 öğün, ücretsiz]]','[[Öğle yemeği, ücretsiz]]','[[Öğle yemeği, isteğe bağlı ve ücretli]]']],
+ ['Yemek','3 öğün, ücretsiz','3 öğün, ücretsiz','Öğle yemeği, ücretsiz','Öğle yemeği, isteğe bağlı ve ücretli']],
  [3,3.3,3.5,3.6,3.6],size=9)
 h2(d,'Dersler açılış cümlesi')
 para(d,'Çağdaş Bilgi Koleji’nde anaokulundan lise son sınıfa kadar her öğrenci haftada 40 saat ders görür. Bu süre çocuğun yaşına göre paylaştırılır: küçük yaşlarda oyun, dil ve sanat öne çıkar, sınav yıllarında temel derslerin saati artar.')
@@ -211,9 +211,9 @@ para(d,'Çocuğunuz gününün büyük bölümünü okulda geçiriyor. Bu yüzde
 para(d,'Kırmızı et, tavuk, hindi ve kılçıksız balık haftaya yayılır; aradaki günlerde etli sebze yemekleri ve kurubaklagiller sofraya gelir. Ana yemekler fırında ya da tencerede pişer. Kızartma, sosis, sucuk ve salam menümüzde yer almaz.')
 h2(d,'Kademelere göre yemek hizmeti')
 table(d,[['Kademe','Öğün','Ücret'],
- ['Anaokulu ve ilkokul','[[Üç öğün: kahvaltı, öğle yemeği, ikindi ara öğünü]]','[[Ücretsiz]]'],
- ['Ortaokul','[[Öğle yemeği]]','[[Ücretsiz]]'],
- ['Anadolu Lisesi','[[Tek öğün, isteğe bağlı]]','[[Ücretli]]']],[5,8,4],left=3)
+ ['Anaokulu ve ilkokul','Üç öğün: kahvaltı, öğle yemeği, ikindi ara öğünü','Ücretsiz'],
+ ['Ortaokul','Öğle yemeği','Ücretsiz'],
+ ['Anadolu Lisesi','Tek öğün, isteğe bağlı','Ücretli']],[5,8,4],left=3)
 h2(d,'Çocuğunuzun günlük enerji ihtiyacı')
 table(d,[['Kademe','Yaş','Günde yaklaşık'],
  ['Anaokulu','3-5 yaş','1.200–1.400 kkal'],['İlkokul','6-10 yaş','1.400–1.800 kkal'],
