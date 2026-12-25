@@ -47,7 +47,9 @@ Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Esk
 - [x] Bursluluk ve iki ön kayıt formu bağlı; ön izleme adresinde deneme başvurularıyla sınandı (veri: `/home/ajansman/takip-veri-onizleme`)
 - [x] Yönetici hesabı kuruldu; liste, durum, not, arama, Excel, silme ve dolan seans canlı ön izlemede denendi (telefon düzeni 375 px genişlikte ölçüldü)
 - [ ] Gerçek telefonda deneme; kurum kullanıcısı ve şifre değiştirme denemesi
-- [ ] Sıradaki modüller: iletişim, sosyal medya, duyuru, bursluluk ayarı, manşet
+- [x] İletişim, adres ve sosyal medya ("Site bilgileri"): kaydedince sayfalar `yonetim/sablon/` içindeki şablonlardan yeniden yazılır; ilk değerler ve alanlar `kaynak/iletisim.json`, yer tutucular `yertutucu.py` = `icerik.php`. İlçe (Bakırköy) SEO metinlerinde sabit
+- [ ] Sıradaki modüller: duyuru şeridi, bursluluk ayarı, manşet
+- [ ] Not: yeni sürüm yüklenince panel bilgileri ilk form isteğinde ya da panel açılınca sayfalara geri işlenir; yüklemeden sonra `basvuru.php?form=on-kayit` bir kez açılmalı
 - [ ] En son: yeni başvuru bildirimi (Ozan sona bıraktı, 25 Aralık; kanal o zaman seçilecek, öneri Telegram + e-posta). Bildirim gelene kadar panel elle kontrol edilir
 - [ ] takipprime.com'da formu açmadan önce: KVKK metninin eksikleri, Google formunun kapatılması ve oradaki başvuruların aktarılması
 

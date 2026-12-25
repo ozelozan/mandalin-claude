@@ -3,6 +3,7 @@
 import re,json,html,shutil,hashlib,pathlib,sys,datetime
 sys.dont_write_bytecode=True; k=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(k))
 import ic
+from yertutucu import isle
 from PIL import Image
 L=k.parents[2]/'logo/cikti'; O=k.parents[1]/'site'; A=O/'assets'; SEO=ic.SEO; P=SEO['sayfalar']; U=SEO['adres']; n=ic.N; CANLI=SEO['yayinda']
 assert set(P)-{''}==set(ic.S),set(P)^set(ic.S)
@@ -14,7 +15,10 @@ DEG={'LOGO':svg('takip-prime-logo-yatay.svg'),'LOGOK':svg('takip-prime-logo-yata
 def dol(t):
     for a,b in DEG.items(): t=t.replace(f'@@{a}@@',b)
     return t
-yaz=lambda y,t:((O/y).parent.mkdir(parents=True,exist_ok=True),(O/y).write_text(t,encoding='utf-8'))
+def sablon(y,t):
+    # panel kaydedince sayfalar bu şablonlardan yeniden yazılır
+    if y.endswith('.html'): f=O/'yonetim/sablon'/('s--'+y.replace('/','--')); f.parent.mkdir(parents=True,exist_ok=True); f.write_text(t,encoding='utf-8')
+yaz=lambda y,t:((O/y).parent.mkdir(parents=True,exist_ok=True),(O/y).write_text(isle(t),encoding='utf-8'),sablon(y,t))
 yol=lambda s:'/'+P[s]['url']+'/' if s else '/'
 tek=lambda s:re.sub(r'/\*TEK\*/.*?/\*SON\*/\n?','',s,flags=re.S)
 # --- kaynak
@@ -66,10 +70,10 @@ def menu(s):
     if q: b=re.sub(rf'(<nav id="nav">.*)(</nav>)',lambda m:re.sub(rf'\n?(<a(?: class="b")? href="#/{q}")(?=[ >][^>]*>[^<])',r'\1 aria-current="page"',m[1])+m[2],b,flags=re.S)
     return b
 # --- yapısal veri
-KUR={'@type':['EducationalOrganization','LocalBusiness'],'@id':U+'/#kurum','name':'Takip Prime','alternateName':'Takip Özel Öğretim Kursu','url':U+'/','logo':U+'/icon-512.png','image':U+'/paylasim.jpg','telephone':'+905436085737','email':'info@takipprime.com',
- 'address':{'@type':'PostalAddress','streetAddress':'Yenimahalle Mah. İstanbul Cad. General Kani Elitez Sok. No:1 Kat:5 Ofis:83','postalCode':'34142','addressLocality':'Bakırköy','addressRegion':'İstanbul','addressCountry':'TR'},
+KUR={'@type':['EducationalOrganization','LocalBusiness'],'@id':U+'/#kurum','name':'Takip Prime','alternateName':'Takip Özel Öğretim Kursu','url':U+'/','logo':U+'/icon-512.png','image':U+'/paylasim.jpg','telephone':'+90[[telefon]]','email':'[[j:eposta]]',
+ 'address':{'@type':'PostalAddress','streetAddress':'[[j:adres1]] [[j:adres2]]','postalCode':'[[posta]]','addressLocality':'Bakırköy','addressRegion':'İstanbul','addressCountry':'TR'},
  'geo':{'@type':'GeoCoordinates','latitude':40.9793745,'longitude':28.8814547},'hasMap':html.unescape(ic.YOL.split('"')[0]),'areaServed':{'@type':'AdministrativeArea','name':'Bakırköy, İstanbul'},
- 'sameAs':['https://www.instagram.com/takipozelogretim/','https://www.facebook.com/takipozelogretim']}
+ 'sameAs':'[[L:instagram,facebook,youtube,tiktok,linkedin]]'}
 AD=lambda s:'Ana sayfa' if not s else re.search(r'data-t="([^"]*)"',ic.S[s])[1]
 UST=lambda s:['blog'] if s.startswith('blog/') else ['model'] if s in ic.H else ['hakkimizda'] if s in('kadro','galeri') else []
 def ld(s,bsl,acik):
@@ -82,8 +86,9 @@ def ld(s,bsl,acik):
         b=next(x for x in ic.B if 'blog/'+x[0]==s); x={'@type':'BlogPosting','headline':b[1],'description':acik,'mainEntityOfPage':u,'inLanguage':'tr-TR','image':U+F[b[3]][1][-1][0],'author':kr,'publisher':dict(kr,logo={'@type':'ImageObject','url':U+'/icon-512.png'})}
         if SEO['blog_yayin_tarihi']: x['datePublished']=SEO['blog_yayin_tarihi']
         g.append(x)
-    if s=='bursluluk': g.append({'@type':'EducationEvent','name':f'Takip Prime Bursluluk ve Kabul Sınavı {n["yil"]}','description':acik,'startDate':n['baslangic'],'endDate':n['bitis'][:10]>'' and (datetime.datetime.fromisoformat(n['bitis'])-datetime.timedelta(hours=5)).isoformat(),'eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','eventStatus':'https://schema.org/EventScheduled','image':U+'/paylasim.jpg','isAccessibleForFree':True,'location':{'@type':'Place','name':'Takip Prime, Karat Bakırköy','address':KUR['address']},'organizer':kr,'offers':{'@type':'Offer','price':0,'priceCurrency':'TRY','url':u,'availability':'https://schema.org/InStock'}})
-    return json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    if s=='bursluluk': g.append({'@type':'EducationEvent','name':f'Takip Prime Bursluluk ve Kabul Sınavı {n["yil"]}','description':acik,'startDate':n['baslangic'],'endDate':n['bitis'][:10]>'' and (datetime.datetime.fromisoformat(n['bitis'])-datetime.timedelta(hours=5)).isoformat(),'eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','eventStatus':'https://schema.org/EventScheduled','image':U+'/paylasim.jpg','isAccessibleForFree':True,'location':{'@type':'Place','name':'Takip Prime, [[j:bina]]','address':KUR['address']},'organizer':kr,'offers':{'@type':'Offer','price':0,'priceCurrency':'TRY','url':u,'availability':'https://schema.org/InStock'}})
+    h=json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    h=re.sub(r'"(\[\[L:[^"]*\]\])"',r'\1',h); return re.sub(r'"geo":\{[^}]*\},',lambda m:'[[?=harita]]'+m[0]+'[[/harita]]',h)
 def kafa(s,bsl,acik,ix,yer):
     e=lambda x:html.escape(x,quote=True); u=U+yer
     return f'''<!DOCTYPE html>

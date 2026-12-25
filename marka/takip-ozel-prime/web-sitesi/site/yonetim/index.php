@@ -1,6 +1,7 @@
 <?php
 // Yönetim paneli ekranı. İlk açılışta veri klasöründeki kurulum-kodu.txt ile yönetici oluşturulur.
 require __DIR__ . '/cekirdek.php';
+require __DIR__ . '/icerik.php';
 $nonce = base64_encode(random_bytes(12)); $yol = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';
 header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store'); header('X-Frame-Options: DENY'); header('Referrer-Policy: same-origin'); header('X-Content-Type-Options: nosniff');
 header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'nonce-$nonce'; script-src 'nonce-$nonce'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
@@ -42,6 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ok = isset(DURUM[$du]) && guncelle('basvurular.json', function (&$d) use ($id, $du, $not, $ben) { foreach ($d as &$b) if ($b['id'] === $id) { $b['durum'] = $du; $b['not'] = $not; $b['kim'] = $ben['ad']; $b['degisti'] = date('c'); return true; } return false; });
         http_response_code($ok ? 200 : 400); exit($ok ? 'ok' : 'hata');
     }
+    if ($is === 'icerik' && ayar('icerik')) {
+        [$v, $h] = icerik_denetle($P);
+        if ($h) { $_SESSION['taslak'] = [$v, $h]; bildir('Kaydedilmedi. İşaretli alanları düzeltin.'); }
+        else try { icerik_kaydet($v, $ben['ad']); bildir('Kaydedildi, site güncellendi.'); }
+        catch (Throwable $x) { error_log('panel/icerik: ' . $x->getMessage()); $_SESSION['taslak'] = [$v, []]; bildir('Site güncellenemedi. Birazdan yeniden deneyin; sürerse ajansınıza haber verin.'); }
+        git('?s=icerik');
+    }
     if ($is === 'sil' && $yon) { $id = $P('id'); guncelle('basvurular.json', function (&$d) use ($id) { $d = array_values(array_filter($d, fn($b) => $b['id'] !== $id)); }); bildir('Başvuru silindi.'); git('?form=' . rawurlencode($P('form'))); }
     if ($is === 'sifre') {
         if (!password_verify($P('eski'), $ben['ozet'])) bildir('Şu anki şifreniz hatalı.'); elseif ($zayif) bildir($zayif);
@@ -57,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($is === 'kisi-sil' && $yon && $kul !== $ben['ad']) { guncelle('giris.json', function (&$d) use ($kul) { $d = array_values(array_filter($d, fn($k) => $k['ad'] !== $kul)); }); bildir('Kullanıcı silindi.'); git('?s=hesap'); }
     git();
 }
-$FR = ayar('formlar'); $form = is_string($_GET['form'] ?? null) && isset($FR[$_GET['form']]) ? $_GET['form'] : array_key_first($FR); $F = $FR[$form]; $hesap = ($_GET['s'] ?? '') === 'hesap';
+$FR = ayar('formlar'); $form = is_string($_GET['form'] ?? null) && isset($FR[$_GET['form']]) ? $_GET['form'] : array_key_first($FR); $F = $FR[$form]; $hesap = ($_GET['s'] ?? '') === 'hesap'; $icerik = ayar('icerik') && ($_GET['s'] ?? '') === 'icerik';
+if ($ben) try { icerik_tazele(); } catch (Throwable $x) { error_log('panel/icerik: ' . $x->getMessage()); }
 if ($ben && isset($_GET['excel'])) {
     header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="' . $form . '-' . date('Y-m-d') . '.csv"');
     $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF"); $h = fn($x) => preg_match('/^[=+\-@\t\r]/', (string) $x) ? "'" . $x : (string) $x;
@@ -77,7 +86,7 @@ h1{font-size:26px;margin:0}main.w{padding-block:28px 64px}.hs{display:grid;grid-
 .dol{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}.dol div{display:flex;flex-direction:column;background:#fff;border:1px solid var(--c);border-radius:12px;padding:12px 14px}.dol b{display:block;font-size:20px}.dol progress{margin-top:auto;width:100%;height:8px;accent-color:var(--l)}
 .kay{display:grid;gap:10px;list-style:none;margin:0;padding:0}.kay li{background:#fff;border:1px solid var(--c);border-radius:14px;padding:16px;display:grid;grid-template-columns:1.3fr 1.2fr 1.1fr 1.7fr;gap:16px;align-items:start}.kay h2{font-size:18px;margin:0}.kay small,.kay time{color:var(--g);font-size:14px;display:block}.kay .y{display:inline-block;background:var(--a);color:var(--l);font-weight:700;border-radius:6px;padding:1px 8px;margin-top:6px}
 .tl{display:flex;gap:8px;flex-wrap:wrap}.tl .b{flex:1;white-space:nowrap}.d{display:grid;grid-template-columns:150px 1fr;gap:8px}.d textarea{min-height:46px;height:46px;resize:vertical}.sl{border:0;background:none;color:#a02b22;font:inherit;font-size:14px;padding:8px 0;cursor:pointer;text-decoration:underline}
-.bos{background:#fff;border-radius:14px;padding:40px 20px;text-align:center;color:var(--g)}.ms{background:#fff;border-left:5px solid var(--a);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:600}.kut{background:#fff;border:1px solid var(--c);border-radius:16px;padding:24px;max-width:440px;display:grid;gap:14px;margin-bottom:20px}.kut h1,.kut h2{margin:0;font-size:22px}.kut label{font-weight:600}.kut p{margin:0;color:var(--g)}.tek{margin:8vh auto}.kis{display:flex;align-items:center;gap:10px}.kis span{margin-right:auto}
+.bos{background:#fff;border-radius:14px;padding:40px 20px;text-align:center;color:var(--g)}.ms{background:#fff;border-left:5px solid var(--a);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:600}.kut{background:#fff;border:1px solid var(--c);border-radius:16px;padding:24px;max-width:440px;display:grid;gap:14px;margin-bottom:20px}.kut h1,.kut h2{margin:0;font-size:22px}.kut label{font-weight:600}.kut p{margin:0;color:var(--g)}.tek{margin:8vh auto}fieldset.kut{min-width:0}.kut legend{float:left;width:100%;font-size:22px;font-weight:700;padding:0}.kut legend+*{clear:both}.kut small{display:block;color:var(--g);font-size:14px;margin-top:4px}.kut .ht{color:#a02b22;font-weight:600}[aria-invalid]{border:2px solid #a02b22}.acik{margin:0 0 20px;color:var(--g)}.kyd{position:sticky;bottom:0;background:#f4f5f7;padding:14px 0;margin-top:8px}.kis{display:flex;align-items:center;gap:10px}.kis span{margin-right:auto}
 #bil{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--l);color:#fff;border-radius:10px;padding:12px 20px;font-weight:600}
 @media(max-width:900px){.dol{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kay li{grid-template-columns:1fr;gap:12px}.ust h1{width:100%}.ust input,.ust select{flex:1 1 140px;width:auto}.d{grid-template-columns:1fr}header b{width:100%;padding-top:12px}header .w{gap:0}header a:first-of-type{margin-left:-12px}header{padding-bottom:4px}}
 </style></head><body>
@@ -88,12 +97,20 @@ h1{font-size:26px;margin:0}main.w{padding-block:28px 64px}.hs{display:grid;grid-
 <?php else: ?><p>Yönetim paneline giriş yapın.</p><input type="hidden" name="is" value="giris"><label>Kullanıcı adı<input name="ad" required autocomplete="username" autocapitalize="none"></label><label>Şifre<input type="password" name="sifre" required autocomplete="current-password"></label><button class="b">Giriş yap</button><?php endif ?>
 </form></main></body></html><?php exit; endif;
 $T = oku('basvurular.json'); $yeni = fn($f) => count(array_filter($T, fn($b) => $b['form'] === $f && $b['durum'] === 'yeni')); ?>
-<header><div class="w"><b><?= e(ayar('ad')) ?></b><a href="<?= e($yol) ?>">Başvurular</a><a href="?s=hesap">Hesap</a><form method="post"><?= $csrf ?><input type="hidden" name="is" value="cikis"><button>Çıkış</button></form></div></header>
+<header><div class="w"><b><?= e(ayar('ad')) ?></b><a href="<?= e($yol) ?>">Başvurular</a><?php if (ayar('icerik')): ?><a href="?s=icerik">Site bilgileri</a><?php endif ?><a href="?s=hesap">Hesap</a><form method="post"><?= $csrf ?><input type="hidden" name="is" value="cikis"><button>Çıkış</button></form></div></header>
 <main class="w"><?php if ($mesaj): ?><div class="ms" role="status"><?= e($mesaj) ?></div><?php endif ?>
 <?php if ($hesap): ?><div class="hs">
 <form class="kut" method="post"><?= $csrf ?><input type="hidden" name="is" value="sifre"><h2>Şifre değiştir</h2><label>Şu anki şifre<input type="password" name="eski" required autocomplete="current-password"></label><label>Yeni şifre (en az 10 karakter)<input type="password" name="sifre" required minlength="10" autocomplete="new-password"></label><button class="b">Değiştir</button></form>
 <?php if ($yon): ?><div class="kut"><h2>Kullanıcılar</h2><?php foreach ($K as $k): ?><form class="kis" method="post"><?= $csrf ?><input type="hidden" name="is" value="kisi-sil"><input type="hidden" name="ad" value="<?= e($k['ad']) ?>"><span><b><?= e($k['ad']) ?></b><br><?= $k['rol'] === 'yonetici' ? 'Yönetici' : 'Kurum' ?></span><?php if ($k['ad'] !== $ben['ad']): ?><button class="sl" data-sor="Bu kullanıcı silinsin mi?">Sil</button><?php endif ?></form><?php endforeach ?></div>
-<form class="kut" method="post"><?= $csrf ?><input type="hidden" name="is" value="kisi-ekle"><h2>Kullanıcı ekle</h2><label>Kullanıcı adı<input name="ad" required autocomplete="off" autocapitalize="none"></label><label>Şifre (en az 10 karakter)<input type="password" name="sifre" required minlength="10" autocomplete="new-password"></label><label>Yetki<select name="rol"><option value="kurum">Kurum: başvuruları görür ve günceller</option><option value="yonetici">Yönetici: siler, kullanıcı ekler</option></select></label><button class="b">Ekle</button></form><?php endif ?></div>
+<form class="kut" method="post"><?= $csrf ?><input type="hidden" name="is" value="kisi-ekle"><h2>Kullanıcı ekle</h2><label>Kullanıcı adı<input name="ad" required autocomplete="off" autocapitalize="none"></label><label>Şifre (en az 10 karakter)<input type="password" name="sifre" required minlength="10" autocomplete="new-password"></label><label>Yetki<select name="rol"><option value="kurum">Kurum: başvuruları ve site bilgilerini günceller</option><option value="yonetici">Yönetici: siler, kullanıcı ekler</option></select></label><button class="b">Ekle</button></form><?php endif ?></div>
+<?php elseif ($icerik): [$v, $h] = $_SESSION['taslak'] ?? [icerik_degerler(), []]; unset($_SESSION['taslak']); $son = oku('site.json'); ?>
+<div class="ust"><h1>Site bilgileri</h1><a class="b i" href="../" target="_blank" rel="noopener">Siteyi aç</a></div>
+<p class="acik">Kaydettiğinizde bilgiler sitenin her sayfasında yenilenir.<?php if ($son): ?> Son değişiklik: <?= e($son['kim']) ?>, <?= date('d.m.Y H:i', strtotime($son['zaman'])) ?><?php endif ?></p>
+<form method="post" id="bf" novalidate><?= $csrf ?><input type="hidden" name="is" value="icerik"><div class="hs"><?php foreach (ayar('icerik') as $g): ?><fieldset class="kut"><legend><?= e($g['ad']) ?></legend><?php if (isset($g['not'])): ?><p><?= e($g['not']) ?></p><?php endif ?>
+<?php foreach ($g['alanlar'] as $k => $a): $x = $a['tur'] === 'telefon' && strlen($v[$k]) === 10 && ctype_digit($v[$k]) ? telyaz($v[$k]) : $v[$k]; $n = 'name="' . e($k) . '" id="i-' . e($k) . '"' . (isset($h[$k]) ? ' aria-invalid="true"' : '') . (isset($h[$k]) || isset($a['yardim']) ? ' aria-describedby="y-' . e($k) . '"' : ''); ?>
+<div><label for="i-<?= e($k) ?>"><?= e($a['ad']) ?></label><?php if ($a['tur'] === 'uzun'): ?><textarea rows="3" maxlength="500" <?= $n ?>><?= e($x) ?></textarea><?php else: ?><input <?= ['telefon' => 'type="tel"', 'eposta' => 'type="email"', 'baglanti' => 'inputmode="url" autocapitalize="none"'][$a['tur']] ?? '' ?> maxlength="200" value="<?= e($x) ?>" <?= $n ?>><?php endif ?>
+<?php if (isset($h[$k])): ?><small class="ht" id="y-<?= e($k) ?>"><?= e($h[$k]) ?></small><?php elseif (isset($a['yardim'])): ?><small id="y-<?= e($k) ?>"><?= e($a['yardim']) ?></small><?php endif ?></div><?php endforeach ?></fieldset><?php endforeach ?></div>
+<div class="kyd"><button class="b">Kaydet ve siteyi güncelle</button></div></form>
 <?php else: $L = array_values(array_filter($T, fn($b) => $b['form'] === $form)); ?>
 <nav class="sek"><?php foreach ($FR as $k => $x): $y = $yeni($k); ?><a href="?form=<?= e($k) ?>"<?= $k === $form ? ' aria-current="page"' : '' ?>><?= e($x['ad']) . ($y ? " ($y yeni)" : '') ?></a><?php endforeach ?></nav>
 <div class="ust"><h1><?= count($L) ?> başvuru</h1><input id="ara" type="search" placeholder="Ad, okul, telefon" aria-label="Ara"><select id="sd" aria-label="Durum"><option value="">Bütün durumlar</option><?php foreach (DURUM as $k => $x): ?><option value="<?= $k ?>"><?= $x ?></option><?php endforeach ?></select><a class="b i" href="?form=<?= e($form) ?>&amp;excel=1">Excel’e aktar</a></div>
@@ -111,5 +128,6 @@ const Q=s=>[...document.querySelectorAll(s)],bil=document.getElementById('bil');
 const de=m=>{bil.textContent=m;bil.hidden=false;clearTimeout(bz);bz=setTimeout(()=>bil.hidden=true,2500)};
 Q('[data-sor]').forEach(b=>b.onclick=e=>{if(!confirm(b.dataset.sor))e.preventDefault()});
 Q('[data-k]').forEach(f=>{f.onsubmit=e=>e.preventDefault();f.onchange=async()=>{try{const r=await fetch(location.pathname,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;f.closest('li').dataset.d=f.durum.value;de('Kaydedildi')}catch{de('Kaydedilemedi, sayfayı yenileyip yeniden deneyin')}}});
+const bf=document.getElementById('bf');if(bf){let dg=false;bf.oninput=()=>dg=true;bf.onsubmit=()=>{dg=false;bf.querySelector('.kyd .b').textContent='Kaydediliyor…'};addEventListener('beforeunload',e=>{if(dg)e.preventDefault()});bf.querySelector('[aria-invalid]')?.focus()}
 const ara=document.getElementById('ara'),sd=document.getElementById('sd');if(ara){const L=Q('.kay li').map(x=>[x,[...x.children].slice(0,3).map(y=>y.textContent).join(' ').toLocaleLowerCase('tr')]);const s=()=>{const k=ara.value.trim().toLocaleLowerCase('tr'),r=k.replace(/\D/g,'').replace(/^0/,'');let n=0;L.forEach(([x,t])=>{const v=(!k||t.includes(k)||r.length>3&&t.replace(/\D/g,'').includes(r))&&(!sd.value||x.dataset.d===sd.value);x.hidden=!v;n+=v});document.getElementById('yok').hidden=n>0||!L.length};ara.oninput=sd.onchange=s}
 </script></body></html>

@@ -27,8 +27,8 @@ function guncelle(string $ad, callable $fn) {
     if (!is_array($d)) { flock($f, LOCK_UN); fclose($f); throw new RuntimeException('veri dosyası okunamadı: ' . $ad); }
     $r = $fn($d); $yeni = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     if ($yeni !== $s) {
-        if ($s !== '' && $ad === 'basvurular.json') {
-            $b = veri('yedek'); if (!is_dir($b)) mkdir($b, 0700); $g = $b . '/' . date('Y-m-d') . '-' . $ad;
+        if ($s !== '' && in_array($ad, ['basvurular.json', 'site.json'], true)) {
+            $b = veri('yedek'); if (!is_dir($b)) mkdir($b, 0700); $g = $b . '/' . date($ad === 'site.json' ? 'Y-m-d-His' : 'Y-m-d') . '-' . $ad;
             if (!file_exists($g)) { file_put_contents($g, $s); chmod($g, 0600); foreach (glob($b . '/*.json') ?: [] as $x) if (filemtime($x) < time() - 30 * 86400) unlink($x); }
         }
         rewind($f); ftruncate($f, 0); if (fwrite($f, $yeni) !== strlen($yeni)) throw new RuntimeException('yazılamadı'); fflush($f); chmod($y, 0600);

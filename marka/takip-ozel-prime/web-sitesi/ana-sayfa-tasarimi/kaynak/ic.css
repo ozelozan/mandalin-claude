@@ -164,3 +164,6 @@ footer .lst{display:flex;flex-direction:column;border-left:1px solid #ffffff1f;p
 /* form durumları */
 .bal{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}output.hata{color:#a02b22}.kt output.hata{color:inherit}.tmm{padding:24px 0;outline:0}.tmm p{margin-top:12px;font-size:19px}form .b:disabled{opacity:.6;cursor:wait}
 .gs input:disabled{cursor:not-allowed}.gs input:disabled+span{color:#5b6876;height:auto;min-height:58px}.gs span[data-dolu]:after{content:attr(data-dolu);display:block;font:600 14px Figtree,Arial,sans-serif;text-align:center}
+/* panelden boş bırakılan hesap ya da numara düzeni bozmaz */
+.ikr{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}@media(max-width:1020px){.ikr{grid-auto-flow:row}.ust .so:nth-of-type(n+5){display:none}}
+@media(max-width:1020px){.ust a{flex:none}.ust .ep{display:block;flex:0 1 auto;min-width:0;line-height:44px;overflow:hidden;text-overflow:ellipsis}}

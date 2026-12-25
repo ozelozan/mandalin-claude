@@ -2,6 +2,7 @@
 import re,base64,json,pathlib,sys
 k=pathlib.Path(__file__).resolve().parent; L=k.parents[2]/'logo/cikti'; sys.path.insert(0,str(k)); sys.dont_write_bytecode=True
 import ic
+from yertutucu import isle
 I=k.parents[3]/'mandalin-ajans/site-imzasi'
 svg=lambda n:re.sub(r'\bid="[^"]*"','',re.sub(r'<\?xml.*?\?>|<!--.*?-->','',(L/n).read_text(),flags=re.S)).strip()
 t=(k/'ana-sayfa.html').read_text().replace('@@ICCSS@@',(k/'ic.css').read_text()).replace('@@IC@@',ic.HTML).replace('@@ICJS@@',(k/'ic.js').read_text())
@@ -14,4 +15,4 @@ eksik=set(re.findall(r'<img data-f="([^"]+)"',t))-set(F); assert not eksik,eksik
 bag={x for x in re.findall(r'href="#/([^"]*)"',t)}-set(ic.S)-{'','${y[3]}'}; assert not bag,('olmayan sayfa',bag)
 t=t.replace('@@IMZA@@',(I/'imza.html').read_text().replace('@@MANDALIN@@','data:image/webp;base64,'+base64.b64encode((I/'mandalin-logo-168.webp').read_bytes()).decode()))
 t=t.replace('@@IKON@@','<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,'+base64.b64encode((k/'simge/favicon.svg').read_bytes()).decode()+'">')
-t=t.replace('@@FOTO@@',json.dumps(F)); (k.parent/'cikti/index.html').write_text(t); print(len(t)//1024,'KB',len(ic.S),'iç sayfa')
+t=isle(t); t=t.replace('@@FOTO@@',json.dumps(F)); (k.parent/'cikti/index.html').write_text(t); print(len(t)//1024,'KB',len(ic.S),'iç sayfa')
