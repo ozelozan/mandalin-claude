@@ -5,7 +5,7 @@
 ## Kararlar (Ozan)
 - Kurum adı şimdilik her yerde "Takip Prime"; resmî unvan en son kurum sahibinden alınacak.
 - E-posta: info@takipprime.com. WhatsApp şimdilik 0543 608 57 37.
-- Bursluluk formu kendi sitemizde; her yıl `ana-sayfa-tasarimi/kaynak/sinav.json` değişir.
+- Bursluluk formu kendi sitemizde; her yıl panelde **Site bilgileri → Bursluluk sınavı** bölümünden güncellenir (ilk değerler `kaynak/panel-alanlari.json`).
 - Formlar en son yönetim paneline bağlanacak.
 - Bursluluk duyurusu sınav bitince manşetten kendiliğinden kalkar (2027 için 11 Ocak 00.00), menü bağlantısı ve başvuru formu da kapanır. Yeni sınav zamanı **yönetim panelinden** güncellenip yeniden açılacak (Ozan, 24 Aralık).
 - Harita Google Haritalar'dan.
@@ -42,7 +42,7 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 - Test yayını için site alt klasörde çalışacak biçimde üretilmeli (şu an bağlantılar `/assets/` gibi kökten başlıyor) ve Google'a kapalı kalmalı.
 - [ ] Form bildirimi: başvuru panele kaydolur, kuruma anında haber gider. Öneri Telegram + e-posta (kanal kararı bekliyor). Turhost'ta PHP mail() iletileri sessizce düşürüyor, e-posta SMTP ile gönderilmeli. Bildirime öğrencinin kişisel bilgisi yazılmasın, panel bağlantısı yeterli.
 - [ ] Alan adı bağlanırken PHP 8.3 veya üstü seçilecek.
-- [ ] Panelde "Bursluluk sınavı" bölümü: `sinav.json` alanları (tarih, gün, seans, sınıf, kontenjan, burs oranı, bitiş) ve "Manşette göster" aç/kapat anahtarı. Bitiş tarihi geçince kapanma otomatik kalsın. Kayıt; manşeti, menüyü, bursluluk sayfasını, sayfa başlığını/açıklamasını ve Google sınav etiketini birlikte güncellemeli. Eski yılın başvuruları silinmeden yıl olarak ayrılsın.
+- [ ] Panelde "Bursluluk sınavı" bölümü yazıldı; canlıda denenecek (ayrıntı `PANEL-PLANI.md`).
 
 ## 25 Aralık kararları (Ozan)
 - Ana hatlar beğenildi. Koçluk bölümünün düz mavisi yakın tonlu gradyana çevrildi, altındaki lacivert bölüm kalıyor.

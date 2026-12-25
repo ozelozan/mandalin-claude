@@ -1,7 +1,7 @@
 <?php
 // Mandalin yönetim paneli · ortak çekirdek. Müşteriye özel hiçbir şey buraya yazılmaz; hepsi ayar.php'dedir.
 declare(strict_types=1);
-const SURUM = '0.1.0';
+const SURUM = '0.2.0';
 date_default_timezone_set('Europe/Istanbul');
 mb_internal_encoding('UTF-8');
 $GLOBALS['AYAR'] = require __DIR__ . '/ayar.php';
@@ -63,11 +63,11 @@ function sinir_sil(string $is): void {
 }
 // Kontenjanı dolan seçenekler
 function dolu(string $form, array $kayitlar): array {
-    $k = ayar('formlar')[$form]['kontenjan'] ?? null; if (!$k) return [];
+    $k = formlar()[$form]['kontenjan'] ?? null; if (!$k) return [];
     $n = sayim($form, $kayitlar); return array_values(array_filter(array_keys($n), fn($x) => $n[$x] >= $k['sayi']));
 }
 function sayim(string $form, array $kayitlar): array {
-    $F = ayar('formlar')[$form]; $a = $F['kontenjan']['alan'] ?? null; if (!$a) return [];
+    $F = formlar()[$form]; $a = $F['kontenjan']['alan'] ?? null; if (!$a) return [];
     $n = array_fill_keys($F['alanlar'][$a]['secenek'], 0);
     foreach ($kayitlar as $b) if ($b['form'] === $form && $b['donem'] === $F['donem'] && $b['durum'] !== 'vazgecti' && isset($n[$b['v'][$a] ?? ''])) $n[$b['v'][$a]]++;
     return $n;

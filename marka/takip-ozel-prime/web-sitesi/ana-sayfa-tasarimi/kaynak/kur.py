@@ -7,8 +7,6 @@ I=k.parents[3]/'mandalin-ajans/site-imzasi'
 svg=lambda n:re.sub(r'\bid="[^"]*"','',re.sub(r'<\?xml.*?\?>|<!--.*?-->','',(L/n).read_text(),flags=re.S)).strip()
 t=(k/'ana-sayfa.html').read_text().replace('@@ICCSS@@',(k/'ic.css').read_text()).replace('@@IC@@',ic.HTML).replace('@@ICJS@@',(k/'ic.js').read_text())
 for a,b in {'@@LOGO@@':'takip-prime-logo-yatay.svg','@@LOGOK@@':'takip-prime-logo-yatay-koyu-zemin.svg','@@AMBLEM@@':'takip-prime-amblem-koyu-zemin.svg'}.items(): t=t.replace(a,svg(b))
-n=ic.N; ve=lambda L:', '.join(L[:-1])+' ve '+L[-1] if len(L)>1 else L[0]; b1,_,b2=n['burs'].partition(' ')
-for a,b in {'BITIS':n['bitis'],'BAS':n['baslangic'],'SNF':ic.SNF,'TARIH':n['tarih'],'GUN':ve([g[1] for g in n['gunler']]),'SN':str(len(n['seanslar'])),'SAAT':ve(n['seanslar']),'B1':b1,'B2':b2}.items(): t=t.replace(f'@@{a}@@',b)
 t=t.replace('@@HARITA@@',(k/'harita.svg').read_text())
 F={p.stem:f'data:image/{"webp" if p.suffix==".webp" else "jpeg"};base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((k/'foto').glob('*.*')) if p.suffix in('.jpg','.webp')}
 eksik=set(re.findall(r'<img data-f="([^"]+)"',t))-set(F); assert not eksik,eksik

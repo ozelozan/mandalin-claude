@@ -9,9 +9,9 @@ try {
     $post = $_SERVER['REQUEST_METHOD'] === 'POST';
     $g = $post ? json_decode((string) file_get_contents('php://input', false, null, 0, 20000), true) : $_GET;
     if (!is_array($g)) cevap(400, ['hata' => 'Form okunamadı.']);
-    $ad = is_string($g['form'] ?? null) ? $g['form'] : ''; $F = ayar('formlar')[$ad] ?? null;
+    $ad = is_string($g['form'] ?? null) ? $g['form'] : ''; $F = formlar()[$ad] ?? null;
     if (!$F) cevap(404, ['hata' => 'Form bulunamadı.']);
-    $kapali = !empty($F['bitis']) && new DateTime() >= new DateTime($F['bitis']);
+    $kapali = !empty($F['kapali']) || !empty($F['bitis']) && new DateTime() >= new DateTime($F['bitis']);
     if (!$post) { try { icerik_tazele(); } catch (Throwable $x) { error_log('panel/icerik: ' . $x->getMessage()); } }
     if (!$post) cevap(200, ['jeton' => jeton(time()), 'kapali' => $kapali, 'dolu' => dolu($ad, oku('basvurular.json'))]);
 

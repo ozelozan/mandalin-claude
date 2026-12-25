@@ -40,15 +40,16 @@ Kadro, başarılar, galeri, blog, sık sorulan sorular; bursluluk sonuç sorgula
 3. İletişim, sosyal medya, duyuru
 4. Bursluluk, manşet
 5. Deneme başvuruları, telefon kontrolü, güvenlik kontrolü
-Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Eski Google formu adresi `sinav.json` → `_google_form_eski`; gerekirse `google_form` alanına yazılınca düğme oraya döner.
+Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Eski Google formu: https://docs.google.com/forms/d/e/1FAIpQLScn9GxUEOwIDrfWFi1xVoH4AIMmE36IhFSzLp3sruyQbXM2xQ/viewform
 
 ## Durum (25 Aralık 2026)
 - [x] Giriş, kullanıcılar, başvuru listesi, durum, not, arama, Excel, silme, seans doluluğu, günlük yedek yazıldı (`marka/mandalin-ajans/yonetim-paneli/`)
 - [x] Bursluluk ve iki ön kayıt formu bağlı; ön izleme adresinde deneme başvurularıyla sınandı (veri: `/home/ajansman/takip-veri-onizleme`)
 - [x] Yönetici hesabı kuruldu; liste, durum, not, arama, Excel, silme ve dolan seans canlı ön izlemede denendi (telefon düzeni 375 px genişlikte ölçüldü)
 - [ ] Gerçek telefonda deneme; kurum kullanıcısı ve şifre değiştirme denemesi
-- [x] İletişim, adres ve sosyal medya ("Site bilgileri"): kaydedince sayfalar `yonetim/sablon/` içindeki şablonlardan yeniden yazılır; ilk değerler ve alanlar `kaynak/iletisim.json`, yer tutucular `yertutucu.py` = `icerik.php`. İlçe (Bakırköy) SEO metinlerinde sabit
-- [ ] Sıradaki modüller: duyuru şeridi, bursluluk ayarı, manşet
+- [x] İletişim, adres ve sosyal medya ("Site bilgileri"): kaydedince sayfalar `yonetim/sablon/` içindeki şablonlardan yeniden yazılır; ilk değerler ve alanlar `kaynak/panel-alanlari.json`, yer tutucular `yertutucu.py` = `icerik.php`. İlçe (Bakırköy) SEO metinlerinde sabit
+- [ ] Bursluluk (gün, seans, sınıf, kontenjan, burs, aç/kapat) ve duyuru şeridi yazıldı, sayfalar Mac'te üç ayrı durumla denendi. **PHP tarafı henüz çalıştırılmadı**, onay adresine yüklenmedi: Turhost ofis IP'sini engelledi (25 Aralık). Engel kalkınca yükle, panelde kaydetmeyi ve formu dene
+- [ ] Sıradaki modül: manşet
 - [ ] Not: yeni sürüm yüklenince panel bilgileri ilk form isteğinde ya da panel açılınca sayfalara geri işlenir; yüklemeden sonra `basvuru.php?form=on-kayit` bir kez açılmalı
 - [ ] En son: yeni başvuru bildirimi (Ozan sona bıraktı, 25 Aralık; kanal o zaman seçilecek, öneri Telegram + e-posta). Bildirim gelene kadar panel elle kontrol edilir
 - [ ] takipprime.com'da formu açmadan önce: KVKK metninin eksikleri, Google formunun kapatılması ve oradaki başvuruların aktarılması

@@ -1,17 +1,16 @@
 # Yayın sürümü: aynı kaynaktan her sayfayı ayrı adresle, Google'a uygun olarak ../../site/ altına yazar.
-# Ayarlar seo.json; sınav bilgisi sinav.json. ../../site/ her çalıştırmada baştan üretilir, elle düzenlenmez.
+# Ayarlar seo.json; sınav, iletişim ve duyurunun ilk değerleri panel-alanlari.json. ../../site/ her çalıştırmada baştan üretilir, elle düzenlenmez.
 import re,json,html,shutil,hashlib,pathlib,sys,datetime
 sys.dont_write_bytecode=True; k=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(k))
 import ic
 from yertutucu import isle
 from PIL import Image
-L=k.parents[2]/'logo/cikti'; O=k.parents[1]/'site'; A=O/'assets'; SEO=ic.SEO; P=SEO['sayfalar']; U=SEO['adres']; n=ic.N; CANLI=SEO['yayinda']
+L=k.parents[2]/'logo/cikti'; O=k.parents[1]/'site'; A=O/'assets'; SEO=ic.SEO; P=SEO['sayfalar']; U=SEO['adres']; CANLI=SEO['yayinda']
 assert set(P)-{''}==set(ic.S),set(P)^set(ic.S)
 assert O.name=='site'; shutil.rmtree(O,ignore_errors=True); A.mkdir(parents=True)
 svg=lambda x:re.sub(r'\bid="[^"]*"','',re.sub(r'<\?xml.*?\?>|<!--.*?-->','',(L/x).read_text(),flags=re.S)).strip()
-ve=lambda L:', '.join(L[:-1])+' ve '+L[-1] if len(L)>1 else L[0]; b1,_,b2=n['burs'].partition(' ')
 DEG={'LOGO':svg('takip-prime-logo-yatay.svg'),'LOGOK':svg('takip-prime-logo-yatay-koyu-zemin.svg'),'AMBLEM':svg('takip-prime-amblem-koyu-zemin.svg').replace('role="img"','aria-hidden="true"').replace('aria-label="Takip Prime"',''),
- 'BITIS':n['bitis'],'BAS':n['baslangic'],'SNF':ic.SNF,'TARIH':n['tarih'],'GUN':ve([g[1] for g in n['gunler']]),'SN':str(len(n['seanslar'])),'SAAT':ve(n['seanslar']),'B1':b1,'B2':b2,'HARITA':(k/'harita.svg').read_text(),'IKON':''}
+ 'HARITA':(k/'harita.svg').read_text(),'IKON':''}
 def dol(t):
     for a,b in DEG.items(): t=t.replace(f'@@{a}@@',b)
     return t
@@ -24,7 +23,7 @@ tek=lambda s:re.sub(r'/\*TEK\*/.*?/\*SON\*/\n?','',s,flags=re.S)
 # --- kaynak
 t=(k/'ana-sayfa.html').read_text(); css=re.search(r'<style>(.*?)</style>',t,re.S)[1].replace('@@ICCSS@@',(k/'ic.css').read_text())
 js=re.search(r'<script>(.*?)</script>',t,re.S)[1].replace('@@ICJS@@',(k/'ic.js').read_text())
-js=re.sub(r'(?m)^//.*\n','',tek(js)).replace('@@BITIS@@',n['bitis']).replace('@@BAS@@',n['baslangic'])
+js=re.sub(r'(?m)^//.*\n','',tek(js))
 for y in ('kocluk','ozel-ders','sinif','hafta'): js=js.replace(f"'{y}']",f"'{yol(y)}']")
 js=js.replace('href="#/${y[3]}"','href="${y[3]}"')+"\n// hizmet sayfasından gelince formda o hizmet seçili olsun\n{const h=new URLSearchParams(location.search).get('hizmet'),g=document.getElementById('g-hiz');if(h&&g&&[...g.options].some(o=>o.text===h))g.value=h}\n"
 assert '#/' not in js and '@@' not in js,re.findall(r'.{30}(?:#/|@@).{20}',js)
@@ -86,8 +85,9 @@ def ld(s,bsl,acik):
         b=next(x for x in ic.B if 'blog/'+x[0]==s); x={'@type':'BlogPosting','headline':b[1],'description':acik,'mainEntityOfPage':u,'inLanguage':'tr-TR','image':U+F[b[3]][1][-1][0],'author':kr,'publisher':dict(kr,logo={'@type':'ImageObject','url':U+'/icon-512.png'})}
         if SEO['blog_yayin_tarihi']: x['datePublished']=SEO['blog_yayin_tarihi']
         g.append(x)
-    if s=='bursluluk': g.append({'@type':'EducationEvent','name':f'Takip Prime Bursluluk ve Kabul Sınavı {n["yil"]}','description':acik,'startDate':n['baslangic'],'endDate':n['bitis'][:10]>'' and (datetime.datetime.fromisoformat(n['bitis'])-datetime.timedelta(hours=5)).isoformat(),'eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','eventStatus':'https://schema.org/EventScheduled','image':U+'/paylasim.jpg','isAccessibleForFree':True,'location':{'@type':'Place','name':'Takip Prime, [[j:bina]]','address':KUR['address']},'organizer':kr,'offers':{'@type':'Offer','price':0,'priceCurrency':'TRY','url':u,'availability':'https://schema.org/InStock'}})
+    if s=='bursluluk': g.append({'@type':'EducationEvent','name':'Takip Prime Bursluluk ve Kabul Sınavı [[sinav_yil]]','description':P[s]['aciklama'].replace('[[','[[j:'),'startDate':'[[sinav_bas]]','endDate':'[[sinav_son]]','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','eventStatus':'https://schema.org/EventScheduled','image':U+'/paylasim.jpg','isAccessibleForFree':True,'location':{'@type':'Place','name':'Takip Prime, [[j:bina]]','address':KUR['address']},'organizer':kr,'offers':{'@type':'Offer','price':0,'priceCurrency':'TRY','url':u,'availability':'https://schema.org/InStock'}})
     h=json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    h=re.sub(r',(\{"@type":"EducationEvent".*)\]\}$',lambda m:'[[?sinav_acik]],'+m[1]+'[[/sinav_acik]]]}',h)
     h=re.sub(r'"(\[\[L:[^"]*\]\])"',r'\1',h); return re.sub(r'"geo":\{[^}]*\},',lambda m:'[[?=harita]]'+m[0]+'[[/harita]]',h)
 def kafa(s,bsl,acik,ix,yer):
     e=lambda x:html.escape(x,quote=True); u=U+yer
@@ -109,10 +109,10 @@ def kur(s,m,bsl,acik,ix,yer):
     m=re.sub(r'<main(?:"[^"]*"|[^">])*>','<main id="ust" class="pg">',m,count=1)
     h=kafa(s,bsl,acik,ix,yer)+foto(bag(dol(menu(s or ''))),True)+foto(bag(dol(m)))+foto(bag(dol(af)),True)+foto(bag(dol(son)),True)+f'<script src="{JS}" defer></script></body></html>\n'
     assert '@@' not in h and 'data-f=' not in h and 'href="#/' not in h,(s,re.findall(r'.{20}@@.{20}',h)[:2]); return h
-d=lambda x:x.replace('@YIL@',str(n['yil'])).replace('@TARIH@',n['tarih']).replace('@SNF@',ic.SNF).replace('@BURS@',n['burs'])
+kos=lambda p,a:p[a] if a+'_kapali' not in p else f'[[?sinav_acik]]{p[a]}[[/sinav_acik]][[?sinav_kapali]]{p[a+"_kapali"]}[[/sinav_kapali]]'
 eksik=[]; H=[]
 for s,p in P.items():
-    ix=CANLI and p.get('index',True); m=ana if not s else ic.S[s]; h=kur(s,m,d(p['baslik']),d(p['aciklama']),ix,yol(s)); yaz(yol(s)[1:]+'index.html',h)
+    ix=CANLI and p.get('index',True); m=ana if not s else ic.S[s]; h=kur(s,m,kos(p,'baslik'),kos(p,'aciklama'),ix,yol(s)); yaz(yol(s)[1:]+'index.html',h)
     if p.get('index',True): H.append(s)
     for x,y in (('Taslak metin','taslak yasal metin'),('Ad Soyad<','öğretmen adları'),('<mark>','doldurulacak çerez bilgisi')):
         if x in h: eksik.append(f'{yol(s)}: {y}')
