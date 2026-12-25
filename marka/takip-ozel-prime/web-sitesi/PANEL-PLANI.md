@@ -45,7 +45,8 @@ Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Esk
 ## Durum (25 Aralık 2026)
 - [x] Giriş, kullanıcılar, başvuru listesi, durum, not, arama, Excel, silme, seans doluluğu, günlük yedek yazıldı (`marka/mandalin-ajans/yonetim-paneli/`)
 - [x] Bursluluk ve iki ön kayıt formu bağlı; ön izleme adresinde deneme başvurularıyla sınandı (veri: `/home/ajansman/takip-veri-onizleme`)
-- [ ] Ozan yönetici hesabını kuracak; giriş sonrası ekranlar telefonda ve bilgisayarda denenecek
+- [x] Yönetici hesabı kuruldu; liste, durum, not, arama, Excel, silme ve dolan seans canlı ön izlemede denendi (telefon düzeni 375 px genişlikte ölçüldü)
+- [ ] Gerçek telefonda deneme; kurum kullanıcısı ve şifre değiştirme denemesi
 - [ ] Bildirim, iletişim, sosyal medya, duyuru, bursluluk ayarı, manşet modülleri
 - [ ] takipprime.com'da formu açmadan önce: KVKK metninin eksikleri, Google formunun kapatılması ve oradaki başvuruların aktarılması
 
