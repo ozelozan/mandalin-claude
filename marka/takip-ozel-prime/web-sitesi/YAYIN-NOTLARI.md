@@ -13,7 +13,7 @@
 ## En son yapılacaklar
 - [ ] Kurum bilgi dosyasını kurum sahibine doldurt, siteye işle
 - [ ] Yasal metinleri hukukçuya kontrol ettir. Saklama süresi (1 yıl / 10 yıl) bizim önerimiz
-- [ ] info@takipprime.com posta kutusunu aç ve dene
+- [x] info@takipprime.com posta kutusunu aç ve dene (25 Aralık: kutu açıldı)
 - [ ] Formları panele bağla, yeni başvuru bildirimi kur, deneme başvurusu gönder
 - [ ] Meta Pikseli ve dönüşüm olayları (ön kayıt, bursluluk, telefon, WhatsApp)
 - [ ] Google Analytics 4, Google etiketi, Search Console
@@ -58,5 +58,7 @@ Sayfa `web-sitesi/yapim-asamasinda/site/`, üretimi `kaynak/kur.py`. Sıra: eski
 - [x] Eski WordPress yedeği alındı: `/Volumes/Mini_MAN/Yedekler/takipozelogretim.com-2026-12-25/` (şifre ve form kaydı içerebilir, git'e konmaz)
 - [x] takipprime.com hostinge eklendi, SSL çalışıyor (25 Aralık)
 - [x] takipozelogretim.com yönlendirildi (25 Aralık, geçici 302)
+- [x] info@takipprime.com kutusu açıldı (250 MB), tarayıcıdan giriş: https://webmail.takipprime.com. Şifre Ozan'da.
+- [ ] Kutuya deneme e-postası; kurum isterse gelenleri Gmail adresine yönlendir
 - [ ] Eski WordPress dosyaları ve veritabanı sunucuda duruyor, ziyarete kapalı; silmek için Ozan'a sorulacak
 - [ ] Asıl site yüklenirken bu geçici sayfanın dosyaları değiştirilir
