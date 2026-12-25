@@ -5,6 +5,7 @@
 - Teslim edilen dosyalar, onları üreten betikler ve kullanılan girdiler (görsel, video vb.) aynı iş klasöründe durur; üretim betikleri `<iş-klasörü>/kaynak/` altına konur.
 - Geçici (scratchpad / /tmp) klasörler yalnızca ara işlem içindir; kalıcı her şey bu depoya kopyalanır, commit edilir ve push edilir.
 - **Her iş bitince değişiklikler `main` dalına birleştirilir ve push edilir.** Kullanıcı bunu 23 Kasım 2026'da açıkça onayladı. Oturum yan dalda (`claude/...`) çalışsa bile iş sonunda `main`'e merge edilir; kullanıcının Mac'i (`~/Mini_MAN/mandalin-claude`) yalnızca `main`'i çeker, yan dalda kalan iş görünmez.
+- **Canlı sitelere toplu istek gönderilmez** (Turhost ofis IP'sini engelliyor, 25 Aralık 2026). Tam tarama yerel kopyada yapılır; canlıda en çok 5-6 sayfa, tek tek ve 5 sn arayla açılır, ilk bağlantı hatasında durulur.
 - `node_modules/`, dönüştürme sırasında oluşan PDF/JPG önizlemeleri gibi yeniden üretilebilir dosyalar commit edilmez.
 
 ## İşler
