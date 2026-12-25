@@ -44,4 +44,5 @@
 - `marka/takip-ozel-prime/web-sitesi/kurum-bilgi-dosyasi/` — yayın öncesi kurum sahibine doldurtulacak bilgi dosyası (4 s. PDF); `kaynak/bilgi.py` + `pdf-uret.sh`. Yayına kadar yapılacaklar: `marka/takip-ozel-prime/web-sitesi/YAYIN-NOTLARI.md`.
 - `marka/takip-ozel-prime/web-sitesi/onizleme/` (git dışı) — kurumun onayına sunulan kopya, canlı: mandalinajans.com/takipprime; `ana-sayfa-tasarimi/kaynak/onizleme-kur.py` + `onizleme-denetim.js`. Yönetim paneli planı (diğer sitelerde de kullanılacak ortak çekirdek): `web-sitesi/PANEL-PLANI.md`.
 - `marka/takip-ozel-prime/web-sitesi/yapim-asamasinda/` — takipprime.com geçici "yapım aşamasında" sayfası (logo, telefon, adres) ve eski sitenin yönlendirme dosyası; `kaynak/kur.py` → `site/`.
+- `marka/mandalin-ajans/yonetim-paneli/` — müşteri siteleri için ortak yönetim paneli çekirdeği (PHP; başvuru formları, giriş, liste, Excel); siteye özel ayarı site betiği üretir (Takip Prime: `panel-kur.py`), `OKU.md`.
 - `marka/mandalin-ajans/site-imzasi/` — yaptığımız sitelerin alt satırına konan standart Mandalin Ajans imzası (logo + mandalinajans.com); `imza.html`, kullanım `OKU.md`.

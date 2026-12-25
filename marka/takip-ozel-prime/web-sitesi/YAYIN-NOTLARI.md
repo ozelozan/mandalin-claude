@@ -65,7 +65,7 @@ Sayfa `web-sitesi/yapim-asamasinda/site/`, üretimi `kaynak/kur.py`. Sıra: eski
 
 ## Onay sunumu (25 Aralık 2026)
 - [x] Site https://www.mandalinajans.com/takipprime/ adresinde, Google'a kapalı. Üretim: `site-kur.py` → `onizleme-kur.py` → `onizleme/` (git dışı); denetim `onizleme-denetim.js [adres]`.
-- [x] Bursluluk başvurusu kurumun Google formuna gidiyor.
+- [x] Bursluluk ve ön kayıt sitedeki kendi formumuzla alınıyor, panel: /takipprime/yonetim/ (deneme verisi).
 - [ ] Kurum Google formunda beş yerde "TAKİP PREMIUM" yazısını "Takip Prime" yapacak
 - [ ] Onay gelince ön izleme klasörü sunucudan kaldırılır (Ozan'a sorularak)
 - Panel planı: `PANEL-PLANI.md`

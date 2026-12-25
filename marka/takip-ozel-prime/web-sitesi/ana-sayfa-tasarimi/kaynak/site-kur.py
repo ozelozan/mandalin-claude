@@ -145,6 +145,7 @@ Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
 ''')
+import importlib; importlib.import_module('panel-kur').panel(O,'/home/ajansman/takip-veri')
 (k/'eski-site-yonlendirme.htaccess').write_text('''# takipozelogretim.com kök klasörüne konur; takipprime.com yayına alındıktan SONRA.
 # Kalıcı yönlendirme (301): Google eski sitenin birikimini yeni siteye aktarır. Alan adı ve SSL en az 1 yıl açık kalmalı.
 RewriteEngine On

@@ -2,7 +2,7 @@
   "_not": "Google ayarları. yayinda=false iken her sayfa noindex olur. true yapınca site-kur.py eksik kalan işleri denetler, eksik varsa durur. index:false olan sayfa hazır olunca satırdaki index silinir.",
   "adres": "https://takipprime.com",
   "yayinda": false,
-  "form_adresi": "",
+  "form_adresi": "yonetim/basvuru.php",
   "google_dogrulama": "",
   "blog_yayin_tarihi": "",
   "sayfalar": {

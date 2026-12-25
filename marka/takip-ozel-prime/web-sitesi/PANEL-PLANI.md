@@ -25,7 +25,7 @@ Adres: takipprime.com/yonetim (Google'a kapalı). Kurum telefondan da rahat kull
 Kadro, başarılar, galeri, blog, sık sorulan sorular; bursluluk sonuç sorgulama.
 
 ## Teknik kararlar
-- PHP + SQLite. Veriler web klasörünün dışında (`/home/ajansman/takip-veri/`), tarayıcıdan açılamaz. Mandalin panelinin denenmiş giriş düzeni kullanılır: ilk kurulum kodu, şifrelenmiş parola, hatalı deneme sınırı, süreli oturum.
+- PHP + kilitli JSON dosyaları (Mandalin panelinde denenmiş yöntem; bu kayıt sayısı için yeterli). Veriler web klasörünün dışında (`/home/ajansman/takip-veri/`), tarayıcıdan açılamaz. Mandalin panelinin denenmiş giriş düzeni kullanılır: ilk kurulum kodu, şifrelenmiş parola, hatalı deneme sınırı, süreli oturum.
 - Sayfalar hazır HTML kalır. Panelde kaydedince değişen yerler HTML'e işlenir; Google yeni metni doğrudan görür, site hızını korur. Son 10 sürüm saklanır, geri alınabilir.
 - PHP 8.3 veya üstü (Turhost 1 Ocak 2027 kuralı). Hesapta sürüm değiştirme API'si kapalı, panelden seçilecek.
 - Bildirimde öğrenci bilgisi yazılmaz, yalnız "Yeni başvuru var" ve panel bağlantısı.
@@ -40,7 +40,14 @@ Kadro, başarılar, galeri, blog, sık sorulan sorular; bursluluk sonuç sorgula
 3. İletişim, sosyal medya, duyuru
 4. Bursluluk, manşet
 5. Deneme başvuruları, telefon kontrolü, güvenlik kontrolü
-Bursluluk 2027 başvuruları kurumun Google formunda kalır (`sinav.json` → `google_form`).
+Bursluluk başvurusu sitedeki kendi formumuzdan alınır (Ozan, 25 Aralık). Eski Google formu adresi `sinav.json` → `_google_form_eski`; gerekirse `google_form` alanına yazılınca düğme oraya döner.
+
+## Durum (25 Aralık 2026)
+- [x] Giriş, kullanıcılar, başvuru listesi, durum, not, arama, Excel, silme, seans doluluğu, günlük yedek yazıldı (`marka/mandalin-ajans/yonetim-paneli/`)
+- [x] Bursluluk ve iki ön kayıt formu bağlı; ön izleme adresinde deneme başvurularıyla sınandı (veri: `/home/ajansman/takip-veri-onizleme`)
+- [ ] Ozan yönetici hesabını kuracak; giriş sonrası ekranlar telefonda ve bilgisayarda denenecek
+- [ ] Bildirim, iletişim, sosyal medya, duyuru, bursluluk ayarı, manşet modülleri
+- [ ] takipprime.com'da formu açmadan önce: KVKK metninin eksikleri, Google formunun kapatılması ve oradaki başvuruların aktarılması
 
 ## Karar bekleyenler
 - [ ] Bildirim: e-posta, Telegram ya da ikisi (öneri: ikisi)

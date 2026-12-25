@@ -161,3 +161,6 @@ footer .lst{display:flex;flex-direction:column;border-left:1px solid #ffffff1f;p
 @media(max-width:640px){footer .lst{padding-left:22px}footer .w>.lst>a{min-height:44px}footer .lst b{font-size:17px;white-space:nowrap}}
 .bf>.gs+.b{margin-top:24px}
 .gs .sa{height:auto;background:none;place-content:center start}
+/* form durumları */
+.bal{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}output.hata{color:#a02b22}.kt output.hata{color:inherit}.tmm{padding:24px 0;outline:0}.tmm p{margin-top:12px;font-size:19px}form .b:disabled{opacity:.6;cursor:wait}
+.gs input:disabled{cursor:not-allowed}.gs input:disabled+span{color:#7b8794;text-decoration:line-through;height:auto;min-height:58px}.gs span[data-dolu]:after{content:attr(data-dolu);display:block;font:600 14px Figtree,Arial,sans-serif;text-decoration:none;text-align:center}
