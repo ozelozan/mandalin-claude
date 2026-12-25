@@ -55,6 +55,8 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 Sayfa `web-sitesi/yapim-asamasinda/site/`, üretimi `kaynak/kur.py`. Sıra: eski siteyi yedekle → takipprime.com'u hostinge ekle → sayfayı yükle, SSL'i doğrula → takipozelogretim.com'u yönlendir.
 - takipozelogretim.com zaten bizim sunucuya bağlı (cpns1/cpns2.turhost.com); karşı taraf ad sunucusu değiştirmeyecek, alan adını yenilemeye devam edecek (bitiş 11 Aralık 2027).
 - Yönlendirme şimdilik geçici (302), asıl site yayına girince kalıcı (301) yapılır.
-- [ ] Eski WordPress yedeği alındı
-- [ ] takipprime.com hostinge eklendi, SSL çalışıyor
-- [ ] takipozelogretim.com yönlendirildi
+- [x] Eski WordPress yedeği alındı: `/Volumes/Mini_MAN/Yedekler/takipozelogretim.com-2026-12-25/` (şifre ve form kaydı içerebilir, git'e konmaz)
+- [x] takipprime.com hostinge eklendi, SSL çalışıyor (25 Aralık)
+- [x] takipozelogretim.com yönlendirildi (25 Aralık, geçici 302)
+- [ ] Eski WordPress dosyaları ve veritabanı sunucuda duruyor, ziyarete kapalı; silmek için Ozan'a sorulacak
+- [ ] Asıl site yüklenirken bu geçici sayfanın dosyaları değiştirilir

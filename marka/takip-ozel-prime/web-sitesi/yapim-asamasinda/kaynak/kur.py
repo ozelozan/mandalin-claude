@@ -33,8 +33,20 @@ footer{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-bet
 ''')
 for f in ('favicon.ico','favicon.svg','apple-touch-icon.png','paylasim.jpg'): shutil.copy(S/f,O/f)
 shutil.copy(W.parents[1]/'mandalin-ajans/site-imzasi/mandalin-logo-168.webp',O/'mandalin-ajans.webp')
-# SSL hazır olana kadar http de açılsın; https'e zorlama sertifika doğrulandıktan sonra eklenir
-(O/'.htaccess').write_text('Options -Indexes\nAddType image/webp .webp\nErrorDocument 404 /index.html\n<IfModule mod_headers.c>\nHeader set Cache-Control "no-cache"\n</IfModule>\n')
+(O/'.htaccess').write_text('''Options -Indexes
+AddType image/webp .webp
+ErrorDocument 404 /index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^\\.well-known/ - [L]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^ https://takipprime.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache"
+</IfModule>
+''')
 # eski alan adı: geçici (302). Asıl site yayına girince kalıcıya (301) çevrilir.
 (K/'eski-site-gecici-yonlendirme.htaccess').write_text('# takipozelogretim.com kök klasörüne konur. Asıl site yayına girince R=302 yerine R=301 yapılır.\nRewriteEngine On\nRewriteRule ^\\.well-known/ - [L]\nRewriteRule ^ https://takipprime.com/ [R=302,L]\n')
 print(sum(f.stat().st_size for f in O.iterdir())//1024,'KB',sorted(f.name for f in O.iterdir()))
