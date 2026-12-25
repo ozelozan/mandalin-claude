@@ -1,5 +1,6 @@
 {
-  "_not": "Her yıl yalnızca bu dosya değişir; manşet, bursluluk sayfası, form ve geri sayım buradan beslenir. bitis tarihinde duyuru kendiliğinden kapanır.",
+  "_not": "Her yıl yalnızca bu dosya değişir; manşet, bursluluk sayfası, form ve geri sayım buradan beslenir. bitis tarihinde duyuru kendiliğinden kapanır. google_form doluysa başvuru oraya gider; panel hazır olunca boş bırakılır, sitedeki form açılır.",
+  "google_form": "https://docs.google.com/forms/d/e/1FAIpQLScn9GxUEOwIDrfWFi1xVoH4AIMmE36IhFSzLp3sruyQbXM2xQ/viewform",
   "yil": 2027,
   "tarih": "9-10 Ocak",
   "gunler": [["9 Ocak", "Cumartesi"], ["10 Ocak", "Pazar"]],

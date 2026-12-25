@@ -159,3 +159,5 @@ footer .lst{display:flex;flex-direction:column;border-left:1px solid #ffffff1f;p
 @media(min-width:1021px){footer .lst{justify-content:space-between}footer .w>.lst>a{flex:none;min-height:0;line-height:1.5}footer .lst b{margin-bottom:4px}}
 @media(max-width:1020px){footer .w{grid-template-columns:1fr 1fr}footer .mrk{padding-right:0}footer .mrk p,footer address{max-width:470px}footer .lst{padding-left:32px}footer .mrk+.lst{border-left:0;padding-left:0}}
 @media(max-width:640px){footer .lst{padding-left:22px}footer .w>.lst>a{min-height:44px}footer .lst b{font-size:17px;white-space:nowrap}}
+.bf>.gs+.b{margin-top:24px}
+.gs .sa{height:auto;background:none;place-content:center start}

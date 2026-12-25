@@ -1,0 +1,41 @@
+# Takip Prime yönetim paneli planı (v1, 25 Aralık 2026)
+
+Adres: takipprime.com/yonetim (Google'a kapalı). Kurum telefondan da rahat kullanabilmeli.
+
+## 1. sürüm
+
+| Bölüm | Alanlar ve işlevler |
+|---|---|
+| Özet | Bugünkü ve bekleyen başvuru sayısı, yayındaki manşetler, sınava kalan gün |
+| Başvurular | Ön kayıt ve bursluluk ayrı listeler; arama, filtre; durum: yeni / arandı / görüşme / kayıt oldu / vazgeçti; not; Excel'e aktarma; silme |
+| Manşet | En çok 5 slayt: başlık, yazı, görsel, düğme yazısı ve bağlantısı, sıra, aktif/pasif, başlangıç-bitiş tarihi |
+| Duyuru şeridi | Tek satır yazı, bağlantı, aktif/pasif, başlangıç-bitiş tarihi |
+| Bursluluk | Aktif/pasif, "Manşette göster", yıl, gün, seans, sınıf, kontenjan, burs oranı; başvuru yolu: Google formu ya da sitedeki form; dolan seans kendiliğinden kapanır; başvurular yıl yıl ayrı |
+| İletişim | Telefon, WhatsApp, e-posta, adres, harita bağlantısı, çalışma saatleri |
+| Sosyal medya | Instagram, Facebook, YouTube, TikTok, LinkedIn; boş olan sitede görünmez |
+| Kullanıcılar | Yönetici (her şey) ve kurum (başvurular, manşet, duyuru, bursluluk); şifre değiştirme; kim neyi değiştirdi kaydı |
+
+## Sonraki sürüm
+Kadro, başarılar, galeri, blog, sık sorulan sorular; bursluluk sonuç sorgulama.
+
+## Teknik kararlar
+- PHP + SQLite. Veriler web klasörünün dışında (`/home/ajansman/takip-veri/`), tarayıcıdan açılamaz. Mandalin panelinin denenmiş giriş düzeni kullanılır: ilk kurulum kodu, şifrelenmiş parola, hatalı deneme sınırı, süreli oturum.
+- Sayfalar hazır HTML kalır. Panelde kaydedince değişen yerler HTML'e işlenir; Google yeni metni doğrudan görür, site hızını korur. Son 10 sürüm saklanır, geri alınabilir.
+- PHP 8.3 veya üstü (Turhost 1 Ocak 2027 kuralı). Hesapta sürüm değiştirme API'si kapalı, panelden seçilecek.
+- Bildirimde öğrenci bilgisi yazılmaz, yalnız "Yeni başvuru var" ve panel bağlantısı.
+- E-posta bildirimi info@takipprime.com hesabıyla SMTP üzerinden gönderilir. Bu sunucuda PHP'nin düz `mail()` işlevi Mandalin sitesinde postaları ulaştırmadı. SMTP şifresini Ozan girer.
+- Sahte başvuru koruması: gizli alan, süre kontrolü, adres başına gönderim sınırı. Yetmezse Google reCAPTCHA.
+- KVKK: onay zamanı ve metin sürümü saklanır; kayda dönüşmeyen başvuru 1 yıl sonunda silinmek üzere uyarılır.
+- Reklam kaynağı (utm) başvuruyla kaydedilir. Günlük yedek, 30 gün saklanır.
+
+## Yapım sırası
+1. Giriş + veri yapısı
+2. Formlar ve başvuru listesi + bildirim
+3. İletişim, sosyal medya, duyuru
+4. Bursluluk, manşet
+5. Deneme başvuruları, telefon kontrolü, güvenlik kontrolü
+Bursluluk 2027 başvuruları kurumun Google formunda kalır (`sinav.json` → `google_form`).
+
+## Karar bekleyenler
+- [ ] Bildirim: e-posta, Telegram ya da ikisi (öneri: ikisi)
+- [ ] Kurumda paneli kimler kullanacak

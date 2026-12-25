@@ -62,3 +62,10 @@ Sayfa `web-sitesi/yapim-asamasinda/site/`, üretimi `kaynak/kur.py`. Sıra: eski
 - [ ] Kutuya deneme e-postası; kurum isterse gelenleri Gmail adresine yönlendir
 - [ ] Eski WordPress dosyaları ve veritabanı sunucuda duruyor, ziyarete kapalı; silmek için Ozan'a sorulacak
 - [ ] Asıl site yüklenirken bu geçici sayfanın dosyaları değiştirilir
+
+## Onay sunumu (25 Aralık 2026)
+- [x] Site https://www.mandalinajans.com/takipprime/ adresinde, Google'a kapalı. Üretim: `site-kur.py` → `onizleme-kur.py` → `onizleme/` (git dışı); denetim `onizleme-denetim.js [adres]`.
+- [x] Bursluluk başvurusu kurumun Google formuna gidiyor.
+- [ ] Kurum Google formunda beş yerde "TAKİP PREMIUM" yazısını "Takip Prime" yapacak
+- [ ] Onay gelince ön izleme klasörü sunucudan kaldırılır (Ozan'a sorularak)
+- Panel planı: `PANEL-PLANI.md`
