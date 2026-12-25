@@ -1,0 +1,4 @@
+# takipozelogretim.com kök klasörüne konur. Asıl site yayına girince R=302 yerine R=301 yapılır.
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^ https://takipprime.com/ [R=302,L]

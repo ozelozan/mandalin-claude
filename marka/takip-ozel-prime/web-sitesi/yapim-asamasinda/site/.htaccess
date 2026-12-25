@@ -1,0 +1,6 @@
+Options -Indexes
+AddType image/webp .webp
+ErrorDocument 404 /index.html
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache"
+</IfModule>

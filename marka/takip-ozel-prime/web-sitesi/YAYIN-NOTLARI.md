@@ -50,3 +50,11 @@ Yayına gidecek sürüm `web-sitesi/site/` klasörüdür; elle değiştirilmez, 
 - [ ] Mümkünse öğrencilerin büyük boy fotoğraflarını, yerleştikleri bölümü ve 2023 sonrası dereceleri iste
 - Site denetimi: `kaynak/denetim.js` (kırık bağlantı, taşma, kod hatası; ekran görüntüsü de alır)
 - Çağdaş konusu bu işte takip edilmiyor.
+
+## Geçici "yapım aşamasında" sayfası (25 Aralık 2026)
+Sayfa `web-sitesi/yapim-asamasinda/site/`, üretimi `kaynak/kur.py`. Sıra: eski siteyi yedekle → takipprime.com'u hostinge ekle → sayfayı yükle, SSL'i doğrula → takipozelogretim.com'u yönlendir.
+- takipozelogretim.com zaten bizim sunucuya bağlı (cpns1/cpns2.turhost.com); karşı taraf ad sunucusu değiştirmeyecek, alan adını yenilemeye devam edecek (bitiş 11 Aralık 2027).
+- Yönlendirme şimdilik geçici (302), asıl site yayına girince kalıcı (301) yapılır.
+- [ ] Eski WordPress yedeği alındı
+- [ ] takipprime.com hostinge eklendi, SSL çalışıyor
+- [ ] takipozelogretim.com yönlendirildi
